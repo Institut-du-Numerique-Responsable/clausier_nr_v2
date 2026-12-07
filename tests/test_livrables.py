@@ -172,6 +172,14 @@ class TestSite(unittest.TestCase):
     def pages(self):
         return sorted(self.site.rglob("*.html"))
 
+    def test_classeur_reserve_aux_adherents(self):
+        """Le site ne publie pas le classeur Excel : il renvoie vers l'espace membre."""
+        self.assertEqual(list(self.site.rglob("*.xlsx")), [])
+        for f in list(self.site.rglob("*.html")) + list(self.site.rglob("*.txt")):
+            self.assertNotIn(".xlsx", f.read_text(encoding="utf-8"), f)
+        accueil = (self.site / "index.html").read_text(encoding="utf-8")
+        self.assertIn("members.isit-europe.org", accueil)
+
     def test_une_page_par_clause(self):
         for cid in IDS:
             self.assertTrue((self.site / f"clausier/clauses/{cid}/index.html").exists(), cid)

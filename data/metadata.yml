@@ -43,6 +43,9 @@ depot:
 liens:
   page_inr: "https://institutnr.org/clausier-numerique-ecoresponsable"
   site: "https://clausier.institutnr.org/"   # sous-domaine dédié (INR, 19/10/2026)
+  # Classeur Excel : réservé aux adhérents, téléchargement authentifié dans l'espace membre
+  # (décision INR du 07/12/2026). Ni le site ni les Releases GitHub ne le publient.
+  espace_membre_classeur: "https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes"
   hebergement: "OVH mutualisé, cluster127 (alias SSH ovh-cluster127), dossier dédié au sous-domaine"
 
 # Mesure d'audience : Matomo auto-hébergé de l'INR (serveur ovh-rise), sans cookie.

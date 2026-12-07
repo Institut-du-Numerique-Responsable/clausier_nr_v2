@@ -21,8 +21,9 @@ reprend l'explication du document V2.
 
 ## Le classeur Excel
 
-Le [classeur](../telechargements/Clausier-Numerique-Responsable-V2.xlsx) propose le même
-parcours hors ligne : feuille « Catalogue » pour consulter, feuille « Sélection » pour
+Réservé aux adhérents de l'INR, le classeur se télécharge depuis
+[l'espace membre](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes).
+Il propose le même parcours hors ligne : feuille « Catalogue » pour consulter, feuille « Sélection » pour
 choisir (« Oui » dans la colonne « Retenir »), feuille « Clauses retenues » pour récupérer
 le texte des clauses choisies.
 

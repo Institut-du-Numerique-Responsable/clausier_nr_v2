@@ -7,21 +7,33 @@
 | Page officielle (point d'entrée public) | https://institutnr.org/clausier-numerique-ecoresponsable (WordPress de l'INR) |
 | Sources, issues, pull requests, Releases | https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2 |
 | Site de consultation | https://clausier.institutnr.org/ : hébergement OVH mutualisé de l'INR (`ovh-cluster127`), dossier `~/clausier` (Multisite créé le 19/10/2026, avec `www.clausier`) |
-| Classeur Excel, PDF du V2, archive du site | Releases GitHub, noms de fichiers fixes |
+| PDF du V2, archive du site | Releases GitHub, noms de fichiers fixes |
+| Classeur Excel | Espace membre de l'INR uniquement (téléchargement authentifié, voir plus bas) |
 
 ## Liens à mettre sur la page WordPress
 
 | Lien | Adresse |
 |---|---|
 | Consulter le clausier en ligne | `https://clausier.institutnr.org/` |
-| Télécharger le classeur Excel | `https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/Clausier-Numerique-Responsable-V2.xlsx` |
 | Télécharger le PDF | `https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/clausier-numerique-responsable-v2.pdf` |
 | Contribuer sur GitHub | `https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2` |
 
 Les adresses `releases/latest/download/…` existent dès la première Release (tag `v…`).
 Elles pointent toujours vers la dernière version : la page WordPress n'a pas à changer.
 **Ne pas renommer ces fichiers** ; pour un V3, créer de nouveaux noms et mettre à jour la page.
-Le site sert aussi les mêmes fichiers dans `telechargements/`.
+Le site sert aussi le PDF dans `telechargements/`.
+
+## Classeur Excel : réservé aux adhérents
+
+Depuis le 7 décembre 2026, le classeur Excel ne se télécharge que depuis l'espace membre
+(page « Ressources INR » de members.isit-europe.org). Ni le site ni les Releases ne le
+publient ; un test vérifie que `dist/site/` ne contient aucun `.xlsx`.
+
+- Le mu-plugin `inr-member-clausier-download.php` (dépôt du site membres) sert le fichier
+  aux adhérents connectés, après contrôle du nonce.
+- Le fichier se trouve hors de la racine web de l'espace membre, dans le dossier privé des
+  téléchargements adhérents (sous-dossier `clausier-numerique-responsable`).
+- Pour une nouvelle version : `make excel`, puis remplacer le fichier dans ce dossier.
 
 Le site renvoie vers la page WordPress et vers le dépôt en pied de page
 (`data/metadata.yml`, bloc `liens`).

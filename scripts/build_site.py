@@ -28,7 +28,6 @@ ROOT = clausier.ROOT
 ASSETS = ROOT / "site/assets"
 EXCEL = ROOT / "dist/excel/Clausier-Numerique-Responsable-V2.xlsx"
 PDF_V2 = ROOT / "sources/originaux/clausier-numerique-responsable-v2.pdf"
-NOM_EXCEL = "Clausier-Numerique-Responsable-V2.xlsx"   # nom publié, cité par les pages
 NIVEAUX = ("Niveau 1 (Must have)", "Niveau 2 (Nice to have)")
 DESC = ("Clausier Numérique Responsable de l'INR et de la FTCC : 102 clauses types pour intégrer "
         "le numérique responsable dans les achats IT (RFI/RFP, CCAP/CCTP, contrats). Licence CC BY 4.0.")
@@ -197,7 +196,7 @@ réutilisation et modification libres, en citant la source. <a href="{r}credits/
                              else '<td><span class="vide" aria-label="aucune clause">–</span></td>')
             lignes.append(f'<tr><th scope="row"><a href="clausier/segments/{s["slug"]}/">'
                           f'{s["numero"]}. {esc(s["libelle"])}</a></th>{"".join(cells)}</tr>')
-        excel = f'Télécharger le classeur Excel ({taille(EXCEL)})' if EXCEL.exists() else ""
+        membres = self.meta["liens"]["espace_membre_classeur"]
         body = f"""
 <div class="accueil">
 <div>
@@ -208,11 +207,13 @@ contrat. {len(self.clauses)} clauses en six segments d'achat, rédigées par une
 d'entreprises et d'organisations publiques.</p>
 <div class="actions">
 <a class="bouton" href="clausier/">Parcourir les clauses</a>
-{f'<a class="bouton second" href="telechargements/{NOM_EXCEL}" download>{excel}</a>' if excel else ""}
+<a class="bouton second" href="{membres}">Classeur Excel (adhérents INR)</a>
 </div>
 <p>Cochez les clauses qui vous servent, puis exportez-les depuis
 <a href="selection/">Ma sélection</a>. Pas de compte à créer ; votre sélection reste dans votre
 navigateur.</p>
+<p>Le classeur Excel du clausier est réservé aux adhérents de l'INR : il se télécharge depuis
+<a href="{membres}">l'espace membre</a>.</p>
 <p class="discret">Document d'origine : <a href="telechargements/{PDF_V2.name}">Clausier V2 en PDF</a>
 ({taille(PDF_V2)}, 44 pages). Version PDF générée depuis le site : à venir.</p>
 </div>
@@ -249,9 +250,6 @@ coordonnent le clausier. Richard Bury et Claire Lardière (EDF) en ont piloté l
                          "CCAP", "CCTP", "écoconception", "accessibilité numérique", "commande publique"],
             "isAccessibleForFree": True,
             "distribution": [
-                {"@type": "DataDownload", "encodingFormat":
-                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                 "contentUrl": f"{base}telechargements/{NOM_EXCEL}"},
                 {"@type": "DataDownload", "encodingFormat": "application/pdf",
                  "contentUrl": f"{base}telechargements/{PDF_V2.name}"},
                 {"@type": "DataDownload", "encodingFormat": "application/json",
@@ -477,8 +475,9 @@ cochez « Retenir » sur celles qui servent votre consultation.</p>
 </div>
 <div id="sel-liste"></div>
 </div>
-<noscript><p>Cette page a besoin de JavaScript. Sans JavaScript, utilisez le
-<a href="../telechargements/{NOM_EXCEL}">classeur Excel</a>.</p></noscript>
+<noscript><p>Cette page a besoin de JavaScript. Sans JavaScript, consultez
+<a href="../clausier/">la liste des clauses</a> ou le PDF du V2. Les adhérents de l'INR disposent aussi du
+<a href="{self.meta["liens"]["espace_membre_classeur"]}">classeur Excel</a> dans l'espace membre.</p></noscript>
 """
         self.write("selection/", body, "Ma sélection", actif="selection/")
 
@@ -532,7 +531,7 @@ cochez « Retenir » sur celles qui servent votre consultation.</p>
                f"Licence : {lic['nom']}. Citer : {lic['attribution']}", "",
                "## Documents", "",
                f"- [Texte intégral de toutes les clauses (Markdown)]({b}llms-full.txt)",
-               f"- [Classeur Excel]({b}telechargements/{NOM_EXCEL})",
+               f"- [Classeur Excel, réservé aux adhérents INR (espace membre)]({self.meta['liens']['espace_membre_classeur']})",
                f"- [Document PDF V2, qui fait foi]({b}telechargements/{PDF_V2.name})",
                f"- [Données JSON]({b}donnees/clauses.json)",
                f"- [Comment lire le clausier]({b}comment-lire/)",
@@ -566,8 +565,8 @@ cochez « Retenir » sur celles qui servent votre consultation.</p>
         shutil.copytree(ASSETS, self.out / "assets")
         dl = self.out / "telechargements"
         dl.mkdir()
-        if EXCEL.exists():
-            shutil.copy2(EXCEL, dl / NOM_EXCEL)
+        # Le classeur Excel n'est pas publié sur le site : il est réservé aux adhérents
+        # (espace membre, liens.espace_membre_classeur dans data/metadata.yml).
         shutil.copy2(PDF_V2, dl / PDF_V2.name)
         self.accueil()
         self.catalogue()
