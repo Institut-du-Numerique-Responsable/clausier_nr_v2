@@ -38,6 +38,5 @@ jobs:
         with:
           name: livrables
           path: |
-            dist/excel/
             docs/audit/rapport-integrite.md
           retention-days: 14

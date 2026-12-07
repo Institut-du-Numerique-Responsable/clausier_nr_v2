@@ -3,7 +3,8 @@
 #
 # Les livrables sont joints à une Release GitHub sous des noms fixes. La page WordPress de
 # l'INR peut donc pointer vers des adresses stables, valables aussi après archivage du dépôt :
-#   https://github.com/<org>/<dépôt>/releases/latest/download/Clausier-Numerique-Responsable-V2.xlsx
+#   https://github.com/<org>/<dépôt>/releases/latest/download/clausier-numerique-responsable-v2.pdf
+# Le classeur Excel n'est pas joint : il est réservé aux adhérents (espace membre de l'INR).
 # Voir docs/publication.md.
 name: Publication
 
@@ -31,10 +32,8 @@ jobs:
       - run: python -m unittest discover -s tests
       - name: Livrables
         run: |
-          python scripts/build_excel.py
           python scripts/build_site.py
           mkdir -p dist/release
-          cp dist/excel/Clausier-Numerique-Responsable-V2.xlsx dist/release/
           cp sources/originaux/clausier-numerique-responsable-v2.pdf dist/release/
           (cd dist && zip -qr release/clausier-numerique-responsable-site.zip site)
       - uses: actions/upload-artifact@v7

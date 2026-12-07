@@ -5,6 +5,11 @@ Ce fichier suit les versions du **contenu** du clausier. Format inspiré de
 
 ## Non publié
 
+### Modifié
+
+- Le classeur Excel est réservé aux adhérents de l'INR : il se télécharge depuis l'espace
+  membre. Le site et les Releases GitHub ne le publient plus.
+
 ### Ajouté
 
 - Reprise intégrale du Clausier Numérique Responsable V2 en Markdown : 102 clauses,

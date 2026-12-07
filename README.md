@@ -15,8 +15,8 @@ segments d'achat.
 |---|---|
 | Page officielle | https://institutnr.org/clausier-numerique-ecoresponsable |
 | Document PDF (V2, 44 pages, fait foi) | [clausier-numerique-responsable-v2.pdf](https://institutnr.org/wp-content/uploads/2026/09/clausier-numerique-responsable-v2.pdf) |
-| Classeur Excel (catalogue, sélection, clauses retenues) | [Clausier-Numerique-Responsable-V2.xlsx](https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/Clausier-Numerique-Responsable-V2.xlsx) |
-| Site de consultation (recherche, sélection, exports) | https://clausier.institutnr.org/ (mise en ligne en cours) |
+| Classeur Excel (catalogue, sélection, clauses retenues) | Réservé aux adhérents de l'INR : [espace membre](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes) |
+| Site de consultation (recherche, sélection, exports) | https://clausier.institutnr.org/ |
 | Clauses au format texte | dossier [`content/clauses/`](content/clauses/) |
 
 ## Le principe d'un clausier
@@ -115,9 +115,10 @@ Le détail est dans [docs/modele-documentaire.md](docs/modele-documentaire.md).
 
 ## Publication
 
-La page du clausier sur institutnr.org renvoie vers le site, le classeur, le PDF et ce
-dépôt. Les livrables sont publiés en Release GitHub sous des noms fixes, pour des liens
-stables même après archivage : voir [docs/publication.md](docs/publication.md).
+La page du clausier sur institutnr.org renvoie vers le site, le PDF et ce dépôt. Le PDF et
+l'archive du site sont publiés en Release GitHub sous des noms fixes. Le classeur Excel est
+réservé aux adhérents de l'INR et se télécharge depuis l'espace membre : voir
+[docs/publication.md](docs/publication.md).
 
 ## Contribuer
 
