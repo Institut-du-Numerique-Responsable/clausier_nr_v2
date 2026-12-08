@@ -4,10 +4,10 @@ Généré par `python scripts/traduction.py etat`. Ne pas modifier à la main.
 
 | Indicateur | Valeur |
 |---|---|
-| Clauses traduites | 0/102 |
-| Textes manquants (clauses, pages, données) | 121 |
+| Clauses traduites | 27/102 |
+| Textes manquants (clauses, pages, données) | 93 |
 | Traductions périmées | 0 |
-| Clauses adaptées à l'international | 0 |
+| Clauses adaptées à l'international | 8 |
 
 ## Traductions périmées
 
@@ -20,37 +20,17 @@ Aucune.
 
 À relire en priorité : l'équivalent international remplace une référence propre à la France.
 
-Aucune.
+- COM-Q-01
+- COM-Q-03
+- COM-Q-04
+- COM-Q-06
+- COM-Q-08
+- COM-Q-13
+- COM-Q-14
+- COM-E-02
 
 ## Textes manquants
 
-- COM-Q-01
-- COM-Q-02
-- COM-Q-03
-- COM-Q-04
-- COM-Q-05
-- COM-Q-06
-- COM-Q-07
-- COM-Q-08
-- COM-Q-09
-- COM-Q-10
-- COM-Q-11
-- COM-Q-12
-- COM-Q-13
-- COM-Q-14
-- COM-Q-15
-- COM-Q-16
-- COM-Q-17
-- COM-E-01
-- COM-E-02
-- COM-E-03
-- COM-E-04
-- COM-E-05
-- COM-E-06
-- COM-E-07
-- COM-E-08
-- COM-E-09
-- COM-E-10
 - MAT-Q-01
 - MAT-Q-02
 - MAT-Q-03
@@ -134,7 +114,6 @@ Aucune.
 - pages/remerciements
 - pages/sources-documentaires
 - segments/cloud
-- segments/commun
 - segments/ia
 - segments/logiciels
 - segments/materiels

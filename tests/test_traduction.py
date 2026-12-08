@@ -20,6 +20,11 @@ class BacASable:
         self.tmp = Path(tempfile.mkdtemp(prefix="clausier-trad-"))
         shutil.copytree(ROOT / "content", self.tmp / "content")
         shutil.copytree(ROOT / "data", self.tmp / "data")
+        # état connu, indépendant de l'avancement de la traduction : aucun texte traduit
+        for kind in ("clauses", "segments", "pages", "site"):
+            shutil.rmtree(self.tmp / "content/en" / kind, ignore_errors=True)
+        for name in ("lexique.yml", "segments.yml", "references.yml", "metadata.yml"):
+            (self.tmp / "data/en" / name).unlink(missing_ok=True)
         self.anciens = clausier.CONTENT, clausier.DATA
         clausier.CONTENT, clausier.DATA = self.tmp / "content", self.tmp / "data"
         return self
