@@ -118,11 +118,10 @@ termes:
   categorie: Regulation, Health and Accessibility
 - terme: RGAA / WCAG
   definition: Digital accessibility frameworks (French and international) ensuring that persons with disabilities
-    can use digital services. Outside France, EN 301 549 applies, which includes WCAG.
+    can use digital services.
   categorie: Regulation, Health and Accessibility
 - terme: RGESN (French general policy framework for the ecodesign of digital services)
-  definition: Reference framework for reducing the environmental footprint of software, published by
-    the French regulators Arcep and Arcom.
+  definition: Reference framework for reducing the environmental footprint of software.
   categorie: Regulation, Health and Accessibility
 - terme: CSRD (Corporate Sustainability Reporting Directive)
   definition: European directive requiring companies to produce extended and standardised sustainability
@@ -166,8 +165,7 @@ termes:
   categorie: Regulation, Health and Accessibility
 - terme: EA / ESAT (France)
   definition: French adapted companies (entreprises adaptées) and sheltered work establishments (établissements
-    et services d'aide par le travail), mainly employing persons with disabilities. The EU equivalent is
-    sheltered workshops (Article 20 of Directive 2014/24/EU).
+    et services d'aide par le travail), mainly employing persons with disabilities.
   categorie: Circular and Social Economy
 - terme: Social and solidarity economy [FR ESS]
   definition: Economic structures or organisations combining social utility and economic performance.
@@ -251,7 +249,7 @@ termes:
   definition: Reference organisation promoting sustainable IT practices.
   categorie: Procurement and Organisation Acronyms
 - terme: FTCC (French Tech Corporate Community)
-  definition: Community of large corporations committed within the French Tech.
+  definition: Community of large corporations committed within French Tech.
   categorie: Procurement and Organisation Acronyms
 - terme: CIGREF
   definition: French association of large companies and public administrations dedicated to digital technology.
@@ -260,7 +258,7 @@ termes:
   definition: Platform assessing the CSR performance of suppliers.
   categorie: Procurement and Organisation Acronyms
 - terme: TMA (Tierce Maintenance Applicative)
-  definition: Application maintenance, outsourcing of the corrective and evolutionary maintenance of an
+  definition: Third-party application maintenance, outsourcing of the corrective and evolutionary maintenance of an
     application.
   categorie: Procurement and Organisation Acronyms
 - terme: EEA (European Economic Area) [FR EEE]

@@ -203,6 +203,37 @@ class TestYamlTraduit(unittest.TestCase):
             _, erreurs, _ = validate.check("en")
             self.assertTrue(any("lexique.yml" in e for e in erreurs), erreurs)
 
+    def test_champ_manquant_dans_une_liste_refuse(self):
+        with BacASable():
+            import yaml
+            lex = clausier.load_yaml("lexique.yml")
+            del lex["termes"][0]["categorie"]
+            segs = clausier.load_yaml("segments.yml")
+            segs["segments"][0]["sections"][0]["titre_source"] = None
+            self.ecrire("lexique.yml", yaml.safe_dump(lex, allow_unicode=True))
+            self.ecrire("segments.yml", yaml.safe_dump(segs, allow_unicode=True))
+            _, erreurs, _ = validate.check("en")
+            self.assertTrue(any("lexique.yml" in e and "categorie" in e for e in erreurs), erreurs)
+            self.assertTrue(any("segments.yml" in e and "titre_source" in e for e in erreurs), erreurs)
+
+    def test_metadata_configuration_non_traduisible(self):
+        with BacASable():
+            self.ecrire("metadata.yml", "titre: T\nmatomo:\n  site_id: 99\nlicence_contenu: null\n")
+            _, erreurs, _ = validate.check("en")
+            self.assertTrue(any("metadata.yml" in e and "matomo" in e for e in erreurs), erreurs)
+            self.assertTrue(any("metadata.yml" in e and "licence_contenu" in e for e in erreurs), erreurs)
+
+    def test_yaml_mal_forme_signale_sans_plantage(self):
+        with BacASable():
+            (clausier.DATA / "en/lexique.yml").write_text("termes: [\n  - :", encoding="utf-8")
+            _, erreurs, _ = validate.check("en")
+            self.assertTrue(any("lexique.yml" in e for e in erreurs), erreurs)
+
+    def test_yaml_vide_ne_masque_pas_le_francais(self):
+        with BacASable():
+            (clausier.DATA / "en/references.yml").write_text("", encoding="utf-8")
+            self.assertEqual(clausier.load_yaml("references.yml", "en"), clausier.load_yaml("references.yml"))
+
     def test_yaml_traduit_conforme_accepte(self):
         with BacASable():
             import yaml

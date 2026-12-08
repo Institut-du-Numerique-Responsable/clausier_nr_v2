@@ -20,7 +20,8 @@ termes:
      note: "Cahier des clauses administratives particulières : sigle français conservé entre parenthèses."}
   - {fr: "CCTP", en: "technical specifications (CCTP)",
      note: "Cahier des clauses techniques particulières : sigle français conservé entre parenthèses."}
-  - {fr: "CCAP & CCTP", en: "contract terms & technical specifications (CCAP & CCTP)"}
+  - {fr: "CCAP & CCTP", en: "contract terms & technical specifications (CCAP & CCTP)",
+     note: "Libellés courts (phase « Requirements (CCAP & CCTP) », titres de sections, colonne Excel) : sigles seuls, comme dans le V2."}
   - {fr: "Must have / Nice to have", en: "Must have / Nice to have", note: "Inchangés."}
   - {fr: "Numérique Responsable (NR)", en: "Sustainable IT"}
   - {fr: "RSE", en: "CSR (corporate social responsibility)"}
@@ -237,8 +238,9 @@ adaptations:
       reference: cite the standard only where the French text names a method.
     sources:
       - "https://www.iso.org/standard/77691.html"
-      - "https://committee.iso.org/standard/77692.html"
+      - "https://www.iso.org/standard/77692.html"
     verifie: "2026-12-08"
+    a_verifier: "URL d'ISO/IEC 30134-2 (édition 2026) à vérifier avant usage ; 77691 = partie 8 (CUE), 77692 = partie 9 (WUE)."
 
   - reference_fr: "Guide des achats numériques responsables ; CCAG-TIC ; ANCT ; CIGREF"
     clauses: []
@@ -255,3 +257,10 @@ adaptations:
     equivalent: "Already international or European: translate, do not adapt."
     sources: []
     verifie: "2026-12-08"
+
+# Points à reporter dans le rapport de traduction (règle : traduire l'ambiguïté sans trancher).
+signalements:
+  - "Lexique, REACH / RoHS : le français parle de « directives » ; REACH est un règlement (CE) n° 1907/2006. Traduit fidèlement."
+  - "Segment 6.3 : coquille du V2 « chabot » traduite « chatbot »."
+  - "Page « Enjeux » : « plus de 7 000 entreprises » soumises à la CS3D ; Omnibus I (directive (UE) 2026/470) a relevé les seuils. Traduire fidèlement (tâche 14) et signaler l'écart."
+  - "SecNumCloud : BSI C5 n'a pas d'exigence d'immunité aux lois extra-européennes ; la note d'adaptation de COM-Q-13 doit le dire."

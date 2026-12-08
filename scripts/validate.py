@@ -24,6 +24,7 @@ from collections import Counter
 from pathlib import Path
 
 import fastjsonschema
+import yaml
 
 sys.path.insert(0, str(Path(__file__).parent))
 import clausier  # noqa: E402
@@ -237,15 +238,45 @@ def check_traduction(lang):
                 warnings.append(f"{rel}: traduction périmée (la page française a changé)")
 
     for name in YAML_TRADUITS:
-        etat = clausier.etat_yaml(name, lang)
-        if etat == "perimee":
-            warnings.append(f"data/{lang}/{name}: traduction périmée ou sans empreinte")
-        if etat != "non_traduite":
-            try:
+        try:
+            etat = clausier.etat_yaml(name, lang)
+            if etat == "perimee":
+                warnings.append(f"data/{lang}/{name}: traduction périmée ou sans empreinte")
+            if etat != "non_traduite":
                 errors += [f"data/{lang}/{name}: {m}" for m in structure_yaml(name, lang)]
-            except Exception as exc:
-                errors.append(f"data/{lang}/{name}: illisible ou incomplet ({exc!r})")
+        except Exception as exc:
+            errors.append(f"data/{lang}/{name}: illisible ou incomplet ({exc!r})")
     return traduites, errors, warnings
+
+
+METADATA_TRADUISIBLE = {"traduction": None, "titre": None, "date_source": None, "pilotage": None,
+                        "licence_contenu": {"url", "mention", "attribution", "nom"}}
+
+
+def champs_listes(fr, tr, chemin=""):
+    """Dans les listes (remplacées en bloc à la fusion), chaque élément traduit garde les clés
+    de l'élément français, avec une valeur non vide (les listes vides du français exceptées)."""
+    out = []
+    if isinstance(fr, dict) and isinstance(tr, dict):
+        for k in fr:
+            if k in tr:
+                out += champs_listes(fr[k], tr[k], f"{chemin}{k}.")
+    elif isinstance(fr, list) and isinstance(tr, list):
+        for i, (a, b) in enumerate(zip(fr, tr)):
+            if isinstance(a, dict):
+                if not isinstance(b, dict):
+                    out.append(f"{chemin}{i} : élément mal formé")
+                    continue
+                for k in a.keys() - b.keys():
+                    out.append(f"{chemin}{i} : champ « {k} » manquant")
+                for k in b.keys() - a.keys():
+                    out.append(f"{chemin}{i} : champ « {k} » inconnu du français")
+                for k in a.keys() & b.keys():
+                    if b[k] in (None, "") or (b[k] == [] and a[k] != []):
+                        out.append(f"{chemin}{i} : champ « {k} » vide")
+                    else:
+                        out += champs_listes(a[k], b[k], f"{chemin}{i}.{k}.")
+    return out
 
 
 def structure_yaml(name, lang):
@@ -253,6 +284,21 @@ def structure_yaml(name, lang):
     numéros, préfixes et adresses ne se traduisent pas."""
     fr, tr = clausier.load_yaml(name), clausier.load_yaml(name, lang)
     out = []
+    if name == "metadata.yml":
+        brut = yaml.safe_load((clausier.DATA / lang / name).read_text(encoding="utf-8")) or {}
+        for k, v in brut.items():
+            if k not in METADATA_TRADUISIBLE:
+                out.append(f"clé « {k} » non traduisible (configuration commune : data/{name})")
+            elif isinstance(METADATA_TRADUISIBLE[k], set):
+                if not isinstance(v, dict):
+                    out.append(f"« {k} » doit rester un dictionnaire")
+                else:
+                    out += [f"clé « {k}.{x} » non traduisible" for x in v if x not in METADATA_TRADUISIBLE[k]]
+        lic = tr.get("licence_contenu")
+        if not isinstance(lic, dict) or not all(lic.get(x) for x in ("mention", "attribution", "url", "court")):
+            out.append("licence_contenu incomplet (mention, attribution, url, court)")
+        return out
+    out += champs_listes(fr, tr)
     if name == "segments.yml":
         if list(tr["phases"]) != list(fr["phases"]):
             out.append(f"phases {list(tr['phases'])} différentes du français")

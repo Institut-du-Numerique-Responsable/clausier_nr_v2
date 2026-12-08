@@ -109,7 +109,7 @@ def load_yaml(name, lang="fr"):
     data = yaml.safe_load((DATA / name).read_text(encoding="utf-8"))
     tr = DATA / lang / name
     if lang != "fr" and tr.exists():
-        data = fusion(data, yaml.safe_load(tr.read_text(encoding="utf-8")))
+        data = fusion(data, yaml.safe_load(tr.read_text(encoding="utf-8")) or {})
     return data
 
 
