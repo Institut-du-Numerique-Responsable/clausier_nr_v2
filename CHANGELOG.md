@@ -11,10 +11,10 @@ Rien pour l'instant.
 
 ### Ajouté
 
-- Version anglaise du clausier : site sous `/en/`, classeur Excel et PDF anglais. Le site
-  publie les clauses au fil de la traduction ; une clause non traduite reste en français,
-  signalée par un bandeau. Le classeur et le PDF anglais ne se génèrent qu'une fois la
-  traduction complète.
+- Version anglaise complète du clausier (102 clauses) : site sous `/en/`, PDF anglais
+  joint à la Release GitHub, classeur anglais dans l'espace membre de l'INR. Si une
+  traduction prend du retard sur le français, le site affiche la clause française avec un
+  bandeau ; le classeur et le PDF anglais ne se génèrent qu'avec une traduction complète.
 - Adaptation internationale : quand une clause cite une loi, une norme ou un dispositif
   français, la version anglaise donne l'équivalent européen ou international et garde la
   référence française en option pour la France. Une note d'adaptation sourcée l'explique.

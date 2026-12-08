@@ -10,7 +10,7 @@ Before presenting the standard clauses for each purchasing segment, it is worth 
 The stages of a call for tenders are generally as follows:
 
 1. **Identification of the need**: definition of the need and of the technical specifications of the product or service sought;
-2. **Preparation of the tender documents**: drafting of the specifications and consultation documents, the evaluation criteria, the instructions for bidders and the contractual conditions that define the terms and criteria of the call for tenders;
+2. **Preparation of the tender documents**: drafting of the specifications and tender documents, the evaluation criteria, the instructions for bidders and the contractual conditions that define the terms and criteria of the call for tenders;
 3. **Publication of the call for tenders**: dissemination of the contract notice and advertising, which announce the business opportunity to interested suppliers;
 4. **Receipt of bids**: receipt and analysis of the bids from interested bidders, which must comply with the specified requirements and the terms of the call for tenders;
 5. **Evaluation of bids:** choice of the successful bidder(s), according to the previously established selection criteria (quality, price, lead times, …), which include technical, financial and compliance evaluations. If necessary, negotiations may be held with some bidders to clarify or improve the terms of the bid;

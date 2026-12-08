@@ -87,7 +87,7 @@ accueil:
     <p>The Excel workbook of the clause book is reserved for INR members: download it from
     <a href="{membres}">the members' area</a>.</p>
     <p class="discret">Original document, in French: <a href="{ra}telechargements/{pdf}" hreflang="fr">Clausier V2, PDF</a>
-    ({taille}, 44 pages). English PDF: coming soon.</p>
+    ({taille}, 44 pages). <a href="https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/sustainable-it-procurement-clause-book-v2.pdf">English PDF</a> (61 pages).</p>
   matrice: |-
     <caption>Number of clauses by segment and part</caption>
     <thead><tr><th scope="col">Procurement segment</th><th scope="col">Questionnaire<br>RFI/RFP</th><th scope="col">Requirements<br>contract terms &amp; specifications</th></tr></thead>
@@ -175,8 +175,8 @@ pages:
     {remerciements}
     <h2>Excel workbook</h2>
     <p><b>Paul Saulnier</b> — Initial contribution to structuring and preparing the Excel
-    workbook of the Clausier Numérique Responsable V2. The workbook and the site reuse his column
-    model, his classification by segment, sub-segment and phase, and his categorised glossary.</p>
+    workbook of the Clausier Numérique Responsable V2. The workbook and the site reuse the column
+    model, the classification by segment, sub-segment and phase, and the categorised glossary from this work.</p>
     <h2>English version</h2>
     <p>This English version is a translation and international adaptation of version 2.1 of the
     Clausier Numérique Responsable. Where a clause refers to French law or a French standard, an
@@ -350,7 +350,7 @@ excel:
   credits:
     titre: "Credits"
     h_classeur: "Excel workbook"
-    saulnier: "Paul Saulnier — Initial contribution to structuring and preparing the Excel workbook of the Clausier Numérique Responsable V2. This workbook reuses his column model, his classification by segment, sub-segment and phase, and his categorised glossary."
+    saulnier: "Paul Saulnier — Initial contribution to structuring and preparing the Excel workbook of the Clausier Numérique Responsable V2. This workbook reuses the column model, the classification by segment, sub-segment and phase, and the categorised glossary from this work."
     h_v2: "Sustainable IT Procurement Clause Book V2"
     coordination: "Coordination: {editeurs}."
     pilotage: "Project leads: {pilotage}."

@@ -77,7 +77,7 @@ references:
   - id: cs3d
     categorie: reglementation
     titre_fr: "Devoir de vigilance des entreprises en matière de durabilité (CS3D), Commission européenne"
-    titre_en: "Corporate sustainability due diligence (CS3D), European Commission"
+    titre_en: "Corporate sustainability due diligence (CSDDD), European Commission"
     url: "https://commission.europa.eu/business-economy-euro/doing-business-eu/corporate-sustainability-due-diligence_en"
     motifs: ['\bCS3D\b', '\bCSDDD\b']
   - id: csrd-portail-rse
@@ -244,6 +244,7 @@ references:
     titre_fr: "Label Engagé RSE (AFNOR)"
     titre_en: "Engagé RSE CSR label (AFNOR)"
     url: "https://www.afnor.org/en/news/corporate-social-responsibility/csr-label/"
+    motifs: ['Engagé RSE']
   - id: certification-nr
     categorie: labels
     titre_fr: "Certification Numérique Responsable (INR, isit-europe.org)"
@@ -321,6 +322,7 @@ references:
     titre_fr: "Electricity 2024, résumé (Agence internationale de l'énergie)"
     titre_en: "Electricity 2024, executive summary (International Energy Agency)"
     url: "https://www.iea.org/reports/electricity-2024/executive-summary"
+  # Organisations
   - id: institut-nr
     categorie: organisations
     titre_fr: "Institut du Numérique Responsable (INR)"
