@@ -68,8 +68,26 @@ partagent `IA-Q`, numérotés à la suite (6.3, puis 6.4, puis 6.5), comme dans 
 | `content/pages/*.md` | Pages du V2 : couverture, remerciements, enjeux, approche, comment lire, sources, mentions finales |
 | `content/segments/*.md` | Texte des sections de segment (définitions 3.1, 6.1, 6.2…) ; le marqueur `<!-- clauses section="2.1" -->` indique où le site insère la liste des clauses |
 | `content/site/*.md` | Pages rédigées pour le site (hors V2) |
-| `data/lexique.yml` | Lexique du V2, 93 termes |
+| `data/lexique.yml` | Lexique du V2, 93 termes, plus l'entrée IRN ajoutée en 2.1 |
 | `data/references.yml` | Sources documentaires du V2 |
+| `data/references-citees.yml` | Tous les documents cités par le clausier, titres en français et en anglais (page « Références citées ») |
+
+Un texte hors clauses corrigé depuis le V2 porte, comme une clause, une entrée
+`modifications` dans son en-tête, avec le paragraphe d'origine :
+
+```yaml
+modifications:
+  - date: "2026-12-08"
+    description: "Définition de l'AI Act : texte officiel de l'article 3, point 1."
+    texte_v2: "…paragraphe du V2…"
+```
+
+## Version anglaise
+
+Chaque fichier français peut avoir sa traduction au même chemin sous `content/en/` ; les
+données anglaises sont sous `data/en/`. L'en-tête d'une clause anglaise ne garde que
+`id`, `titre`, `adaptation` et `traduction` (empreinte du français, date) ; le reste vient
+de la clause française. Détails : [traduction.md](traduction.md).
 
 ## Traçabilité
 

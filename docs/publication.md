@@ -7,8 +7,9 @@
 | Page officielle (point d'entrée public) | https://institutnr.org/clausier-numerique-ecoresponsable (WordPress de l'INR) |
 | Sources, issues, pull requests, Releases | https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2 |
 | Site de consultation | https://clausier.institutnr.org/ : hébergement OVH mutualisé de l'INR (`ovh-cluster127`), dossier `~/clausier` (Multisite créé le 19/10/2026, avec `www.clausier`) |
-| PDF du V2, archive du site | Releases GitHub, noms de fichiers fixes |
-| Classeur Excel | Espace membre de l'INR uniquement (téléchargement authentifié, voir plus bas) |
+| Site anglais | https://clausier.institutnr.org/en/ |
+| PDF du V2, PDF anglais, archive du site | Releases GitHub, noms de fichiers fixes |
+| Classeurs Excel, français et anglais | Espace membre de l'INR uniquement (téléchargement authentifié, voir plus bas) |
 
 ## Liens à mettre sur la page WordPress
 
@@ -17,6 +18,7 @@
 | Consulter le clausier en ligne | `https://clausier.institutnr.org/` |
 | Télécharger le PDF | `https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/clausier-numerique-responsable-v2.pdf` |
 | Download the PDF (English) | `https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/sustainable-it-procurement-clause-book-v2.pdf` (à partir de la Release v2.1.0) |
+| English version (site) | `https://clausier.institutnr.org/en/` |
 | Contribuer sur GitHub | `https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2` |
 
 Les adresses `releases/latest/download/…` existent dès la première Release (tag `v…`).
@@ -34,7 +36,8 @@ publient ; un test vérifie que `dist/site/` ne contient aucun `.xlsx`.
   aux adhérents connectés, après contrôle du nonce.
 - Le fichier se trouve hors de la racine web de l'espace membre, dans le dossier privé des
   téléchargements adhérents (sous-dossier `clausier-numerique-responsable`).
-- Pour une nouvelle version : `make excel`, puis remplacer le fichier dans ce dossier.
+- Pour une nouvelle version : `make excel excel-en`, puis remplacer les fichiers dans ce
+  dossier. Classeur anglais : `Sustainable-IT-Procurement-Clause-Book-V2.xlsx`.
 
 Le site renvoie vers la page WordPress et vers le dépôt en pied de page
 (`data/metadata.yml`, bloc `liens`).
@@ -70,10 +73,25 @@ make indexnow       # envoie les URL du sitemap ; la clé est dans data/metadata
 
 ## Publier une version
 
-1. Mettre à jour `CHANGELOG.md` et `data/metadata.yml` (version).
-2. Fusionner sur `main`, puis créer un tag : `git tag v2.0.1 && git push origin v2.0.1`.
-3. Le workflow `publication.yml` crée la Release avec le classeur, le PDF et l'archive du site.
-4. `make deploy` pour mettre le site à jour sur OVH, puis `make indexnow`.
+1. Mettre à jour `CHANGELOG.md` et `data/metadata.yml` (version), puis l'empreinte de la
+   traduction : `scripts/traduction.py empreinte data/metadata.yml`, et la version dans
+   `data/i18n/en.yml` et `data/en/metadata.yml`.
+2. Vérifier : `make validate validate-en traduction test` ; le rapport de traduction doit
+   indiquer 0 texte manquant et 0 traduction périmée pour joindre le PDF anglais.
+3. Fusionner sur `main`, puis créer un tag annoté :
+   `git tag -a v2.1.0 -m "…" && git push origin v2.1.0`.
+4. Le workflow `publication.yml` crée la Release avec le PDF du V2, le PDF anglais et
+   l'archive du site. Vérifier que la Release porte les trois fichiers et que les adresses
+   `releases/latest/download/…` répondent.
+5. `make deploy` pour mettre le site à jour sur OVH, puis `make indexnow`.
+6. Remplacer les classeurs de l'espace membre (voir plus haut).
+7. Mettre à jour la page WordPress si un lien change.
+
+Un workflow invalide ne se déclenche pas : GitHub affiche un échec en 0 seconde et ne crée
+aucune Release. `tests/test_pdf_en.py` lit donc `publication.yml` comme YAML. Si un tag a
+été poussé sur un workflow cassé, corrigez le workflow sur `main`, puis déplacez le tag :
+`git tag -d vX.Y.Z && git push origin :refs/tags/vX.Y.Z`, puis recréez-le sur le nouveau
+commit.
 
 ## Archivage
 

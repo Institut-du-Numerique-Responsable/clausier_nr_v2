@@ -2,20 +2,34 @@
 
 ## Principe
 
-Le Markdown est la seule source éditoriale. Les livrables sont générés, reproductibles et
-jamais modifiés à la main.
+Le Markdown est la seule source éditoriale. Les scripts génèrent les livrables ; personne
+ne les modifie à la main, et deux générations du même contenu donnent les mêmes fichiers.
 
 ```
 sources/originaux/  ──(migration unique : scripts/migrate.py)──►  content/ + data/
                                                                        │
                        scripts/validate.py  ◄──────────────────────────┤
                        scripts/check_integrity.py (face au V2) ◄───────┤
-                                                                       ├──► scripts/build_excel.py ──► dist/excel/*.xlsx
-                                                                       └──► scripts/build_site.py  ──► dist/site/
+                                                                       ├──► scripts/build_excel.py ──► dist/excel/*.xlsx  (fr, en)
+content/en/ + data/en/ (traduction) ──► scripts/validate.py --lang en ─┼──► scripts/build_site.py  ──► dist/site/ et dist/site/en/
+             scripts/traduction.py (empreintes, état) ◄────────────────┴──► scripts/build_pdf.py   ──► dist/pdf/ (anglais)
 ```
 
 `scripts/clausier.py` lit le référentiel (clauses, pages, données) pour tous les autres
-scripts. Il ne dépend que de PyYAML.
+scripts, dans les deux langues. Il ne dépend que de PyYAML.
+
+| Script | Rôle |
+|---|---|
+| `clausier.py` | Chargement des clauses, pages, segments et données ; fusion d'une traduction avec la clause française |
+| `validate.py` | Contrôle du français ; `--lang en` contrôle la traduction |
+| `check_integrity.py` | Comparaison au document V2 (ODT et PDF) |
+| `traduction.py` | Empreintes (`empreinte`) et état de la traduction (`etat`) |
+| `references.py` | Liste des références citées et recherche des citations |
+| `build_excel.py` | Classeurs Excel, `--lang fr` ou `en` |
+| `build_site.py` | Site statique bilingue |
+| `build_pdf.py` | PDF anglais balisé (WeasyPrint, PDF/UA-1) |
+| `deploy_ovh.sh`, `indexnow.py` | Déploiement sur OVH, signalement aux moteurs IndexNow |
+| `migrate.py`, `odt_extract.py`, `audit_compare.py` | Migration initiale depuis l'ODT V2, outils d'audit |
 
 ## Décisions
 
@@ -28,12 +42,20 @@ scripts. Il ne dépend que de PyYAML.
 | Base de données, back-end | Aucun | 102 fichiers suffisent ; la sélection est stockée dans le navigateur |
 | Classeur | openpyxl, formules INDEX/MATCH, aucune macro | Compatible Excel 2007+ et LibreOffice ; pas de FILTER (Excel 365 seulement) |
 | Hébergement | OVH mutualisé de l'INR (cluster127), par `rsync` | Infrastructure déjà utilisée par l'INR (esr.institutnr.org) ; `.htaccess` avec CSP stricte ; GitHub garde les sources et les Releases |
+| Traduction | Fichiers parallèles sous `content/en/`, empreinte SHA-256 du français dans chaque fichier | Un traducteur travaille fichier par fichier ; une modification du français rend la traduction « périmée » sans rien casser ; le site affiche le français tant qu'une clause n'est pas traduite |
+| Libellés d'interface | `data/i18n/<langue>.yml`, clés identiques dans toutes les langues (test) | Une seule source pour le site, les classeurs et le PDF |
+| PDF anglais | WeasyPrint, CSS paged media, balisage PDF/UA-1 | Python seul, pas de navigateur sans tête ; le PDF français reste le document V2 d'origine, qui fait foi |
 
 ## Site
 
-- 122 pages HTML statiques. Adresses relatives : le site fonctionne à la racine d'un
-  domaine, dans un sous-dossier ou ouvert en local.
-- Adresse stable par clause : `clausier/clauses/<ID>/`.
+- 250 pages HTML statiques, dont 125 en anglais sous `en/`. Adresses relatives : le site
+  fonctionne à la racine d'un domaine, dans un sous-dossier ou ouvert en local.
+- Adresse stable par clause : `clausier/clauses/<ID>/`, et `en/clausier/clauses/<ID>/`.
+- Chaque page porte ses balises `hreflang` (fr, en, x-default) et un lien de bascule vers
+  l'autre langue. Une page anglaise périmée affiche un bandeau ; une page non traduite
+  sert le français avec un bandeau et passe en `noindex`.
+- Page `references/` (et `en/references/`) : documents cités, générée depuis
+  `data/references-citees.yml`.
 - Un seul fichier CSS (~10 Ko) et un seul script (~11 Ko), aucune police téléchargée,
   aucune ressource externe, aucun cookie, aucun traceur.
 - Amélioration progressive : sans JavaScript, le catalogue et toutes les fiches restent
@@ -46,18 +68,20 @@ scripts. Il ne dépend que de PyYAML.
 ## Classeur
 
 Feuilles : Présentation, Catalogue, Sélection, Clauses retenues, Lexique, Références,
-Crédits. La colonne « Retenir » de la feuille Sélection (liste Oui/Non) alimente un rang
+Crédits. Le classeur anglais porte les mêmes feuilles (Presentation, Catalogue, Selection,
+Selected clauses, Glossary, References, Credits), une colonne « Adaptation note » et la
+valeur « Yes ». La colonne « Retenir » de la feuille Sélection (liste Oui/Non) alimente un rang
 (`COUNTIF`), que la feuille Clauses retenues lit par `INDEX/MATCH`. Le fichier est
 reproductible octet pour octet (dates figées dans l'archive).
 
-## PDF (phase ultérieure)
+## PDF
 
-Non réalisé. Option recommandée : une page « clausier complet » du site, mise en forme pour
-l'impression (CSS paged media), convertie en PDF par Chrome sans tête
-(`--print-to-pdf`) dans la CI. Alternatives : WeasyPrint (dépendances système Pango), ou
-génération d'un ODT puis conversion LibreOffice, plus proche de la mise en page d'origine
-mais plus lourde à maintenir. En attendant, la page « Ma sélection » s'imprime en PDF et le
-PDF V2 d'origine est proposé au téléchargement.
+Le PDF français reste le document V2 d'origine (`sources/originaux/`), publié tel quel : il
+fait foi. `scripts/build_pdf.py` génère le PDF anglais avec WeasyPrint : couverture, table
+des matières, pages du document, segments et clauses dans l'ordre du V2, lexique. Le
+fichier est balisé (PDF/UA-1) pour les lecteurs d'écran. Le script refuse de générer le PDF
+si une traduction manque ou a pris du retard sur le français. La page « Ma sélection » du
+site s'imprime aussi en PDF.
 
 ## Écoconception
 

@@ -21,6 +21,10 @@ Rien pour l'instant.
   La version française fait foi.
 - Glossaire de traduction (`data/en/glossaire-traduction.yml`) et rapport de traduction
   (`docs/audit/rapport-traduction.md`).
+- Documentation de la version anglaise (`docs/traduction.md`) :
+  fichiers, règles de traduction, adaptation internationale, empreintes, procédure quand le
+  français change. README, architecture, maintenance, publication et guide de contribution
+  décrivent les deux langues.
 - Lexique : entrée IRN (Indice de Résilience Numérique, association aDRI).
 - Balises `hreflang` entre les pages françaises et anglaises.
 - Signalement des pages du site à Bing par IndexNow.

@@ -6,8 +6,12 @@ questionnaires pour évaluer les soumissionnaires (RFI/RFP) et exigences pour le
 charges (CCAP & CCTP), chacune en deux niveaux, *Must have* et *Nice to have*.
 
 La French Tech Corporate Community (FTCC) et l'Institut du Numérique Responsable (INR)
-coordonnent le clausier. La version 2.0 (août 2026) compte 102 clauses, réparties en six
-segments d'achat.
+coordonnent le clausier. Il compte 102 clauses, réparties en six segments d'achat. La
+version 2.0 (août 2026) a fixé le texte ; la version 2.1 (décembre 2026) ajoute la version
+anglaise, la page des références citées et trois corrections du texte français.
+
+*English: the **Sustainable IT Procurement Clause Book** is the English version of this
+clause book, at https://clausier.institutnr.org/en/. The French version prevails.*
 
 ## Accéder au clausier
 
@@ -17,7 +21,15 @@ segments d'achat.
 | Document PDF (V2, 44 pages, fait foi) | [clausier-numerique-responsable-v2.pdf](https://institutnr.org/wp-content/uploads/2026/09/clausier-numerique-responsable-v2.pdf) |
 | Classeur Excel (catalogue, sélection, clauses retenues) | Réservé aux adhérents de l'INR : [espace membre](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes) |
 | Site de consultation (recherche, sélection, exports) | https://clausier.institutnr.org/ |
+| Documents cités par le clausier | https://clausier.institutnr.org/references/ |
 | Clauses au format texte | dossier [`content/clauses/`](content/clauses/) |
+
+| English version | Link |
+|---|---|
+| Website | https://clausier.institutnr.org/en/ |
+| PDF (61 pages, tagged) | [sustainable-it-procurement-clause-book-v2.pdf](https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/sustainable-it-procurement-clause-book-v2.pdf) |
+| Excel workbook | INR members only: [member area](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes) |
+| Clauses as text | folder [`content/en/clauses/`](content/en/clauses/) |
 
 ## Le principe d'un clausier
 
@@ -46,14 +58,20 @@ tirent le classeur Excel et le site : pour corriger une clause, vous modifiez so
 Markdown, et la génération suivante met à jour les deux livrables.
 
 ```
-content/clauses/*.md  ──►  scripts/  ──►  dist/excel/   classeur Excel
-     (source)                       └──►  dist/site/    site statique (recherche, sélection, exports)
+content/clauses/*.md     ──►  scripts/  ──►  dist/excel/   classeurs Excel (français, anglais)
+content/en/clauses/*.md              ├──►  dist/site/    site statique, /en/ pour l'anglais
+     (sources)                       └──►  dist/pdf/     PDF anglais
 ```
+
+Le PDF français reste le document V2 d'origine, qui fait foi. La version anglaise suit
+le français : chaque fichier anglais garde l'empreinte du texte français qu'il traduit, et
+les contrôles signalent une traduction en retard. Voir [docs/traduction.md](docs/traduction.md).
 
 ## Démarrer
 
-Prérequis : Python 3.10 ou plus. Facultatif : poppler (`pdftotext`) et LibreOffice pour
-deux contrôles.
+Prérequis : Python 3.10 ou plus. Pour le PDF anglais : Pango (WeasyPrint). Facultatif :
+poppler (`pdftotext`) et LibreOffice pour deux contrôles, Node.js pour le test du script
+du site.
 
 ```sh
 make install     # environnement .venv et dépendances
@@ -65,11 +83,16 @@ make serve       # site sur http://127.0.0.1:8000/
 
 | Commande | Effet |
 |---|---|
-| `make validate` | Schéma des en-têtes, identifiants, rubriques, notes, liens internes |
+| `make validate` | Schéma des en-têtes, identifiants, rubriques, notes, listes, liens internes |
+| `make validate-en` | Traduction anglaise : en-têtes, rubriques alignées sur le français, notes d'adaptation |
+| `make traduction` | État de la traduction ; écrit `docs/audit/rapport-traduction.md` |
 | `make integrity` | Compare le Markdown au document V2 ; écrit `docs/audit/rapport-integrite.md` |
 | `make excel` | `dist/excel/Clausier-Numerique-Responsable-V2.xlsx` |
-| `make site` | `dist/site/` (classeur inclus en téléchargement) |
-| `make test` | Tests documentaires, classeur, site, cohérence entre formats |
+| `make excel-en` | `dist/excel/Sustainable-IT-Procurement-Clause-Book-V2.xlsx` (traduction complète exigée) |
+| `make pdf-en` | `dist/pdf/sustainable-it-procurement-clause-book-v2.pdf` (traduction complète exigée) |
+| `make site` | `dist/site/`, français et anglais |
+| `make test` | Tests documentaires, classeurs, site, PDF, traduction, références citées |
+| `make deploy` | Publie le site sur l'hébergement OVH de l'INR, puis `make indexnow` |
 
 ## Organisation
 
@@ -79,13 +102,16 @@ make serve       # site sur http://127.0.0.1:8000/
 | `content/segments/` | Introductions et définitions de chaque segment (texte du V2) |
 | `content/pages/` | Pages du V2 hors clauses : enjeux, approche, comment lire, remerciements… |
 | `content/site/` | Pages propres au site : mode d'emploi, méthodologie, contribuer, mentions légales |
-| `data/` | Segments et phases, rubriques autorisées, lexique, références, métadonnées |
-| `schemas/` | Schéma JSON de l'en-tête d'une clause |
-| `scripts/` | Validation, intégrité, génération Excel et site, migration initiale |
+| `content/en/` | Version anglaise, même arborescence que `content/` |
+| `data/` | Segments et phases, rubriques autorisées, lexique, références, métadonnées, références citées |
+| `data/en/` | Données anglaises et glossaire de traduction |
+| `data/i18n/` | Libellés du site, des classeurs et du PDF (`fr.yml`, `en.yml`) |
+| `schemas/` | Schémas JSON de l'en-tête d'une clause, française et anglaise |
+| `scripts/` | Validation, intégrité, traduction, génération Excel, site et PDF, déploiement |
 | `site/assets/` | Feuille de style et script du site |
 | `sources/` | Documents d'origine, copies figées et empreintes (`manifest.yml`) |
 | `tests/` | Tests (`unittest`, aucune dépendance de test) |
-| `docs/` | Architecture, modèle documentaire, maintenance, charte, audit |
+| `docs/` | Architecture, modèle documentaire, traduction, maintenance, publication, charte, audit |
 
 ## Une clause
 
@@ -115,9 +141,10 @@ Le détail est dans [docs/modele-documentaire.md](docs/modele-documentaire.md).
 
 ## Publication
 
-La page du clausier sur institutnr.org renvoie vers le site, le PDF et ce dépôt. Le PDF et
-l'archive du site sont publiés en Release GitHub sous des noms fixes. Le classeur Excel est
-réservé aux adhérents de l'INR et se télécharge depuis l'espace membre : voir
+La page du clausier sur institutnr.org renvoie vers le site, les PDF et ce dépôt. Le PDF
+français, le PDF anglais et l'archive du site sont publiés en Release GitHub sous des noms
+fixes. Les classeurs Excel, français et anglais, sont réservés aux adhérents de l'INR et
+se téléchargent depuis l'espace membre : voir
 [docs/publication.md](docs/publication.md).
 
 ## Contribuer
