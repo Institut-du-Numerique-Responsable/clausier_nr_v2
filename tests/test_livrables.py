@@ -296,3 +296,25 @@ class TestSite(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def texte_des_clauses(site):
+    """{ID: texte des rubriques, niveaux et notes de la fiche}, balises retirées."""
+    import html as _html
+    out = {}
+    for page in sorted((site / "clausier/clauses").glob("*/index.html")):
+        h = page.read_text(encoding="utf-8")
+        blocs = re.findall(r'<section class="(?:rubrique|niveau [^"]*) contenu">(.*?)</section>', h, re.S)
+        blocs += re.findall(r'<div class="footnotes">(.*?)</div>', h, re.S)
+        texte = _html.unescape(re.sub(r"<[^>]+>", " ", " ".join(blocs)))
+        out[page.parent.name] = re.sub(r"\s+", " ", texte).strip()
+    return out
+
+
+class TestNonRegressionFrancais(unittest.TestCase):
+    """Le site français peut évoluer (mise en page, libellés), pas le texte des clauses."""
+    REF = ROOT / "tests/donnees/reference-fr-clauses.json"
+
+    def test_texte_des_clauses_identique_a_la_reference(self):
+        ref = json.loads(self.REF.read_text(encoding="utf-8"))
+        self.assertEqual(texte_des_clauses(TMP / "site"), ref)
