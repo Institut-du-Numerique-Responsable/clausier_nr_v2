@@ -341,7 +341,7 @@ excel:
   retenues:
     consigne: "Clauses selected in the “{selection}” sheet, gathered automatically. Do not type here."
   references:
-    intro: "Reference documents cited by the clause book (“Sources documentaires” section of V2)."
+    intro: "Reference documents cited by the clause book (“Sources documentaires”, i.e. reference documents, section of V2)."
   credits:
     titre: "Credits"
     h_classeur: "Excel workbook"
@@ -349,6 +349,7 @@ excel:
     h_v2: "Sustainable IT Procurement Clause Book V2"
     coordination: "Coordination: {editeurs}."
     pilotage: "Project leads: {pilotage}."
+    sep_pilotage: "; "
     h_remerciements: "Acknowledgements (V2 text)"
     h_licence: "Licence"
     citer: "Cite as: {attribution}"

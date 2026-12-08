@@ -63,6 +63,24 @@ class TraductionIncomplete(Exception):
     """Classeur traduit demandé alors que des textes manquent ou sont périmés."""
 
 
+def cite_feuille(nom):
+    """Nom de feuille tel qu'il s'écrit dans une formule : entre apostrophes, apostrophes doublées."""
+    return "'" + nom.replace("'", "''") + "'"
+
+
+def cles_manquantes(ref, autre, pre=""):
+    """Clés (pointées) de ref absentes de autre, listes comprises (même longueur attendue)."""
+    out = []
+    for k, v in ref.items():
+        if k not in autre:
+            out.append(pre + k)
+        elif isinstance(v, dict):
+            out += cles_manquantes(v, autre[k] if isinstance(autre[k], dict) else {}, f"{pre}{k}.")
+        elif isinstance(v, list) and (not isinstance(autre[k], list) or len(autre[k]) != len(v)):
+            out.append(pre + k)
+    return out
+
+
 def sortie(lang="fr"):
     """Chemin par défaut du classeur d'une langue."""
     return DIST / clausier.load_yaml(f"i18n/{lang}.yml")["excel"]["fichier"]
@@ -216,7 +234,7 @@ class Classeur:
         for j, (h, _, _) in enumerate(self.ret_cols, start=1):
             ws.cell(2, j, h)
         style_header(ws, 2, len(self.ret_cols))
-        q_sel, q_cat = f"'{self.f['selection']}'", f"'{self.f['donnees']}'"
+        q_sel, q_cat = cite_feuille(self.f["selection"]), cite_feuille(self.f["donnees"])
         for k in range(1, n + 1):
             i = k + 2
             ws.cell(i, 1, f'=IF(B{i}="","",{k})')
@@ -283,7 +301,7 @@ class Classeur:
         r += 1
         r = text_block(ws, r, c["h_v2"], F_H2)
         r = text_block(ws, r, c["coordination"].format(editeurs=et.join(meta["editeurs"])))
-        r = text_block(ws, r, c["pilotage"].format(pilotage=" ; ".join(meta["pilotage"])), height=30)
+        r = text_block(ws, r, c["pilotage"].format(pilotage=c["sep_pilotage"].join(meta["pilotage"])), height=30)
         r += 1
         r = text_block(ws, r, c["h_remerciements"], F_H2)
         for line in remerciements.split("\n\n"):
@@ -341,6 +359,14 @@ def build(out=None, preselect=(), lang="fr", force=False):
     """Écrit le classeur d'une langue ; renvoie (chemin, nombre de clauses).
 
     Langue traduite : lève TraductionIncomplete si un texte manque ou est périmé, sauf force."""
+    if lang != "fr":
+        # libellés du classeur : chaque clé française doit exister dans la langue (même --force)
+        manque = cles_manquantes(clausier.load_yaml("i18n/fr.yml")["excel"],
+                                 clausier.load_yaml(f"i18n/{lang}.yml").get("excel", {}))
+        manque = [k for k in manque if k != "colonnes.note_adaptation"]
+        if manque:
+            raise TraductionIncomplete(f"libellés {lang} du classeur manquants (data/i18n/{lang}.yml, "
+                                       f"clé excel) : {', '.join(manque)}")
     if lang != "fr" and not force:
         import traduction
         if not traduction.complete(lang):

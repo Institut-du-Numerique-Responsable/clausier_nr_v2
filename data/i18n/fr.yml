@@ -337,6 +337,7 @@ excel:
     h_v2: "Clausier Numérique Responsable V2"
     coordination: "Coordination : {editeurs}."
     pilotage: "Pilotage : {pilotage}."
+    sep_pilotage: " ; "
     h_remerciements: "Remerciements (texte du V2)"
     h_licence: "Licence"
     citer: "À citer : {attribution}"

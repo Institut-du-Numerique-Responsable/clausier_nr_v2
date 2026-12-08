@@ -117,10 +117,47 @@ class TestClasseurEn(unittest.TestCase):
 
 
 class TestGarde(unittest.TestCase):
-    def test_refuse_traduction_incomplete(self):
-        with self.assertRaises(build_excel.TraductionIncomplete):
-            build_excel.build(TMP / "x.xlsx", lang="en")
+    def test_refuse_traduction_manquante(self):
+        """Une clause sans traduction suffit à refuser (indépendant de l'avancement réel)."""
+        fichier = next(clausier.CONTENT.joinpath("en/clauses").rglob("COM-E-01.md"))
+        sauve = fichier.read_text(encoding="utf-8")
+        fichier.unlink()
+        try:
+            with self.assertRaises(build_excel.TraductionIncomplete):
+                build_excel.build(TMP / "x.xlsx", lang="en")
+        finally:
+            fichier.write_text(sauve, encoding="utf-8")
         self.assertFalse((TMP / "x.xlsx").exists())
+
+    def test_refuse_traduction_perimee(self):
+        BAC.ecrire_en("IA-Q-06", titre="Model frugality", empreinte_ok=False)
+        try:
+            with self.assertRaises(build_excel.TraductionIncomplete) as ctx:
+                build_excel.build(TMP / "y.xlsx", lang="en")
+            self.assertIn("périmé", str(ctx.exception))
+        finally:
+            BAC.ecrire_en("IA-Q-06", titre="Model frugality")
+        self.assertFalse((TMP / "y.xlsx").exists())
+
+    def test_refuse_libelles_incomplets(self):
+        """Une clé du bloc excel présente en français mais absente en anglais : refus explicite."""
+        en = clausier.DATA / "i18n/en.yml"
+        sauve = en.read_text(encoding="utf-8")
+        en.write_text(sauve.replace('    aide_titre: "Select this clause?"\n', ""), encoding="utf-8")
+        try:
+            with self.assertRaises(build_excel.TraductionIncomplete) as ctx:
+                build_excel.build(TMP / "z.xlsx", lang="en", force=True)
+            self.assertIn("selection.aide_titre", str(ctx.exception))
+        finally:
+            en.write_text(sauve, encoding="utf-8")
+
+    def test_credits_sans_espace_francaise(self):
+        texte = " ".join(str(c.value) for row in openpyxl.load_workbook(XLSX)["Credits"].iter_rows()
+                         for c in row if c.value)
+        self.assertNotIn(" ; ", texte)
+
+    def test_nom_de_feuille_avec_apostrophe(self):
+        self.assertEqual(build_excel.cite_feuille("Owner's clauses"), "'Owner''s clauses'")
 
     def test_nom_de_fichier_par_langue(self):
         self.assertEqual(build_excel.sortie("fr").name, "Clausier-Numerique-Responsable-V2.xlsx")
