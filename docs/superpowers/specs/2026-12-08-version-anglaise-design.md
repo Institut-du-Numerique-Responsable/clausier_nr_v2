@@ -20,8 +20,10 @@ avant publication.
    - le site en `https://clausier.institutnr.org/en/` ;
    - le classeur Excel anglais (réservé aux adhérents, comme le français) ;
    - un PDF anglais mis en page (libre, CC BY 4.0).
-3. Écrire un générateur PDF depuis le Markdown, valable pour les deux langues. Il servira
-   aussi au PDF français 2.0.1 (mention CC BY), resté en attente.
+3. Écrire un générateur PDF depuis le Markdown pour la version anglaise seulement. Le PDF
+   français existant (`sources/originaux/clausier-numerique-responsable-v2.pdf`) reste le
+   PDF français, sans modification ni remplacement (décision de l'utilisateur, 8 décembre
+   2026).
 4. Adapter à l'international les critères propres à la France (référentiel, label, loi ou
    procédure française) pour qu'un acheteur belge, suisse ou d'un groupe international puisse
    les reprendre tels quels.
@@ -75,7 +77,7 @@ avant publication.
 
 | Approche | Avantages | Inconvénients |
 |---|---|---|
-| **B1. HTML vers PDF avec WeasyPrint** (retenue) | Python ; réutilise le rendu HTML du site ; même outil pour le français | Dépendances système (Pango) en CI |
+| **B1. HTML vers PDF avec WeasyPrint** (retenue) | Python ; réutilise le rendu HTML du site | Dépendances système (Pango) en CI |
 | B2. Pandoc + LaTeX | Typographie | Deuxième chaîne de gabarits ; installation TeX lourde |
 | B3. Remplissage de l'ODT puis LibreOffice | Mise en page identique au V2 | XML ODT fragile ; automatisation difficile |
 
@@ -227,7 +229,7 @@ Règles :
 
 ### 6. PDF
 
-- `scripts/build_pdf.py --lang fr|en`, WeasyPrint (version figée dans `requirements.txt`).
+- `scripts/build_pdf.py` (anglais seulement), WeasyPrint (version figée dans `requirements.txt`).
 - Gabarit HTML dédié à l'impression (`site/print/`), feuille `print.css` : format A4,
   couverture, page de crédits et licence, sommaire avec numéros de page
   (`target-counter`), pages d'introduction, un chapitre par segment, clauses en tableaux
@@ -236,9 +238,8 @@ Règles :
 - Polices : polices libres embarquées dans le PDF (pas de téléchargement côté site, la
   contrainte de sobriété porte sur le web). Choix laissé au constructeur, licence OFL.
 - Accessibilité : PDF balisé (variante PDF/UA de WeasyPrint), langue déclarée, signets.
-- Sorties : `dist/pdf/clausier-numerique-responsable-v2-markdown.pdf` (français, contrôle et
-  base du 2.0.1, non publié tant que l'INR ne l'a pas validé) et
-  `dist/pdf/sustainable-it-procurement-clause-book-v2.pdf` (anglais).
+- Sortie : `dist/pdf/sustainable-it-procurement-clause-book-v2.pdf`. Aucun PDF français
+  généré ; le PDF français V2 et ses liens (site, Release, page INR) ne changent pas.
 - CI : installer les bibliothèques Pango ; vérifier que le PDF s'ouvre, compte les clauses
   attendues (`pdftotext`) et ne contient aucune rubrique vide.
 
@@ -275,6 +276,7 @@ Règles :
 - Pas de relecture FTCC ; accord obtenu.
 - Publication au fil de l'eau ; une clause française modifiée devra être adaptée en anglais.
 - Critères propres à la France adaptés à l'international dans la version anglaise.
+- Le PDF français existant reste le PDF français : aucun PDF français généré.
 
 ## Choix de Claude (à vérifier)
 
@@ -286,7 +288,6 @@ Règles :
 - Traduction périmée : avertissement en CI et bandeau sur le site, sans blocage du
   déploiement ; Excel et PDF anglais générés seulement sans traduction manquante ni périmée.
 - Texte non traduit affiché en français sur `/en/`, avec bandeau.
-- Le PDF français généré n'est pas publié tant que l'INR ne l'a pas validé.
 
 ## Laissé au constructeur
 

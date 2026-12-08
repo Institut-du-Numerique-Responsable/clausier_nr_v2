@@ -1,6 +1,6 @@
 # Rapport d'intégrité documentaire
 
-Généré le 2026-10-19 par `scripts/check_integrity.py`. Ne pas modifier à la main.
+Généré le 2026-12-07 par `scripts/check_integrity.py`. Ne pas modifier à la main.
 
 Référence : **le PDF V2 fait foi** (`sources/originaux/clausier-numerique-responsable-v2.pdf`, 44 pages). L'ODT dont il est le rendu (`clausier-numerique-responsable-v2.odt`) sert à extraire la structure des tableaux ; les deux sont comparés au Markdown.
 
