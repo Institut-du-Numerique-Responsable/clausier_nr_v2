@@ -7,7 +7,23 @@
 
 lang: "fr"
 og_locale: "fr_FR"
-description: "Clausier Numérique Responsable de l'INR et de la FTCC : 102 clauses types pour intégrer le numérique responsable dans les achats IT (RFI/RFP, CCAP/CCTP, contrats). Licence CC BY 4.0."
+description: "Clausier de l'INR et de la FTCC : 102 clauses types pour intégrer le numérique responsable dans vos achats IT (RFI/RFP, CCAP/CCTP). Licence CC BY 4.0."
+image_partage_alt: "Clausier Numérique Responsable : 102 clauses types pour les achats IT, par l'INR et la FTCC"
+# Description (balise meta) propre à une page : chemin relatif à la racine de la langue
+descriptions:
+  "a-propos/": "Pourquoi le clausier numérique responsable : enjeux des achats IT, approche de l'INR et de la FTCC, gouvernance et contributeurs du référentiel."
+  "clausier/": "Catalogue des 102 clauses du clausier numérique responsable : filtrez par segment d'achat et par partie, cherchez dans le texte, sélectionnez vos clauses."
+  "comment-lire/": "Comment lire une clause du clausier : questionnaire RFI/RFP ou exigence CCAP & CCTP, niveaux Must have et Nice to have, livrables attendus."
+  "credits/": "Crédits du clausier numérique responsable : pilotes du groupe de travail, une cinquantaine d'organisations contributrices, licence CC BY 4.0."
+  "lexique/": "Lexique du clausier numérique responsable : 94 termes et sigles des achats IT durables, de l'ACV au PUE, de la CSRD au RGESN, définis simplement."
+  "references/": "Les 50 documents cités par le clausier numérique responsable : règlements, normes, labels, guides et études, avec les clauses qui les citent."
+  "selection/": "Votre sélection de clauses du clausier numérique responsable : relisez le texte complet, exportez en Markdown, CSV ou texte, imprimez en PDF."
+  "sources/": "Sources documentaires du clausier numérique responsable : guides publics, cahiers des charges, référentiels et travaux qui ont nourri les clauses."
+  "versions/": "Historique des versions du clausier numérique responsable : clauses ajoutées, corrigées ou modifiées, version anglaise et évolutions du site."
+  "mode-emploi/": "Mode d'emploi du clausier : trouvez les clauses utiles à votre achat IT, sélectionnez-les, puis exportez-les pour votre consultation ou votre contrat."
+  "methodologie/": "Méthodologie du clausier : d'où viennent les textes, comment l'INR les contrôle face au document V2 et les tient à jour, version anglaise comprise."
+  "contribuer/": "Contribuer au clausier numérique responsable : signalez une erreur, proposez une modification ou une nouvelle clause, avec ou sans compte GitHub."
+  "accessibilite/": "Déclaration d'accessibilité du site du clausier numérique responsable : état de conformité au RGAA 4.1, contenus non accessibles et contact."
 titre_site: "Clausier Numérique Responsable"
 separateur_titre: " — "
 
@@ -134,9 +150,11 @@ fiche:
   precedente: "Précédente :"
   suivante: "Suivante :"
   description: "{id} : {titre}. {phase}, segment {segment}."
+  description_seo: "{id} : {titre}. {extrait}"
   genre: "Clause contractuelle type"
 
 segment:
+  description: "{libelle} : {n} clauses types numérique responsable pour vos achats IT, questionnaires RFI/RFP et exigences CCAP & CCTP, niveaux Must have et Nice to have."
   fil: "Clauses"
   titre_v2: "Titre dans le V2 : {titre}"
 

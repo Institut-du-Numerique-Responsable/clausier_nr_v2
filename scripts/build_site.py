@@ -38,6 +38,14 @@ GRAVITE = {"fr": 0, "traduite": 0, "perimee": 1, "non_traduite": 2}
 esc = html.escape
 
 
+def resume(texte, limite):
+    """Texte brut ramené à limite caractères, coupé à un mot, avec « … »."""
+    texte = re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", "", texte)).strip(" •")
+    if len(texte) <= limite:
+        return texte
+    return texte[:limite - 1].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
+
+
 def journal_html(fr, traduit, lang):
     """Éléments <li> du journal des modifications d'une fiche.
 
@@ -160,8 +168,14 @@ class Site:
                 f'<meta property="og:site_name" content="{esc(self.t("titre_site"))}">',
                 f'<meta property="og:title" content="{esc(titre)}">',
                 f'<meta property="og:description" content="{esc(desc)}">']
-        if jsonld:
-            data = json.dumps(jsonld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        if base:
+            out += [f'<meta property="og:image" content="{base}assets/og-{self.lang}.png">',
+                    '<meta property="og:image:width" content="1200">',
+                    '<meta property="og:image:height" content="630">',
+                    f'<meta property="og:image:alt" content="{esc(self.t("image_partage_alt"))}">',
+                    '<meta name="twitter:card" content="summary_large_image">']
+        for bloc in (jsonld if isinstance(jsonld, list) else [jsonld] if jsonld else []):
+            data = json.dumps(bloc, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
             out.append(f'<script type="application/ld+json">{data}</script>')
         return "\n".join(out)
 
@@ -200,7 +214,7 @@ class Site:
         # la page 404 est servie à n'importe quelle profondeur : chemins absolus
         ra = "/" if rel == "404.html" else "../" * depth   # racine des ressources partagées
         r = ra + self.prefixe                                # racine de la langue
-        desc = desc or self.t("description")
+        desc = (self.i18n.get("descriptions") or {}).get(rel) or desc or self.t("description")
         g = self.i18n["gabarit"]
         nav = [("", g["nav"]["accueil"]), ("clausier/", g["nav"]["clausier"]),
                ("mode-emploi/", g["nav"]["mode_emploi"]), ("a-propos/", g["nav"]["a_propos"]),
@@ -437,6 +451,11 @@ class Site:
 <nav class="voisins" aria-label="{f["voisins_label"]}">{voisin(prev_c, f["precedente"])}{voisin(next_c, f["suivante"])}</nav>
 """
         desc = self.t("fiche.description", id=c.id, titre=c["titre"], phase=self.phase(c), segment=seg["libelle"])
+        texte = " ".join(clausier.md_to_plain(c.par_champ[ch]) for ch in ("exigences", "questions", "niveau_1")
+                         if c.par_champ.get(ch))
+        debut = self.t("fiche.description_seo", id=c.id, titre=c["titre"], extrait="")
+        if texte and len(debut) < 140:
+            desc = self.t("fiche.description_seo", id=c.id, titre=c["titre"], extrait=resume(texte, 160 - len(debut)))
         base = self.meta["liens"]["site"] or ""
         ld = {"@context": "https://schema.org", "@type": "CreativeWork", "identifier": c.id,
               "name": f"{c.id} — {c['titre']}", "description": desc, "inLanguage": self.t("lang"),
@@ -447,8 +466,17 @@ class Site:
               "creditText": self.meta["licence_contenu"]["attribution"], "creator": self.org()}
         if base:
             ld["url"] = f"{base}{self.prefixe}clausier/clauses/{c.id}/"
+        blocs = [ld]
+        if base:
+            racine = base + self.prefixe
+            fil = [(self.i18n["fiche"]["fil"], f"{racine}clausier/"),
+                   (seg["libelle"], f"{racine}clausier/segments/{seg['slug']}/"),
+                   (f"{c.id} {c['titre']}", ld["url"])]
+            blocs.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": nom, "item": url}
+                for i, (nom, url) in enumerate(fil, 1)]})
         self.write(f"clausier/clauses/{c.id}/", body, f"{c.id} {c['titre']}", desc, actif="clausier/",
-                   jsonld=ld, etat=c.etat)
+                   jsonld=blocs, etat=c.etat)
 
     def segment(self, s):
         r = "../../../"
@@ -466,7 +494,9 @@ class Site:
 <p class="discret">{self.t("segment.titre_v2", titre=esc(meta["titre_source"]))}</p>
 {self.bloc(etat, rendu, attrs=' class="contenu texte-large"')}
 """
-        self.write(f"clausier/segments/{s['slug']}/", page, s["libelle"], actif="clausier/", etat=etat)
+        n = sum(1 for c in self.clauses if c["segment"] == s["slug"])
+        desc = self.t("segment.description", libelle=s["libelle"], n=n)
+        self.write(f"clausier/segments/{s['slug']}/", page, s["libelle"], desc, actif="clausier/", etat=etat)
 
     def page_md(self, rel, kind, name, titre, intro="", actif=""):
         meta, body, etat = clausier.load_page_lang(kind, name, self.lang)

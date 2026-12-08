@@ -5,7 +5,17 @@ Ce fichier suit les versions du **contenu** du clausier. Format inspiré de
 
 ## Non publié
 
-Rien pour l'instant.
+### Ajouté
+
+- Référencement : chaque page porte sa propre description. Celle d'une fiche reprend le
+  début de la clause. Chaque page porte aussi une image de partage (Open Graph, français
+  ou anglais), et chaque fiche un fil d'Ariane en JSON-LD (`BreadcrumbList`).
+  `tests/test_seo.py` contrôle ces balises.
+
+### Corrigé
+
+- Sur les fiches anglaises MAT-Q-04 et DEV-Q-02, la rubrique « Changes since V2 » affiche
+  le journal traduit.
 
 ## 2.1.0 (8 décembre 2026)
 
