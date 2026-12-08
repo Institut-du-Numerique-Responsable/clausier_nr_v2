@@ -1,2 +1,267 @@
-# Interface labels for the site, workbook and PDF (English).
-{}
+# Interface labels of the site (English).
+#
+# Same keys as data/i18n/fr.yml, same {placeholders} (tests/test_site_en.py checks both).
+# Two groups exist only here: « bandeau » (translation notice on every English page) and
+# « etats » (translation status shown in the catalogue).
+
+lang: "en"
+og_locale: "en_GB"
+description: "Sustainable IT Procurement Clause Book by INR and FTCC: 102 model clauses to build sustainable IT into IT procurement (RFI/RFP, contract terms, technical specifications, contracts). CC BY 4.0 licence."
+titre_site: "Sustainable IT Procurement Clause Book"
+separateur_titre: " — "
+
+bascule:
+  libelle: "Français"
+  lang: "fr"
+
+unites:
+  mo: "{n} MB"
+  ko: "{n} KB"
+  decimale: "."
+
+bandeau:
+  traduction: "English translation and international adaptation of version {version}. The French version prevails."
+  lien_fr: "Version française"
+  non_traduite: "Not yet translated: French text shown."
+  perimee: "Translation being updated. The French version prevails."
+
+etats:
+  non_traduite: "Not yet translated"
+  perimee: "Being updated"
+
+statuts:
+  brouillon: "draft"
+  en_revision: "under review"
+  validee: "validated"
+  archivee: "archived"
+
+gabarit:
+  evitement: "Skip to content"
+  marque: "<b>Sustainable IT Procurement Clause Book</b><span>Version {version}, FTCC and Institut du Numérique Responsable</span>"
+  nav_label: "Main navigation"
+  nav:
+    accueil: "Home"
+    clausier: "Clauses"
+    mode_emploi: "How to use"
+    a_propos: "About"
+    contribuer: "Contribute"
+    selection: "My selection"
+  depot: '<p><a href="{url}">Source files on GitHub</a></p>'
+  depot_absent: "<p>Source repository: coming soon.</p>"
+  page_inr: '<p><a href="{url}" hreflang="fr">The clause book on institutnr.org (French)</a></p>'
+  pied: |-
+    <div><p><b>Sustainable IT Procurement Clause Book V{version}</b></p>
+    <p>© 2026 French Tech Corporate Community (FTCC) and Institut du Numérique Responsable (INR).
+    Licence <a href="{licence_url}">{licence_court}</a>:
+    free to reuse and modify, with attribution. <a href="{r}credits/#reutiliser">How to cite</a></p>
+    <p>Suggestions: <a href="mailto:{contact}">{contact}</a></p></div>
+    <div><p><a href="{r}comment-lire/">How to read the clause book</a></p><p><a href="{r}lexique/">Glossary</a></p>
+    <p><a href="{r}sources/">Reference documents</a></p><p><a href="{r}methodologie/">Methodology</a></p>
+    <p><a href="{r}versions/">Version history</a></p></div>
+    <div><p><a href="{r}credits/">Credits</a></p><p><a href="{r}mentions-legales/">Legal notice</a></p>
+    <p><a href="{r}accessibilite/">Accessibility: not compliant</a></p>
+    <p><a href="{r}cookies/">Cookies and personal data</a></p>
+    <p><a href="https://institutnr.org/" hreflang="fr">institutnr.org</a></p>{liens}
+    <p>No cookies on this site.</p></div>
+
+retenir: "Select"
+
+accueil:
+  cellule_aria: "{n} clauses {segment}, {phase}"
+  cellule_vide: "no clause"
+  phases:
+    questionnaire: "questionnaire"
+    exigences: "requirements"
+  intro: |-
+    <h1>Sustainable IT clauses ready to use in your IT procurement</h1>
+    <p class="chapo">Take the clauses your purchase needs, adjust them to your context and
+    add them to your tender, RFI, RFP, specifications or contract. {n} clauses across six
+    procurement segments, written by some fifty companies and public bodies.</p>
+    <div class="actions">
+    <a class="bouton" href="clausier/">Browse the clauses</a>
+    <a class="bouton second" href="{membres}">Excel workbook (INR members)</a>
+    </div>
+    <p>Select the clauses you need, then export them from
+    <a href="selection/">My selection</a>. No account needed: your selection stays in your
+    browser.</p>
+    <p>The Excel workbook of the clause book is reserved for INR members: download it from
+    <a href="{membres}">the members' area</a>.</p>
+    <p class="discret">Original document, in French: <a href="{ra}telechargements/{pdf}" hreflang="fr">Clausier V2, PDF</a>
+    ({taille}, 44 pages). English PDF: coming soon.</p>
+  matrice: |-
+    <caption>Number of clauses by segment and part</caption>
+    <thead><tr><th scope="col">Procurement segment</th><th scope="col">Questionnaire<br>RFI/RFP</th><th scope="col">Requirements<br>contract & specifications</th></tr></thead>
+  total: "Total"
+  suite: |-
+    <div class="texte">
+    <h2>Two levels for each criterion</h2>
+    <p><b>Level 1 (Must have)</b> covers the essential elements expected in the response.
+    <b>Level 2 (Nice to have)</b> covers additional elements that strengthen the response and
+    earn it credit. Adapt the criteria, their weighting and the requirements to your
+    organisation's procurement strategy. <a href="comment-lire/">How to read the clause book</a></p>
+    <h2>Who is behind the clause book</h2>
+    <p>The French Tech Corporate Community (FTCC) and the Institut du Numérique Responsable (INR)
+    coordinate the clause book. Richard Bury and Claire Lardière (EDF) led its production.
+    <a href="credits/">See the credits</a></p>
+    <p>To learn more about the Institut du Numérique Responsable:
+    <a href="https://institutnr.org/clausier-numerique-ecoresponsable" hreflang="fr">the clause book page on institutnr.org (French)</a>.</p>
+    </div>
+  mots_cles: ["sustainable IT", "responsible procurement", "green IT", "clause book", "model clauses", "RFI", "RFP", "ecodesign", "digital accessibility", "public procurement"]
+
+catalogue:
+  titre: "Clauses"
+  intro: |-
+    <h1>Clauses</h1>
+    <p class="chapo">{n} clauses, in the order of the clause book. Filter, search,
+    then press “Select” to build your selection.</p>
+  filtres_label: "Filter the clauses"
+  rechercher: "Search"
+  exemple: "e.g. repairability, accessibility, PUE"
+  partie: "Part"
+  segment: "Segment"
+  tout_afficher: "Show all"
+
+fiche:
+  fil: "Clauses"
+  segment: "Segment"
+  partie: "Part"
+  section: "V2 section"
+  page: ", page {page}"
+  origine_label: "Origin of the clause"
+  origine_titre: "Origin and tracking"
+  repris: "Text based on the French Clausier Numérique Responsable V{version}"
+  repris_section: ", section {section}, page {page}"
+  statut: "Status: {statut}."
+  modifications: "Changes since V2:"
+  sans_modification: "No changes since V2."
+  sujet: "Clause book V2 – suggestion on {id}"
+  proposer: "Suggest a change to this clause"
+  voisins_label: "Neighbouring clauses"
+  precedente: "Previous:"
+  suivante: "Next:"
+  description: "{id}: {titre}. {phase}, {segment} segment."
+  genre: "Model contract clause"
+
+segment:
+  fil: "Clauses"
+  titre_v2: "Title in V2: {titre}"
+
+pages:
+  mode_emploi: "How to use"
+  methodologie: "Methodology"
+  contribuer: "Contribute"
+  mentions_legales: "Legal notice"
+  accessibilite: "Accessibility statement"
+  cookies: "Cookies and personal data"
+  note_source: '<p class="discret">Text of the Sustainable IT Procurement Clause Book V2.</p>'
+  comment_lire: "How to read the clause book"
+  sources: "Reference documents"
+  a_propos: "About"
+  a_propos_h1: "About the clause book"
+  enjeux: "Issues and objectives"
+  approche: "The approach"
+  lexique: "Glossary"
+  credits: "Credits"
+  versions: "Version history"
+  credits_corps: |-
+    <h2>Sustainable IT Procurement Clause Book V2</h2>
+    <p>Coordination: French Tech Corporate Community (FTCC) and Institut du Numérique Responsable (INR).</p>
+    <h3>Acknowledgements (V2 text)</h3>
+    {remerciements}
+    <h2>Excel workbook</h2>
+    <p><b>Paul Saulnier</b> — Initial contribution to structuring and preparing the Excel
+    workbook of the Clausier Numérique Responsable V2. The workbook and the site reuse his column
+    model, his classification by segment, sub-segment and phase, and his categorised glossary.</p>
+    <h2>English version</h2>
+    <p>This English version is a translation and international adaptation of version 2.0 of the
+    Clausier Numérique Responsable. Where a clause refers to French law or a French standard, an
+    “Adaptation note” names the international equivalent. The French version prevails.</p>
+    <h2 id="reutiliser">Reusing the clause book</h2>
+    <p>{mention}</p>
+    <p>You may copy, adapt, modify and share the clauses, including for commercial purposes
+    (tenders, consulting services, tools), provided you <b>credit the source</b>, give the link
+    to the licence and state whether you changed the text.
+    <a href="{licence_url}">Text of the {licence_court} licence</a></p>
+    <p>Wording to reuse:</p>
+    <blockquote><p>{attribution}</p></blockquote>
+    <p>For an adapted clause, add for example “based on clause CLD-Q-01, modified”.</p>
+    <p class="discret">The original V2 PDF still carries the “CC BY-NC-ND 4.0” notice; the
+    CC BY 4.0 licence applies to the clause book published here.</p>
+    <h2>Site</h2>
+    <p>Static site generated from the Markdown sources of the clause book: no cookies, no
+    downloaded fonts, no third-party services. Colours inspired by the INR visual identity.</p>
+
+selection:
+  titre: "My selection"
+  corps: |-
+    <h1>My selection</h1>
+    <div id="selection" data-donnees="../donnees/clauses.json" data-racine="../">
+    <p id="sel-etat" class="resultat" aria-live="polite"></p>
+    <div id="sel-vide" class="vide-selection">
+    <p>No clause selected yet. Browse <a href="../clausier/">the clauses</a> and press
+    “Select” on the ones your tender needs.</p>
+    <p class="discret">Your selection is stored in this browser only.</p>
+    </div>
+    <div id="sel-actions" class="actions" hidden>
+    <button type="button" class="bouton" id="exp-md">Export as Markdown</button>
+    <button type="button" class="bouton second" id="exp-csv">Export as CSV (Excel, LibreOffice)</button>
+    <button type="button" class="bouton second" id="exp-txt">Export as text</button>
+    <button type="button" class="bouton second" id="exp-print">Print or save as PDF</button>
+    <button type="button" class="bouton second" id="sel-vider">Clear the selection</button>
+    </div>
+    <div id="sel-liste"></div>
+    </div>
+    <noscript><p>This page needs JavaScript. Without JavaScript, see
+    <a href="../clausier/">the list of clauses</a> or the V2 PDF. INR members also have the
+    <a href="{membres}">Excel workbook</a> in the members' area.</p></noscript>
+
+page_404:
+  titre: "Page not found"
+  corps: '<div class="texte"><h1>Page not found</h1><p>This address matches no page. The clauses are listed in the <a href="{r}clausier/">catalogue</a>.</p></div>'
+
+donnees:
+  source: "Sustainable IT Procurement Clause Book V{version}, FTCC and INR (English translation)"
+  a_citer: " Cite as: "
+
+llms:
+  robots_entete: "# Clausier Numérique Responsable: content under the CC BY 4.0 licence, to be credited."
+  robots_index: "# Index for generative engines, English: /en/llms.txt"
+  robots_complet: "# Full text of the clause book, English: /en/llms-full.txt"
+  presentation: "Library of ready-made clauses: each organisation takes what it needs and adapts it to its context (tender, RFI, RFP, specifications, contract). Each clause offers two levels: Level 1 (Must have) and Level 2 (Nice to have). English translation and international adaptation of version 2.0; the French version prevails."
+  licence: "Licence: {nom}. Cite as: {attribution}"
+  documents: "## Documents"
+  texte_integral: "Full text of all clauses (Markdown)"
+  classeur: "Excel workbook, reserved for INR members (members' area)"
+  pdf: "Original V2 PDF document, in French, which prevails"
+  json: "JSON data"
+  comment_lire: "How to read the clause book"
+  page_inr: "Official page on institutnr.org (French)"
+  depot: "Source files on GitHub"
+  titre_complet: "{titre} — full text"
+  citer: "> {mention} Cite as: {attribution}"
+  ligne_clause: "Segment: {segment}. Part: {phase}. Address: {url}"
+  # added to the llms.txt index of the other language ({b}: site address)
+  renvoi: |-
+    ## English version
+
+    - [Index in English]({b}en/llms.txt)
+    - [Full text in English]({b}en/llms-full.txt)
+
+# Messages of site/assets/clausier.js (served by assets/i18n.js).
+js:
+  retenue: "Selected"
+  retenir: "Select"
+  aucune: "No clause matches. Broaden the filters or change the search."
+  affichees: " clauses shown"
+  affichee: " clause shown"
+  chargement: " (searching titles; full text loading)"
+  indisponible: "Full text unavailable: the search covers titles only."
+  retenues: " clauses selected, in the order of the clause book."
+  retenue_une: " clause selected."
+  retirer: "Remove from selection"
+  selection: " — selection"
+  source: "Source: "
+  csv_entetes: ["ID", "Segment", "Sub-segment", "Part", "Criterion"]
+  erreur: "The clause text could not be loaded. Reload the page."
+  fichier: "clause-book-selection"
+  evenement: "Sélection"   # catégorie Matomo commune aux deux langues

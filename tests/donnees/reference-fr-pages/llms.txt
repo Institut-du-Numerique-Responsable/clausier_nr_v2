@@ -135,3 +135,8 @@ Licence : Creative Commons Attribution 4.0 International (CC BY 4.0). Citer : Cl
 - [IA-Q-07 — Empreinte environnementale](https://clausier.institutnr.org/clausier/clauses/IA-Q-07/): Questionnaire (RFI/RFP)
 - [IA-Q-08 — Efficacité énergétique](https://clausier.institutnr.org/clausier/clauses/IA-Q-08/): Questionnaire (RFI/RFP)
 - [IA-Q-09 — Écoconception matérielle](https://clausier.institutnr.org/clausier/clauses/IA-Q-09/): Questionnaire (RFI/RFP)
+
+## English version
+
+- [Index in English](https://clausier.institutnr.org/en/llms.txt)
+- [Full text in English](https://clausier.institutnr.org/en/llms-full.txt)

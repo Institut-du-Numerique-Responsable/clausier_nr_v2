@@ -11,6 +11,17 @@ description: "Clausier Numérique Responsable de l'INR et de la FTCC : 102 claus
 titre_site: "Clausier Numérique Responsable"
 separateur_titre: " — "
 
+# Lien de bascule vers l'autre langue (en-tête de chaque page).
+bascule:
+  libelle: "English"
+  lang: "en"
+
+# Tailles de fichier : {n} est le nombre.
+unites:
+  mo: "{n} Mo"
+  ko: "{n} Ko"
+  decimale: ","
+
 statuts:
   brouillon: "brouillon"
   en_revision: "en révision"
@@ -51,6 +62,9 @@ retenir: "Retenir"
 accueil:
   cellule_aria: "{n} clauses {segment}, {phase}"
   cellule_vide: "aucune clause"
+  phases:
+    questionnaire: "questionnaire"
+    exigences: "exigences"
   intro: |-
     <h1>Des clauses numérique responsable prêtes à intégrer dans vos achats IT</h1>
     <p class="chapo">Prenez les clauses utiles à votre achat, ajustez-les à votre contexte et
@@ -216,6 +230,12 @@ llms:
   titre_complet: "{titre} — texte intégral"
   citer: "> {mention} Citer : {attribution}"
   ligne_clause: "Segment : {segment}. Partie : {phase}. Adresse : {url}"
+  # renvoi ajouté à l'index llms.txt de l'autre langue ({b} : adresse du site)
+  renvoi: |-
+    ## Version française
+
+    - [Index en français]({b}llms.txt)
+    - [Texte intégral en français]({b}llms-full.txt)
 
 # Messages de site/assets/clausier.js (servis par assets/i18n.js).
 js:

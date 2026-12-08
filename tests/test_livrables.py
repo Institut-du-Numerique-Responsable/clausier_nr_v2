@@ -31,7 +31,7 @@ BUDGET = {"html": 60_000, "css": 15_000, "js": 15_000, "json": 200_000}
 def setUpModule():
     build_excel.build(TMP / "clausier.xlsx", preselect=["COM-Q-13", "MAT-Q-02", "IA-Q-06"])
     build_site.EXCEL = TMP / "clausier.xlsx"
-    build_site.Site(TMP / "site").build()
+    build_site.build_all(TMP / "site")
 
 
 def tearDownModule():
@@ -171,7 +171,8 @@ class TestSite(unittest.TestCase):
     site = TMP / "site"
 
     def pages(self):
-        return sorted(self.site.rglob("*.html"))
+        """Pages françaises (le site anglais, dans en/, a ses tests : test_site_en.py)."""
+        return sorted(p for p in self.site.rglob("*.html") if not p.relative_to(self.site).as_posix().startswith("en/"))
 
     def test_classeur_reserve_aux_adherents(self):
         """Le site ne publie pas le classeur Excel : il renvoie vers l'espace membre."""
