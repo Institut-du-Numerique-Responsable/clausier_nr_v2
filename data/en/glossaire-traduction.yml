@@ -313,3 +313,6 @@ signalements:
   - "CLD-Q-08 : coquille « équivalant » traduite « equivalent »."
   - "CLD-Q-11 : le V2 demande « les 78 critères prioritaires du RGESN » ; la version 2024 compte 78 critères dont 30 « Top priority ». Traduit fidèlement, signalé dans la note."
   - "Termes GHG Protocol : « location-based » / « market-based » en minuscules avec trait d'union."
+  - "« compatibilité ascendante » / « compatibilité descendante » (LOG-E-03, LOG-Q-04, MAT-Q-15) : sens ambigu en français ; traduits littéralement « upward » / « downward compatibility », sans trancher."
+  - "LOG-E-04 : « taux de conformité » (mesure RGAA, part des critères respectés) : WCAG n'exprime pas la conformité en pourcentage ; équivalence du seuil de 50 % laissée à l'acheteur (note). Le RGAA classe « partiellement conforme » un service à au moins 50 % (≥) ; la clause dit « > 50 % », traduit fidèlement."
+  - "« maintenance curative / évolutive » (LOG-Q-05) : « corrective maintenance / enhancements »."

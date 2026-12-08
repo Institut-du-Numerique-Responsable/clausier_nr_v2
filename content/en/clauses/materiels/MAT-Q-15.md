@@ -14,7 +14,7 @@ Compatibility with older devices
 
 ## Questions
 
-For how long is backward compatibility guaranteed so that older devices remain usable?
+For how long is upward compatibility guaranteed so that older devices remain usable?
 
 ## Level 1 (Must have)
 
