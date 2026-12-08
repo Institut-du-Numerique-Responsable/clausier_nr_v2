@@ -307,6 +307,10 @@ termes:
   definition: Organisation internationale de normalisation et Commission électrotechnique internationale,
     qui publient les normes ISO et ISO/IEC citées dans ce clausier.
   categorie: Labels, Certifications et Référentiels
+- terme: IRN (Indice de Résilience Numérique)
+  definition: Référentiel d'évaluation de la résilience numérique et de la dépendance technologique d'une
+    organisation, sur huit piliers, porté par l'association aDRI (A Digital Resilience Initiative).
+  categorie: Labels, Certifications et Référentiels
 - terme: CPU (Central Processing Unit)
   definition: Processeur généraliste d'un équipement informatique.
   categorie: Termes Techniques

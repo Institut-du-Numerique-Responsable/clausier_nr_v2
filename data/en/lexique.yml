@@ -2,7 +2,7 @@
 # order, same number (checked by scripts/validate.py --lang en). French acronyms are kept
 # in square brackets where the clauses still use them.
 traduction:
-  source_sha256: '3fdafcee5c76806e5df1786f2701b668d4369fce8f5c3516035e7ad6f0e4fca5'
+  source_sha256: '05f22577eadfb25aaeadd112e2b756d9272cd2615379fc8239d753ffdee93956'
   date: '2026-12-08'
 
 introduction: To make the Sustainable IT Procurement Clause Book easier to understand, here is a structured
@@ -309,6 +309,10 @@ termes:
 - terme: ISO / IEC
   definition: International Organization for Standardization and International Electrotechnical Commission,
     which publish the ISO and ISO/IEC standards cited in this clause book.
+  categorie: Labels, Certifications and Frameworks
+- terme: IRN (Indice de Résilience Numérique, digital resilience index)
+  definition: Framework for assessing the digital resilience and technology dependence of an organisation,
+    across eight pillars, maintained by the French association aDRI (A Digital Resilience Initiative).
   categorie: Labels, Certifications and Frameworks
 - terme: CPU (Central Processing Unit)
   definition: General-purpose processor of an item of IT equipment.
