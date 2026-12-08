@@ -2,7 +2,7 @@
 # sont facultatifs (contrôle d'intégrité face au PDF, test de recalcul du classeur).
 PY ?= .venv/bin/python
 
-.PHONY: install validate validate-en traduction integrity excel site build test serve visuels deploy-essai deploy indexnow clean
+.PHONY: install validate validate-en traduction integrity excel excel-en site build test serve visuels deploy-essai deploy indexnow clean
 
 install:            ## crée l'environnement Python et installe les dépendances
 	python3 -m venv .venv
@@ -22,6 +22,9 @@ integrity:          ## compare le Markdown au document V2 et écrit docs/audit/r
 
 excel:              ## génère dist/excel/Clausier-Numerique-Responsable-V2.xlsx
 	$(PY) scripts/build_excel.py
+
+excel-en:           ## génère le classeur anglais (refusé tant que la traduction est incomplète)
+	$(PY) scripts/build_excel.py --lang en
 
 site: excel         ## génère le site dans dist/site/
 	$(PY) scripts/build_site.py

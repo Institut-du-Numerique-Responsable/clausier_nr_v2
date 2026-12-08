@@ -90,6 +90,19 @@ class TestExcel(unittest.TestCase):
         build_excel.build(autre, preselect=["COM-Q-13", "MAT-Q-02", "IA-Q-06"])
         self.assertEqual(autre.read_bytes(), (TMP / "clausier.xlsx").read_bytes())
 
+    def test_valeurs_identiques_a_la_reference(self):
+        """Toutes les cellules du classeur français, feuille par feuille, face à une empreinte.
+
+        Un changement voulu se constate ici : CLAUSIER_MAJ_REFERENCE=1 puis relire le diff."""
+        import hashlib
+        ref = ROOT / "tests/donnees/reference-fr-excel.json"
+        emp = {ws.title: hashlib.sha256(json.dumps([[c.value for c in row] for row in ws.iter_rows()],
+                                                   ensure_ascii=False, default=str).encode()).hexdigest()
+               for ws in self.wb}
+        if os.environ.get("CLAUSIER_MAJ_REFERENCE") == "1":
+            ref.write_text(json.dumps(emp, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        self.assertEqual(emp, json.loads(ref.read_text(encoding="utf-8")))
+
     @unittest.skipUnless(shutil.which("soffice"), "LibreOffice absent")
     def test_recalcul_libreoffice(self):
         """Les clauses pré-cochées remontent dans « Clauses retenues », sans erreur."""
