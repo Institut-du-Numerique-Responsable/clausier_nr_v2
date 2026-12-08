@@ -27,4 +27,4 @@ AFNOR Spec Frugal AI, ISO 42001. Techniques: Quantisation, Pruning, Caching.
 
 ## Adaptation note
 
-The AFNOR Spec Frugal AI is AFNOR Spec 2314, a voluntary French framework (not a standard) for measuring and reducing the environmental impact of AI (https://www.afnor.org/en/news/referential-for-measuring-and-reducing-environmental-impact-of-ia), with no international equivalent yet. ISO/IEC 42001, already cited, is the international standard for AI management systems (https://www.iso.org/standard/81230.html).
+The AFNOR Spec Frugal AI is AFNOR Spec 2314, a French voluntary standardisation document (not a homologated NF standard) for measuring and reducing the environmental impact of AI (https://www.afnor.org/en/news/referential-for-measuring-and-reducing-environmental-impact-of-ia), with no international equivalent yet. ISO/IEC 42001, already cited, is the international standard for AI management systems (https://www.iso.org/standard/81230.html).

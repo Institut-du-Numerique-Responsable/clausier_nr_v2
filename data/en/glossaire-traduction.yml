@@ -181,7 +181,7 @@ adaptations:
     sources:
       - "https://www.afnor.org/en/news/referential-for-measuring-and-reducing-environmental-impact-of-ia"
     verifie: "2026-12-08"
-    note: "Document volontaire, pas une norme : le dire sans en changer la portée."
+    note: "AFNOR Spec : document de normalisation volontaire (précision INR du 2026-12-08), pas une norme NF homologuée : le dire sans en changer la portée."
 
   - reference_fr: "Label AFNOR Engagé RSE"
     clauses: [COM-Q-01]
