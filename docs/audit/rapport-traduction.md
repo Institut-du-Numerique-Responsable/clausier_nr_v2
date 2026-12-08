@@ -4,10 +4,10 @@ Généré par `python scripts/traduction.py etat`. Ne pas modifier à la main.
 
 | Indicateur | Valeur |
 |---|---|
-| Clauses traduites | 80/102 |
-| Textes manquants (clauses, pages, données) | 37 |
+| Clauses traduites | 93/102 |
+| Textes manquants (clauses, pages, données) | 23 |
 | Traductions périmées | 0 |
-| Clauses adaptées à l'international | 24 |
+| Clauses adaptées à l'international | 30 |
 
 ## Traductions périmées
 
@@ -44,22 +44,15 @@ Aucune.
 - LOG-Q-01
 - LOG-Q-02
 - LOG-E-04
-
-## Textes manquants
-
 - DEV-Q-01
 - DEV-Q-02
-- DEV-E-01
-- DEV-E-02
 - DEV-E-03
 - DEV-E-04
 - DEV-E-05
-- DEV-E-06
-- INF-Q-01
-- INF-Q-02
-- INF-Q-03
-- INF-Q-04
 - INF-Q-05
+
+## Textes manquants
+
 - IA-Q-01
 - IA-Q-02
 - IA-Q-03
@@ -77,7 +70,6 @@ Aucune.
 - pages/remerciements
 - pages/sources-documentaires
 - segments/ia
-- segments/prestations
 - site/accessibilite
 - site/contribuer
 - site/cookies
