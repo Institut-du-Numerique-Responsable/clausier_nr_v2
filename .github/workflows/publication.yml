@@ -32,14 +32,17 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
       - run: pip install -r requirements.txt
       - run: python scripts/validate.py
+      - run: python scripts/validate.py --lang en
       - run: python -m unittest discover -s tests
       - name: Livrables
         run: |
           python scripts/build_site.py
           mkdir -p dist/release
           cp sources/originaux/clausier-numerique-responsable-v2.pdf dist/release/
-          python scripts/build_pdf.py --out dist/release/sustainable-it-procurement-clause-book-v2.pdf
           (cd dist && zip -qr release/clausier-numerique-responsable-site.zip site)
+      - name: PDF anglais (non bloquant : une traduction périmée n'empêche pas la Release française)
+        continue-on-error: true
+        run: python scripts/build_pdf.py --out dist/release/sustainable-it-procurement-clause-book-v2.pdf
       - uses: actions/upload-artifact@v7
         with:
           name: release

@@ -325,6 +325,15 @@ class TestValidationEn(unittest.TestCase):
                             encoding="utf-8")
             self.assertTrue(any("COM-E-01" in e and "ligne vide" in e for e in erreurs_en()))
 
+    def test_continuation_d_element_de_liste_acceptee(self):
+        """Une ligne indentée qui prolonge un élément de liste n'est pas un paragraphe."""
+        with BacASable() as b:
+            dest = b.ecrire_en("COM-E-01")
+            t = dest.read_text(encoding="utf-8")
+            dest.write_text(t.replace("## Deliverables\n\n", "## Deliverables\n\n- item one\n  continued\n- item two\n\n", 1),
+                            encoding="utf-8")
+            self.assertFalse(any("COM-E-01" in e and "ligne vide" in e for e in erreurs_en()))
+
     def test_note_adaptation_doit_etre_en_dernier(self):
         with BacASable() as b:
             dest = b.ecrire_en("COM-E-01", entete_sup="adaptation: true\n")

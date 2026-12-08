@@ -55,6 +55,10 @@ class TestReferences(unittest.TestCase):
             for m in r.get("motifs") or []:
                 re.compile(m)
 
+    def test_motifs_hors_en_tete(self):
+        """Les motifs portent sur le texte, pas sur l'en-tête YAML (journal de modifications)."""
+        self.assertFalse(any(t.lstrip().startswith("---") for _, _, t in references._textes()))
+
     def test_licences_hors_liste(self):
         self.assertFalse(any("creativecommons.org" in u for u in self.cites))
 

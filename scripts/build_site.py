@@ -173,7 +173,7 @@ class Site:
         b = self.i18n["bandeau"]
         _, fr = self.urls(rel, ra)
         if rel == "404.html":
-            fr = "/404.html"
+            fr = "/"   # la 404 française n'a pas de sens comme équivalent : accueil
         lignes = [f'<p>{self.t("bandeau.traduction", version=self.meta["version"])} '
                   f'<a href="{fr}" hreflang="fr" lang="fr">{b["lien_fr"]}</a></p>']
         if etat in ("non_traduite", "perimee"):

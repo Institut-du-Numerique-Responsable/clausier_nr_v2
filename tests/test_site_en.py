@@ -313,6 +313,12 @@ class TestCommun(unittest.TestCase):
         self.assertIn('references/"', lire("index.html"))     # lien du pied de page
         self.assertIn('references/"', lire("en/index.html"))
 
+    def test_404_en_lien_francais_vers_accueil(self):
+        page = Page(SITE / "en/404.html")
+        fr = [a["href"] for t, a in page.liens   # lien « Version française » du bandeau
+              if t == "a" and a.get("lang") == "fr" and "bascule" not in a.get("class", "")]
+        self.assertEqual(fr, ["/"])
+
     def test_libelles_en_couvrent_fr(self):
         """Chaque libellé français a son équivalent anglais, avec les mêmes paramètres {…}."""
         fr = clausier.load_yaml("i18n/fr.yml")

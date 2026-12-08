@@ -202,7 +202,9 @@ def check_traduction(lang):
                 e(f"rubrique vide : « ## {t} »")
             lignes = md.splitlines()
             for avant, ligne in zip(lignes, lignes[1:]):
-                if re.match(r"[-*] ", ligne) and avant.strip() and not re.match(r"\s*([-*] |\d+\. )", avant):
+                # ligne indentée : suite d'un élément de liste, pas un paragraphe
+                if (re.match(r"([-*+] |\d+\. )", ligne) and avant.strip() and not avant[:1].isspace()
+                        and not re.match(r"([-*+] |\d+\. )", avant)):
                     e(f"« ## {t} » : liste sans ligne vide après « {avant.strip()[:40]} » (puces affichées en texte)")
                     break
         attendu = [champ_fr.get(t) for t, _ in fr.rubriques]

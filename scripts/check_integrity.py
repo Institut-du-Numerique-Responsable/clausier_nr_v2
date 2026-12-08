@@ -137,7 +137,7 @@ def main():
     for p in list((ROOT / "content/pages").glob("*.md")) + list((ROOT / "content/segments").glob("*.md")):
         meta, body = clausier.load_page(p)
         corpus += [meta.get("titre_source", ""), body]
-        journal += [letters(md_to_text(m["texte_v2"])) for m in meta.get("modifications") or []]
+        journal += [letters(md_to_text(m.get("texte_v2", ""))) for m in meta.get("modifications") or [] if m.get("texte_v2")]
     lex = clausier.load_yaml("lexique.yml")
     corpus.append(lex["introduction"])
     corpus += [f"{t['terme'] or ''} {t['definition']}" for t in lex["termes"]]

@@ -32,13 +32,21 @@ def adresses(ref):
     return [ref["url"]] + list(ref.get("variantes") or [])
 
 
+def _corps(texte):
+    """Texte sans l'en-tête YAML : un journal de modifications n'est pas une citation."""
+    if texte.startswith("---"):
+        parties = texte.split("\n---", 1)
+        return parties[1] if len(parties) == 2 else texte
+    return texte
+
+
 def _sources():
     for lang, base in (("fr", ROOT / "content"), ("en", ROOT / "content/en")):
         for kind in ("clauses", "segments", "pages"):
             for p in sorted((base / kind).rglob("*.md")):
                 if lang == "fr" and (ROOT / "content/en") in p.parents:
                     continue
-                yield lang, p.stem, p.read_text(encoding="utf-8")
+                yield lang, p.stem, _corps(p.read_text(encoding="utf-8"))
     for lang, rel in (("fr", "data/lexique.yml"), ("en", "data/en/lexique.yml"), ("fr", "data/references.yml"),
                       ("en", "data/en/references.yml")):
         p = ROOT / rel
