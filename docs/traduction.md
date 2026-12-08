@@ -42,6 +42,18 @@ traduction:
 ---
 ```
 
+Si la clause française porte un journal `modifications`, la clause anglaise en donne la
+traduction, avec les mêmes dates dans le même ordre (`validate.py --lang en` le contrôle) :
+
+```yaml
+modifications:
+  - date: '2026-12-08'
+    description: "Level 1 (French text): … replaced by …"
+```
+
+La fiche anglaise affiche ce journal traduit. Sans traduction, elle affiche le journal
+français, marqué `lang="fr"` pour les lecteurs d'écran ; un test signale l'oubli.
+
 L'en-tête anglais ne répète ni le segment, ni la section, ni la phase : le site et les
 livrables les lisent dans la clause française. Le schéma est
 `schemas/clause-en.schema.json`.

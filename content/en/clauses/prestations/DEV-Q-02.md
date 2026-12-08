@@ -2,6 +2,9 @@
 id: DEV-Q-02
 titre: "Ecodesign"
 adaptation: true
+modifications:
+  - date: '2026-12-08'
+    description: "Level 1 (French text): « which is the interministerial standard in France » replaced by « published by Arcep and Arcom », the two authorities that manage the RGESN."
 traduction:
   source_sha256: 'acb37f4a8ea24587896cfabf3f7c15ba3866b090cda4ab235bba8c045d8a188d'
   date: '2026-12-08'

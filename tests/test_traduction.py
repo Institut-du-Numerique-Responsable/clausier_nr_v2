@@ -164,6 +164,15 @@ def erreurs_en():
     return validate.check("en")[1]
 
 
+class TestJournalTraduit(unittest.TestCase):
+    """Contenu réel : une clause traduite dont le français a un journal en porte la traduction."""
+
+    def test_journaux_traduits(self):
+        manquants = [c.id for c in clausier.load_clauses(lang="en")
+                     if c.lang == "en" and c["modifications"] and not c["modifications_traduites"]]
+        self.assertEqual(manquants, [])
+
+
 class TestYamlTraduit(unittest.TestCase):
     """data/<lang>/x.yml ne porte que les textes traduits : il est fusionné sur le français."""
 
@@ -324,6 +333,12 @@ class TestValidationEn(unittest.TestCase):
             dest.write_text(t.replace("## Deliverables\n\n", "## Deliverables\n\nIntro:\n- item\n\n", 1),
                             encoding="utf-8")
             self.assertTrue(any("COM-E-01" in e and "ligne vide" in e for e in erreurs_en()))
+
+    def test_journal_traduit_doit_suivre_le_francais(self):
+        """Les dates du journal anglais reprennent celles du français, dans le même ordre."""
+        with BacASable() as b:
+            b.ecrire_en("COM-E-01", entete_sup="modifications:\n  - {date: '2026-12-08', description: Fixed.}\n")
+            self.assertTrue(any("COM-E-01" in e and "modifications" in e for e in erreurs_en()))
 
     def test_continuation_d_element_de_liste_acceptee(self):
         """Une ligne indentée qui prolonge un élément de liste n'est pas un paragraphe."""

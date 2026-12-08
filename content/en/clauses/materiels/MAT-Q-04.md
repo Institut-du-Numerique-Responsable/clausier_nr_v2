@@ -2,6 +2,9 @@
 id: MAT-Q-04
 titre: "Product ecolabels/certification"
 adaptation: true
+modifications:
+  - date: '2026-12-08'
+    description: "Level 1 (French text): « repairability score > 7/10 » replaced by the repairability class of the EU energy label, with a note (*): France repealed its repairability index for smartphones (order of 26 June 2025)."
 traduction:
   source_sha256: '9b1d1b8ad923fd231b5bc93391351286e122a499ea3f20b5cd4bf378c4214899'
   date: '2026-12-08'

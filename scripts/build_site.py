@@ -38,6 +38,17 @@ GRAVITE = {"fr": 0, "traduite": 0, "perimee": 1, "non_traduite": 2}
 esc = html.escape
 
 
+def journal_html(fr, traduit, lang):
+    """Éléments <li> du journal des modifications d'une fiche.
+
+    Sur une page traduite : la traduction du journal si la clause anglaise la porte, sinon le
+    texte français marqué lang="fr" (lecteurs d'écran)."""
+    if lang != "fr" and traduit:
+        return "".join(f"<li>{esc(m['date'])}: {esc(m['description'])}</li>" for m in traduit)
+    attr = ' lang="fr"' if lang != "fr" else ""
+    return "".join(f"<li{attr}>{esc(m['date'])} : {esc(m['description'])}</li>" for m in fr or [])
+
+
 def md(text):
     return markdown.markdown(text, extensions=["footnotes", "sane_lists"],
                              extension_configs={"footnotes": {"BACKLINK_TEXT": "↩"}})
@@ -395,8 +406,7 @@ class Site:
         voisin = lambda x, lab: (f'<a href="../{x.id}/">{lab} {x.id}</a>' if x else "<span></span>")  # noqa: E731
         sous = self.sous(c)
         sujet = self.t("fiche.sujet", id=c.id)
-        modifs = "".join(f"<li>{esc(m['date'])} : {esc(m['description'])}</li>"
-                         for m in (c["modifications"] or []))
+        modifs = journal_html(c["modifications"], c["modifications_traduites"], self.lang)
         page_pdf = self.t("fiche.page", page=src["page_pdf"]) if src.get("page_pdf") else ""
         repris = self.t("fiche.repris", version=esc(c["version"]))
         if src.get("page_pdf"):

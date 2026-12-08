@@ -5,18 +5,62 @@
   "description": "Seuls le titre et la traçabilité de la traduction : segment, section, phase, ordre et statut viennent du fichier français.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "titre", "traduction"],
+  "required": [
+    "id",
+    "titre",
+    "traduction"
+  ],
   "properties": {
-    "id": {"type": "string", "pattern": "^(COM|MAT|CLD|LOG|DEV|INF|IA)-(Q|E)-[0-9]{2,3}$"},
-    "titre": {"type": "string", "minLength": 1},
-    "adaptation": {"type": "boolean", "description": "Vrai si la clause adapte une référence propre à la France ; exige la rubrique « Adaptation note »."},
+    "id": {
+      "type": "string",
+      "pattern": "^(COM|MAT|CLD|LOG|DEV|INF|IA)-(Q|E)-[0-9]{2,3}$"
+    },
+    "titre": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adaptation": {
+      "type": "boolean",
+      "description": "Vrai si la clause adapte une référence propre à la France ; exige la rubrique « Adaptation note »."
+    },
     "traduction": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_sha256", "date"],
+      "required": [
+        "source_sha256",
+        "date"
+      ],
       "properties": {
-        "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-        "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    },
+    "modifications": {
+      "type": "array",
+      "description": "Traduction du journal « modifications » de la clause française : mêmes dates, même ordre.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "description"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
     }
   }
