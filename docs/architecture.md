@@ -54,6 +54,11 @@ scripts, dans les deux langues. Il ne dépend que de PyYAML.
 - Chaque page porte ses balises `hreflang` (fr, en, x-default) et un lien de bascule vers
   l'autre langue. Une page anglaise périmée affiche un bandeau ; une page non traduite
   sert le français avec un bandeau et passe en `noindex`.
+- Référencement : description propre à chaque page (`descriptions` dans
+  `data/i18n/<langue>.yml` ; début du texte pour une fiche), image de partage
+  `assets/og-<langue>.png` (1200 × 630), JSON-LD `Dataset`, `CreativeWork` et
+  `BreadcrumbList`, sitemap, `robots.txt`, `llms.txt` et `llms-full.txt` pour les moteurs
+  génératifs. `tests/test_seo.py` contrôle les balises.
 - Page `references/` (et `en/references/`) : documents cités, générée depuis
   `data/references-citees.yml`.
 - Un seul fichier CSS (~10 Ko) et un seul script (~11 Ko), aucune police téléchargée,

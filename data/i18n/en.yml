@@ -6,7 +6,22 @@
 
 lang: "en"
 og_locale: "en_GB"
-description: "Sustainable IT Procurement Clause Book by INR and FTCC: 102 model clauses to embed sustainable IT in IT procurement (RFI/RFP, contract terms and technical specifications). CC BY 4.0 licence."
+description: "Sustainable IT Procurement Clause Book by INR and FTCC: 102 model clauses to embed sustainable IT in your IT procurement (RFI/RFP, contracts). CC BY 4.0."
+image_partage_alt: "Sustainable IT Procurement Clause Book: 102 model clauses for IT procurement, by INR and FTCC"
+descriptions:
+  "a-propos/": "Why the Sustainable IT Procurement Clause Book: what is at stake in IT procurement, the INR and FTCC approach, governance and contributors."
+  "clausier/": "Catalogue of the 102 sustainable IT procurement clauses: filter by procurement segment and part, search the text, select the clauses you need."
+  "comment-lire/": "How to read a clause: RFI/RFP questionnaire or contract requirement (CCAP & CCTP), Must have and Nice to have levels, expected deliverables."
+  "credits/": "Credits of the Sustainable IT Procurement Clause Book: working group leads, some fifty contributing organisations, CC BY 4.0 licence."
+  "lexique/": "Glossary of the Sustainable IT Procurement Clause Book: 94 terms and acronyms of sustainable IT procurement, from LCA to PUE, CSRD to RGESN."
+  "references/": "The 50 documents cited by the Sustainable IT Procurement Clause Book: regulations, standards, labels, guides and studies, with the citing clauses."
+  "selection/": "Your selection of sustainable IT procurement clauses: review the full text, export to Markdown, CSV or plain text, print or save as PDF."
+  "sources/": "Sources of the Sustainable IT Procurement Clause Book: public guides, specifications, frameworks and studies that informed the clauses."
+  "versions/": "Version history of the Sustainable IT Procurement Clause Book: clauses added, corrected or changed, English version and website changes."
+  "mode-emploi/": "How to use the clause book: find the clauses that fit your IT purchase, select them, then export them for your call for tenders or contract."
+  "methodologie/": "Methodology: where the texts come from, how INR checks them against the V2 document and keeps them up to date, English version included."
+  "contribuer/": "Contribute to the Sustainable IT Procurement Clause Book: report an error, propose a change or a new clause, with or without a GitHub account."
+  "accessibilite/": "Accessibility statement of the Sustainable IT Procurement Clause Book website: RGAA 4.1 compliance status, non-accessible content, contact."
 titre_site: "Sustainable IT Procurement Clause Book"
 separateur_titre: " — "
 
@@ -140,9 +155,11 @@ fiche:
   precedente: "Previous:"
   suivante: "Next:"
   description: "{id}: {titre}. {phase}, {segment} segment."
+  description_seo: "{id}: {titre}. {extrait}"
   genre: "Model contract clause"
 
 segment:
+  description: "{libelle}: {n} sustainable IT model clauses for your IT procurement, RFI/RFP questionnaires and contract requirements, Must have and Nice to have levels."
   fil: "Clauses"
   titre_v2: "Title in V2: {titre}"
 
