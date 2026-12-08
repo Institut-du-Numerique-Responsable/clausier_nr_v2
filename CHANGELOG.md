@@ -40,8 +40,10 @@ Publication prévue à la fin de la traduction anglaise.
   français (> 7/10) laisse place à la classe de réparabilité de l'étiquette énergie UE,
   avec une note marquée d'un astérisque. L'arrêté du 26 juin 2025 a abrogé l'indice
   français pour les smartphones. Le site et le classeur portent la correction ; le PDF du
-  V2 reste inchangé. Rapport d'intégrité : 101 clauses identiques au V2, 1 modifiée avec
-  son journal.
+  V2 reste inchangé. Rapport d'intégrité : 100 clauses identiques au V2, 2 modifiées avec
+  leur journal.
+- DEV-Q-02, niveau 1 : « le standard interministériel en France » devient « publié par
+  l'Arcep et l'Arcom », les deux autorités qui gèrent le RGESN.
 
 ## 2.0.0 (19 octobre 2026)
 

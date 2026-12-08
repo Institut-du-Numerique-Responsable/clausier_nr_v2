@@ -3,7 +3,7 @@ id: DEV-Q-02
 titre: "Ecodesign"
 adaptation: true
 traduction:
-  source_sha256: 'f37b4d010c16c0e001625f11299726db919e3ebe1282ca901df21d2b578c3850'
+  source_sha256: 'acb37f4a8ea24587896cfabf3f7c15ba3866b090cda4ab235bba8c045d8a188d'
   date: '2026-12-08'
 ---
 
@@ -20,7 +20,7 @@ The Service Provider undertakes that the team members assigned to the performanc
 ## Level 1 (Must have)
 
 - Training certificate for the key profiles of the team (Product Owner, UX/UI Designer, Lead Developer).
-- The training must explicitly cover the RGESN (French general policy framework for the ecodesign of digital services, the interministerial standard in France) in France, or an equivalent framework outside France.
+- The training must explicitly cover the RGESN (French general policy framework for the ecodesign of digital services, published by Arcep and Arcom) in France, or an equivalent framework outside France.
 
 ## Level 2 (Nice to have)
 

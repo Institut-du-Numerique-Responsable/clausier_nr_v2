@@ -322,5 +322,5 @@ signalements:
   - "Segment prestations, 5.2.2 : renvoi « partie 1.1 » gardé tel quel (les exigences transverses sont en 1.2) ; lien interne #_bookmark0 hérité de l'ODT, sans cible."
   - "IAE / SIAE / STPA / EA / ESAT / ESS (DEV-E-03, INF-Q-05) : catégories génériques en anglais, sigles français gardés « in France »."
   - "DEV-E-03 : coquille « Attestation de d'éligibilité » traduite selon le sens."
-  - "DEV-Q-02 : le V2 dit le RGESN « standard interministériel » ; la version 2024 est publiée par l'Arcep et l'Arcom. Traduit fidèlement, à vérifier par l'INR."
+  - "DEV-Q-02 : le V2 disait le RGESN « standard interministériel » ; texte français corrigé le 2026-12-08 (décision INR) : « publié par l'Arcep et l'Arcom »."
   - "Listes Markdown : une ligne vide avant chaque liste (sinon Python-Markdown affiche les puces en texte) ; règle ajoutée au validateur, CLD-Q-11/12/13 corrigées."
