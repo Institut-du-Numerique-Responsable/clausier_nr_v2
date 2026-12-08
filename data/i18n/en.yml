@@ -6,7 +6,7 @@
 
 lang: "en"
 og_locale: "en_GB"
-description: "Sustainable IT Procurement Clause Book by INR and FTCC: 102 model clauses to build sustainable IT into IT procurement (RFI/RFP, contract terms, technical specifications, contracts). CC BY 4.0 licence."
+description: "Sustainable IT Procurement Clause Book by INR and FTCC: 102 model clauses to embed sustainable IT in IT procurement (RFI/RFP, contract terms and technical specifications). CC BY 4.0 licence."
 titre_site: "Sustainable IT Procurement Clause Book"
 separateur_titre: " — "
 
@@ -16,7 +16,7 @@ bascule:
 
 unites:
   mo: "{n} MB"
-  ko: "{n} KB"
+  ko: "{n} kB"
   decimale: "."
 
 bandeau:
@@ -74,7 +74,7 @@ accueil:
     exigences: "requirements"
   intro: |-
     <h1>Sustainable IT clauses ready to use in your IT procurement</h1>
-    <p class="chapo">Take the clauses your purchase needs, adjust them to your context and
+    <p class="chapo">Take the clauses your procurement needs, adjust them to your context and
     add them to your tender, RFI, RFP, specifications or contract. {n} clauses across six
     procurement segments, written by some fifty companies and public bodies.</p>
     <div class="actions">
@@ -90,14 +90,14 @@ accueil:
     ({taille}, 44 pages). English PDF: coming soon.</p>
   matrice: |-
     <caption>Number of clauses by segment and part</caption>
-    <thead><tr><th scope="col">Procurement segment</th><th scope="col">Questionnaire<br>RFI/RFP</th><th scope="col">Requirements<br>contract & specifications</th></tr></thead>
+    <thead><tr><th scope="col">Procurement segment</th><th scope="col">Questionnaire<br>RFI/RFP</th><th scope="col">Requirements<br>contract terms &amp; specifications</th></tr></thead>
   total: "Total"
   suite: |-
     <div class="texte">
     <h2>Two levels for each criterion</h2>
     <p><b>Level 1 (Must have)</b> covers the essential elements expected in the response.
     <b>Level 2 (Nice to have)</b> covers additional elements that strengthen the response and
-    earn it credit. Adapt the criteria, their weighting and the requirements to your
+    earn additional credit. Adapt the criteria, their weighting and the requirements to your
     organisation's procurement strategy. <a href="comment-lire/">How to read the clause book</a></p>
     <h2>Who is behind the clause book</h2>
     <p>The French Tech Corporate Community (FTCC) and the Institut du Numérique Responsable (INR)
@@ -217,7 +217,7 @@ selection:
 
 page_404:
   titre: "Page not found"
-  corps: '<div class="texte"><h1>Page not found</h1><p>This address matches no page. The clauses are listed in the <a href="{r}clausier/">catalogue</a>.</p></div>'
+  corps: '<div class="texte"><h1>Page not found</h1><p>No page exists at this address. The clauses are listed in the <a href="{r}clausier/">catalogue</a>.</p></div>'
 
 donnees:
   source: "Sustainable IT Procurement Clause Book V{version}, FTCC and INR (English translation)"
@@ -240,6 +240,7 @@ llms:
   titre_complet: "{titre} — full text"
   citer: "> {mention} Cite as: {attribution}"
   ligne_clause: "Segment: {segment}. Part: {phase}. Address: {url}"
+  non_traduite: "Not yet translated. French text: {url}"
   # added to the llms.txt index of the other language ({b}: site address)
   renvoi: |-
     ## English version

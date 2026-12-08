@@ -63,6 +63,10 @@ class Site:
         self.i18n = clausier.load_yaml(f"i18n/{lang}.yml")
         self.prefixe = PREFIXES[lang]
         self.autre = next(lg for lg in clausier.LANGUES if lg != lang)   # langue de la bascule
+        # Contenu dupliqué : une page anglaise en repli français n'est pas indexée (noindex,
+        # hors sitemap, sans hreflang). noindex : ses chemins ; sans_equivalent : chemins
+        # dont la page de l'autre langue est noindex (rempli par build_all).
+        self.noindex, self.sans_equivalent = set(), set()
         self.meta = clausier.load_yaml("metadata.yml", lang)
         self.segs = clausier.load_yaml("segments.yml", lang)
         self.seg_by = {s["slug"]: s for s in self.segs["segments"]}
@@ -126,19 +130,23 @@ class Site:
     def phase(self, c):
         return self.segs["phases"][c["phase"]]["libelle"]
 
-    def head_seo(self, rel, titre, desc, jsonld):
+    def head_seo(self, rel, titre, desc, jsonld, etat="fr"):
         """URL canonique, OpenGraph et JSON-LD : adresses absolues, si l'URL du site est connue."""
         base = self.meta["liens"]["site"]
         out = []
+        if self.en_francais(etat):
+            out.append('<meta name="robots" content="noindex">')
+            self.noindex.add(rel)
         if base and not rel.endswith(".html"):
             url = base + self.prefixe + rel
             out += [f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">']
+        if base and not rel.endswith(".html") and not self.en_francais(etat) and rel not in self.sans_equivalent:
             out += [f'<link rel="alternate" hreflang="{lg}" href="{base}{PREFIXES[lg]}{rel}">'
                     for lg in clausier.LANGUES]
             out.append(f'<link rel="alternate" hreflang="x-default" href="{base}{rel}">')
         out += ['<meta property="og:type" content="website">',
                 f'<meta property="og:locale" content="{self.t("og_locale")}">',
-                f'<meta property="og:site_name" content="{esc(self.meta["titre"])}">',
+                f'<meta property="og:site_name" content="{esc(self.t("titre_site"))}">',
                 f'<meta property="og:title" content="{esc(titre)}">',
                 f'<meta property="og:description" content="{esc(desc)}">']
         if jsonld:
@@ -211,9 +219,9 @@ class Site:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(titre)}{"" if titre == self.meta["titre"] else sep + self.meta["titre"]}</title>
+<title>{esc(titre)}{"" if titre == self.t("titre_site") else sep + self.t("titre_site")}</title>
 <meta name="description" content="{esc(desc)}">
-{self.head_seo(rel, titre, desc, jsonld)}
+{self.head_seo(rel, titre, desc, jsonld, etat)}
 <link rel="stylesheet" href="{ra}assets/style.css?v={self.version_assets}">
 <script src="{ra}assets/js.js?v={self.version_assets}"></script>
 <script src="{ra}assets/i18n.js?v={self.version_assets}" defer></script>
@@ -313,7 +321,7 @@ class Site:
             dataset["url"] = base + self.prefixe
         if self.meta["depot"]["url"]:
             dataset["sameAs"] = [self.meta["depot"]["url"], self.meta["liens"]["page_inr"]]
-        self.write("", body, self.meta["titre"], actif="", jsonld=dataset)
+        self.write("", body, self.t("titre_site"), actif="", jsonld=dataset)
 
     def catalogue(self):
         r = "../"
@@ -398,7 +406,7 @@ class Site:
 <div class="fiche-tete">
 <span class="ident">{c.id}</span>
 {self.bloc(c.etat, esc(c["titre"]), "h1")}
-{f'<p class="chapo">{esc(pre)}</p>' if pre else ""}
+{self.bloc(c.etat, esc(pre), "p", ' class="chapo"') if pre else ""}
 <ul class="meta">
 <li><b>{f["segment"]}</b> {seg["numero"]}. {esc(seg["libelle"])}{(" / " + esc(sous)) if sous else ""}</li>
 <li><b>{f["partie"]}</b> {esc(self.phase(c))}</li>
@@ -562,6 +570,10 @@ class Site:
                              self.t("llms.ligne_clause",
                                     segment=s_["libelle"] + (" / " + self.sous(c) if self.sous(c) else ""),
                                     phase=self.phase(c), url=f"{b}clausier/clauses/{c.id}/"), ""]
+                    if self.en_francais(c.etat):
+                        # pas de doublon du texte français : renvoi vers la page française
+                        full += [self.t("llms.non_traduite", url=f"{base or '/'}clausier/clauses/{c.id}/"), ""]
+                        continue
                     for t, m in c.rubriques:
                         full += [f"#### {t}", "", m, ""]
                     full += [f"[^{n}]: {t}" for n, t in c.notes.items()]
@@ -594,6 +606,7 @@ def robots_et_sitemap(out, sites):
     base = fr.meta["liens"]["site"]
     pages = sorted(p.relative_to(out).parent.as_posix() for p in out.rglob("index.html"))
     exclues = {PREFIXES[s.lang] + "selection" for s in sites}   # page propre au navigateur
+    exclues |= {(PREFIXES[s.lang] + rel).rstrip("/") or "." for s in sites for rel in s.noindex}
     pages = ["" if p == "." else p + "/" for p in pages if p not in exclues]
     robots = [fr.i18n["llms"]["robots_entete"], "User-agent: *", "Allow: /", ""]
     for s in sites:
@@ -627,7 +640,10 @@ def build_all(out):
     # (espace membre, liens.espace_membre_classeur dans data/metadata.yml).
     shutil.copy2(PDF_V2, dl / PDF_V2.name)
     sites = [Site(out, lang) for lang in clausier.LANGUES]
-    for site in sites:
+    fr, traductions = sites[0], sites[1:]
+    for site in traductions + [fr]:   # traductions d'abord : le français apprend leurs pages noindex
+        if site is fr:
+            fr.sans_equivalent = set().union(*(t.noindex for t in traductions))
         site.build()
         if site.prefixe:
             # page d'erreur dans la langue du dossier (Apache, hébergement OVH)

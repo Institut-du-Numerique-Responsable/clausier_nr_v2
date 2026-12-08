@@ -112,11 +112,18 @@ class TestPagesEn(unittest.TestCase):
         self.assertIn('<meta property="og:locale" content="fr_FR">', lire("index.html"))
 
     def test_hreflang_reciproques(self):
+        """Réciproques entre pages indexables ; aucun hreflang si l'une des deux est en repli (noindex)."""
+        avec = 0
         for p in SITE.rglob("index.html"):
             alt = Page(p).alternates()
+            if "noindex" in p.read_text(encoding="utf-8") or "noindex" in equivalent(p).read_text(encoding="utf-8"):
+                self.assertEqual(alt, {}, p)
+                continue
+            avec += 1
             self.assertEqual(set(alt), {"fr", "en", "x-default"}, p)
             fr, en = (p.resolve(), equivalent(p)) if "/en/" not in p.as_posix() else (equivalent(p), p.resolve())
             self.assertEqual((alt["fr"], alt["en"], alt["x-default"]), (fr, en, fr), p)
+        self.assertGreater(avec, 10)
 
     def test_bascule_de_langue_vers_page_equivalente(self):
         for p in SITE.rglob("*.html"):
@@ -176,7 +183,7 @@ class TestPagesEn(unittest.TestCase):
     def test_accueil_en(self):
         h = lire("en/index.html")
         self.assertIn(clausier.load_yaml("metadata.yml")["liens"]["espace_membre_classeur"], h)
-        self.assertRegex(h, r"\d (MB|KB)\b")
+        self.assertRegex(h, r"\d (MB|kB)\b")
         self.assertNotRegex(h, r"\d (Mo|Ko)\b")
 
 
@@ -229,6 +236,51 @@ class TestEtatsDeTraduction(unittest.TestCase):
         self.assertEqual(len(etats), len(clausier.published(clausier.load_clauses())))
         self.assertEqual((etats["COM-E-01"], etats["COM-E-02"], etats["COM-E-04"]),
                          ("traduite", "perimee", "non_traduite"))
+
+
+class TestPasDeDoublon(unittest.TestCase):
+    """Une page anglaise en repli français n'est pas proposée aux moteurs (contenu dupliqué)."""
+
+    def test_repli_noindex_sans_hreflang(self):
+        en = lire("en/clausier/clauses/COM-E-04/index.html")
+        self.assertIn('<meta name="robots" content="noindex">', en)
+        self.assertNotIn('rel="alternate"', en)
+        self.assertNotIn('hreflang="en" href=', lire("clausier/clauses/COM-E-04/index.html"))
+
+    def test_traduite_indexable_avec_hreflang(self):
+        en = lire("en/clausier/clauses/COM-E-01/index.html")
+        self.assertNotIn("noindex", en)
+        self.assertIn('rel="alternate" hreflang="en"', lire("clausier/clauses/COM-E-01/index.html"))
+
+    @unittest.skipUnless(BASE, "URL du site inconnue")
+    def test_sitemap_sans_repli(self):
+        s = lire("sitemap.xml")
+        self.assertNotIn(f"<loc>{BASE}en/clausier/clauses/COM-E-04/</loc>", s)
+        self.assertIn(f"<loc>{BASE}clausier/clauses/COM-E-04/</loc>", s)
+
+    def test_llms_full_en_sans_texte_francais(self):
+        full = lire("en/llms-full.txt")
+        bloc = full.split("### COM-E-04")[1].split("\n### ")[0]
+        self.assertIn("Not yet translated", bloc)
+        self.assertNotIn("####", bloc)
+        self.assertNotIn("Garantie qu'aucune autorité", full)
+
+    def test_titre_de_page_en_anglais(self):
+        self.assertIn("— Sustainable IT Procurement Clause Book</title>", lire("en/clausier/index.html"))
+        self.assertIn('og:site_name" content="Sustainable IT Procurement Clause Book"', lire("en/index.html"))
+
+    def test_francais_sans_marque_de_repli(self):
+        for p in pages_html(SITE, sans_en=True):
+            h = lire(p)
+            self.assertNotIn(' lang="fr">', h.replace('<html lang="fr">', ""), p)
+            self.assertNotIn("bandeau-trad", h, p)
+            self.assertNotIn("noindex", h, p)
+
+    def test_chapo_en_repli_marque(self):
+        for p in (SITE / "en/clausier/clauses").rglob("index.html"):
+            h = p.read_text(encoding="utf-8")
+            if '<p class="chapo"' in h and "Not yet translated" in h:
+                self.assertIn('<p class="chapo" lang="fr">', h, p)
 
 
 class TestCommun(unittest.TestCase):
