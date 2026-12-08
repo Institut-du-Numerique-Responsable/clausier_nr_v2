@@ -262,6 +262,15 @@ adaptations:
     sources: []
     verifie: "2026-12-08"
 
+  - reference_fr: "IRN (Indice de Résilience Numérique, association aDRI)"
+    clauses: [COM-E-05]
+    equivalent: >-
+      No international equivalent. Kept as IRN, spelt out in the adaptation note.
+    sources:
+      - "https://digitalresilienceinitiative.org/"
+      - "https://digitalresilienceinitiative.org/faq"
+    verifie: "2026-12-08"
+
 # Points à reporter dans le rapport de traduction (règle : traduire l'ambiguïté sans trancher).
 signalements:
   - "Lexique, REACH / RoHS : le français parle de « directives » ; REACH est un règlement (CE) n° 1907/2006. Traduit fidèlement."
@@ -271,4 +280,4 @@ signalements:
   - "COM-Q-10 : « faible impact \"globe\" » ambigu, gardé tel quel (« \"globe\" impact »)."
   - "COM-Q-03 : « politiques de diversité et d'inclusion santé et sécurité » ambigu, gardé sans virgule."
   - "COM-Q-07 : coquille « Science Based Target Initiative » corrigée en nom officiel « Science Based Targets initiative »."
-  - "COM-E-05 : sigle IRN non défini dans le V2, gardé tel quel."
+  - "COM-E-05 : sigle IRN non défini dans le V2 : Indice de Résilience Numérique (aDRI), explicité dans la note d'adaptation. Fiche à créer dans le wiki NR (brouillon dans wiki-nr, branche content/indice-resilience-numerique)."

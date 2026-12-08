@@ -7,7 +7,7 @@ Généré par `python scripts/traduction.py etat`. Ne pas modifier à la main.
 | Clauses traduites | 27/102 |
 | Textes manquants (clauses, pages, données) | 93 |
 | Traductions périmées | 0 |
-| Clauses adaptées à l'international | 8 |
+| Clauses adaptées à l'international | 9 |
 
 ## Traductions périmées
 
@@ -28,6 +28,7 @@ Aucune.
 - COM-Q-13
 - COM-Q-14
 - COM-E-02
+- COM-E-05
 
 ## Textes manquants
 
