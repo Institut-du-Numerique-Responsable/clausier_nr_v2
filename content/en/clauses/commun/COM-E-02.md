@@ -20,14 +20,14 @@ Training certificates or training plan for the staff working on the contract, in
 ## Level 1 (Must have)
 
 - 70% professional development rate: Each member of staff working on the contract has attended at least a basic awareness session on Sustainable IT.
-- Ethical & Frugal AI training: Awareness-raising of Data/Dev profiles on ethical and frugal AI, with provision of a certification, proof of attendance or equivalent.
+- Ethical & Frugal AI training: Awareness-raising of Data/Dev profiles on ethical and frugal AI, with provision of a certification, evidence of attendance or equivalent.
 
 ## Level 2 (Nice to have)
 
 - Recognised individual certifications: "Opquast" (expert level) or INR "Sustainable IT certification" held by senior profiles.
 - Presence in the team of a certified "Sustainable IT Champion", responsible for mentoring the other members.
-- Use of frameworks: Ability to demonstrate operational use of the RGESN or GR491 in past projects, or equivalent
+- Use of frameworks: Ability to demonstrate operational use of the RGESN (French general policy framework for the ecodesign of digital services) or GR491 in past projects, or equivalent
 
 ## Adaptation note
 
-The RGESN is the French general policy framework for the ecodesign of digital services, published by Arcep and Arcom, with an official English version (https://www.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf). The French text already allows an equivalent: the W3C Web Sustainability Guidelines (https://www.w3.org/TR/web-sustainability-guidelines/), a draft W3C group note and not a standard, are an example. The INR "Certification NR" is called the Sustainable IT certification in English.
+The RGESN is the French general policy framework for the ecodesign of digital services, published by Arcep and Arcom, with an official English version (https://www.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf). The French text already allows an equivalent: the W3C Web Sustainability Guidelines (https://www.w3.org/TR/web-sustainability-guidelines/), a draft W3C group note and not a standard, are an example. The INR "Certification NR" is called the Sustainable IT certification in English (https://isit-europe.org/).

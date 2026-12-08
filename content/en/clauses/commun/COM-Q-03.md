@@ -15,7 +15,7 @@ The service provider guarantees an inclusive work culture and undertakes to comb
 
 ## Questions
 
-- How do your diversity and inclusion, health and safety policies apply in the digital field?
+- How do your diversity and inclusion health and safety policies apply in the digital field?
 - What is your strategy for ensuring gender balance and increasing the number of women in your technical teams?
 
 ## Level 1 (Must have)

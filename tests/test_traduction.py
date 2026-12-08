@@ -4,6 +4,8 @@ import shutil
 import sys
 import tempfile
 import unittest
+
+import yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,8 +25,9 @@ class BacASable:
         # état connu, indépendant de l'avancement de la traduction : aucun texte traduit
         for kind in ("clauses", "segments", "pages", "site"):
             shutil.rmtree(self.tmp / "content/en" / kind, ignore_errors=True)
-        for name in ("lexique.yml", "segments.yml", "references.yml", "metadata.yml"):
-            (self.tmp / "data/en" / name).unlink(missing_ok=True)
+        for f in (self.tmp / "data/en").glob("*.yml"):
+            if "traduction" in (yaml.safe_load(f.read_text(encoding="utf-8")) or {}):
+                f.unlink()
         self.anciens = clausier.CONTENT, clausier.DATA
         clausier.CONTENT, clausier.DATA = self.tmp / "content", self.tmp / "data"
         return self
@@ -345,6 +348,10 @@ class TestValidationEn(unittest.TestCase):
             dest.write_text("---\ntraduction:\n  source_sha256: 'x'\n  date: '2026-12-08'\n---\n\nText.\n",
                             encoding="utf-8")
             self.assertTrue(any("inexistante" in e for e in erreurs_en()))
+
+    def test_anglais_reel_valide(self):
+        """Les textes anglais réels du dépôt (hors bac à sable) passent la validation."""
+        self.assertEqual(validate.check("en")[1], [])
 
     def test_francais_toujours_valide(self):
         self.assertEqual(validate.check()[1], [])

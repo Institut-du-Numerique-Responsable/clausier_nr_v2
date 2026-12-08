@@ -11,7 +11,7 @@ traduction:
 ## Comments
 
 - (Proactive) strategy
-- Low "overall" impact transport modes: train / boat / other
+- Transport modes with low "globe" impact: train / boat / other
 
 ## Questions
 

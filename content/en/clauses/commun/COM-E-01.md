@@ -10,7 +10,7 @@ traduction:
 
 ## Description / Requirement specifications
 
-The Contractor has implemented a CSR approach within its Company and provides evidence of it (certifications, labels, etc.). *Caution: in public procurement, care should be taken not to request this type of information, as it may constitute a breach of the principle of equal treatment of candidates*
+The Contractor has implemented a CSR approach within its company and provides evidence of it (certifications, labels, etc.). *Caution: in public procurement, care should be taken not to request this type of information, as it may constitute a breach of the principle of equal treatment of candidates*
 
 ## Deliverables
 

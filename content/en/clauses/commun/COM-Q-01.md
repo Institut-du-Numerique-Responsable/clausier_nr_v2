@@ -40,4 +40,4 @@ Examples of labels:
 
 ## Adaptation note
 
-AFNOR Engagé RSE is a French CSR label. The English version adds "or equivalent" so that bidders outside France can put forward a comparable CSR assessment. The Sustainable IT label and the Sustainable IT Charter are the official English names of the INR's Label Numérique Responsable and Charte Numérique Responsable.
+AFNOR Engagé RSE is a French CSR label. The English version adds "or equivalent" so that bidders outside France can put forward a comparable CSR assessment (AFNOR Engagé RSE assesses maturity against ISO 26000: https://www.afnor.org/en/news/corporate-social-responsibility/csr-label/). The Sustainable IT label and the Sustainable IT Charter are the official English names of the INR's Label Numérique Responsable and Charte Numérique Responsable (https://label-nr.fr/en/).

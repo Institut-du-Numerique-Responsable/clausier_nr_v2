@@ -14,7 +14,7 @@ traduction:
 
 ## Questions
 
-Is the use of AI strictly justified by the need compared with a conventional software solution? Have you applied optimisation techniques (pruning, quantization) to reduce the impact?
+Is the use of AI strictly justified by the need compared with a conventional software solution? Have you applied optimisation techniques (pruning, quantisation) to reduce the impact?
 
 ## Level 1 (Must have)
 

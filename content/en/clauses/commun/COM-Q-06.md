@@ -23,4 +23,4 @@ Publication on the CDP<sup>7</sup> platform and/or the French ADEME platform<sup
 
 ## Adaptation note
 
-The ADEME method (Bilan Carbone) and the ADEME publication platform are French. The French text already allows the GHG Protocol and ISO 14064, and publication on CDP: outside France, these international options apply.
+The ADEME method (Bilan Carbone) and the ADEME publication platform are French. The French text already allows the GHG Protocol (https://ghgprotocol.org/corporate-standard) and ISO 14064 (ISO 14064-1: https://www.iso.org/standard/66453.html), and publication on CDP: outside France, these international options apply.

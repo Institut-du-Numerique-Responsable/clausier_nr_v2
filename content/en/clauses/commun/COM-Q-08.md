@@ -31,4 +31,4 @@ Broader environmental assessments (energy, water, biodiversity, waste, LCA, etc.
 
 ## Adaptation note
 
-The ADEME method (Bilan Carbone) is French. The French text already allows the GHG Protocol, which applies outside France.
+The ADEME method (Bilan Carbone) is French. The French text already allows the GHG Protocol (https://ghgprotocol.org/corporate-standard), which applies outside France.

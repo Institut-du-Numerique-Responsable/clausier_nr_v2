@@ -122,8 +122,10 @@ adaptations:
       GHG Protocol or ISO 14064-1 (both already cited by the French text); public disclosure
       on CDP. The ADEME / Bilan Carbone method and ADEME platform kept as the option for
       France. Title of MAT-E-02: "Carbon footprint (LCA)".
-    sources: []
-    a_verifier: "URL officielles GHG Protocol et ISO 14064-1 à vérifier avant usage (tâche 8)."
+    sources:
+      - "https://ghgprotocol.org/corporate-standard"
+      - "https://www.iso.org/standard/66453.html"
+    verifie: "2026-12-08"
 
   - reference_fr: "Indice de réparabilité / indice de durabilité (France)"
     clauses: [IA-Q-09, MAT-E-04, MAT-Q-10]
@@ -142,7 +144,7 @@ adaptations:
       équipements, EN 45554 ou l'indice français.
 
   - reference_fr: "Code de la commande publique ; marchés réservés (ESAT, EA, SIAE, ESS)"
-    clauses: [COM-E-01, COM-Q-01, INF-Q-05, DEV-E-03, MAT-Q-17, CLD-Q-05, MAT-E-05, MAT-E-07]
+    clauses: [INF-Q-05, DEV-E-03, MAT-Q-17, CLD-Q-05, MAT-E-05, MAT-E-07]
     equivalent: >-
       Directives 2014/24/EU and 2014/25/EU; reserved contracts under Article 20 of
       Directive 2014/24/EU (sheltered workshops and economic operators whose main aim is the
@@ -178,11 +180,13 @@ adaptations:
     clauses: [COM-Q-01]
     equivalent: >-
       CSR assessment based on ISO 26000; AFNOR Engagé RSE kept as the option for France.
-    sources: []
-    a_verifier: "Équivalent et URL ISO 26000 à vérifier ; à défaut, la note dit qu'il n'y a pas d'équivalent."
+    sources:
+      - "https://www.afnor.org/en/news/corporate-social-responsibility/csr-label/"
+    verifie: "2026-12-08"
+    note: "Texte retenu (COM-Q-01) : « AFNOR Engagé RSE (France) or equivalent » ; le label évalue la maturité selon ISO 26000, guide non certifiable."
 
   - reference_fr: "Label Diversité (AFNOR) ; Charte de la diversité"
-    clauses: [COM-Q-03, COM-E-07]
+    clauses: [COM-Q-03]
     equivalent: >-
       ISO 30415:2021, Human resource management — Diversity and inclusion; French label and
       charter kept as the option for France.
@@ -192,7 +196,7 @@ adaptations:
     a_verifier: "Plateforme européenne des chartes de la diversité : URL à vérifier si citée."
 
   - reference_fr: "Index de l'égalité professionnelle femmes-hommes"
-    clauses: [COM-Q-03, COM-E-07]
+    clauses: [COM-Q-03]
     equivalent: >-
       Gender pay gap reporting under the EU Pay Transparency Directive, Directive (EU)
       2023/970; French index kept as the option for France.
@@ -201,7 +205,7 @@ adaptations:
     verifie: "2026-12-08"
 
   - reference_fr: "Label Numérique Responsable, Charte Numérique Responsable, Certification NR (INR)"
-    clauses: [COM-Q-01, COM-Q-02, COM-E-02, DEV-Q-02]
+    clauses: [COM-Q-01, COM-E-02, DEV-Q-02]
     equivalent: >-
       Sustainable IT label (Label NR), Sustainable IT Charter and Sustainable IT
       certification, under their official English names (INR / ISIT).
@@ -264,3 +268,7 @@ signalements:
   - "Segment 6.3 : coquille du V2 « chabot » traduite « chatbot »."
   - "Page « Enjeux » : « plus de 7 000 entreprises » soumises à la CS3D ; Omnibus I (directive (UE) 2026/470) a relevé les seuils. Traduire fidèlement (tâche 14) et signaler l'écart."
   - "SecNumCloud : BSI C5 n'a pas d'exigence d'immunité aux lois extra-européennes ; la note d'adaptation de COM-Q-13 doit le dire."
+  - "COM-Q-10 : « faible impact \"globe\" » ambigu, gardé tel quel (« \"globe\" impact »)."
+  - "COM-Q-03 : « politiques de diversité et d'inclusion santé et sécurité » ambigu, gardé sans virgule."
+  - "COM-Q-07 : coquille « Science Based Target Initiative » corrigée en nom officiel « Science Based Targets initiative »."
+  - "COM-E-05 : sigle IRN non défini dans le V2, gardé tel quel."

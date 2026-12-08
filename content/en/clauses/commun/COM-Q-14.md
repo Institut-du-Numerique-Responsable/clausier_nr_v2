@@ -26,9 +26,9 @@ Where are the data physically stored and processed (including backups and suppor
 
 ## Level 2 (Nice to have)
 
-- Hosting and processing guaranteed exclusively within the Buyer's country (in the French version: the territory of the French Republic).
-- Technical support provided exclusively by teams located in the Buyer's country (in the French version: France), with no remote access from outside the national territory.
+- Hosting and processing guaranteed exclusively within the country designated by the Company (in the French version: the territory of the French Republic).
+- Technical support provided exclusively by teams located in the country designated by the Company (in the French version: France), with no remote access from outside the national territory.
 
 ## Adaptation note
 
-The French version requires, at level 2, hosting, processing and support in France. For buyers outside France, the English version refers to the Buyer's own country; a French buyer keeps France. The French text writes "European Union (EEA)": the two areas differ (the EEA adds Iceland, Liechtenstein and Norway), and the translation keeps this wording without deciding.
+The French version requires, at level 2, hosting, processing and support in France. For a Company outside France, the English version refers to the country it designates; a French Company keeps France. The French text writes "European Union (EEA)": the two areas differ (the EEA adds Iceland, Liechtenstein and Norway), and the translation keeps this wording without deciding.
