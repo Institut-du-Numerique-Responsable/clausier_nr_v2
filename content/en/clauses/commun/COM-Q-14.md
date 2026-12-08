@@ -31,4 +31,4 @@ Where are the data physically stored and processed (including backups and suppor
 
 ## Adaptation note
 
-The French version requires, at level 2, hosting, processing and support in France. For a Company outside France, the English version refers to the country it designates; a French Company keeps France. The French text writes "European Union (EEA)": the two areas differ (the EEA adds Iceland, Liechtenstein and Norway), and the translation keeps this wording without deciding.
+The French version requires, at level 2, hosting, processing and support in France. For a Company outside France, the English version refers to the country it designates; a French Company keeps France. The French text writes "European Union (EEA)": the two areas differ (the EEA adds Iceland, Liechtenstein and Norway, https://eur-lex.europa.eu/EN/legal-content/glossary/european-economic-area-eea.html), and the translation keeps this wording without deciding.

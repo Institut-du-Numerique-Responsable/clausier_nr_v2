@@ -290,14 +290,14 @@ class TestValidationEn(unittest.TestCase):
     def test_note_sans_adaptation_refusee(self):
         with BacASable() as b:
             dest = b.ecrire_en("COM-E-01")
-            dest.write_text(dest.read_text(encoding="utf-8") + "\n## Adaptation note\n\nWhy.\n",
+            dest.write_text(dest.read_text(encoding="utf-8") + "\n## Adaptation note\n\nWhy: https://example.org/source\n",
                             encoding="utf-8")
             self.assertTrue(any("adaptation: true" in e for e in erreurs_en()))
 
     def test_adaptation_avec_note_acceptee(self):
         with BacASable() as b:
             dest = b.ecrire_en("COM-E-01", entete_sup="adaptation: true\n")
-            dest.write_text(dest.read_text(encoding="utf-8") + "\n## Adaptation note\n\nWhy.\n",
+            dest.write_text(dest.read_text(encoding="utf-8") + "\n## Adaptation note\n\nWhy: https://example.org/source\n",
                             encoding="utf-8")
             self.assertEqual(erreurs_en(), [])
 
@@ -308,11 +308,19 @@ class TestValidationEn(unittest.TestCase):
                 f"## {t}\n\nText.\n\n" for t in _titres_en(avec_note)))
             self.assertTrue(any(avec_note.id in e and "appels de note" in e for e in erreurs_en()))
 
+    def test_note_adaptation_sans_source_refusee(self):
+        """Une note d'adaptation cite au moins une source (URL officielle)."""
+        with BacASable() as b:
+            dest = b.ecrire_en("COM-E-01", entete_sup="adaptation: true\n")
+            dest.write_text(dest.read_text(encoding="utf-8") + "\n## Adaptation note\n\nWhy, without a source.\n",
+                            encoding="utf-8")
+            self.assertTrue(any("COM-E-01" in e and "source" in e for e in erreurs_en()))
+
     def test_note_adaptation_doit_etre_en_dernier(self):
         with BacASable() as b:
             dest = b.ecrire_en("COM-E-01", entete_sup="adaptation: true\n")
             t = dest.read_text(encoding="utf-8")
-            dest.write_text(t.replace("## Deliverables", "## Adaptation note\n\nWhy.\n\n## Deliverables"),
+            dest.write_text(t.replace("## Deliverables", "## Adaptation note\n\nWhy: https://example.org/source\n\n## Deliverables"),
                             encoding="utf-8")
             self.assertTrue(any("en dernier" in e for e in erreurs_en()))
 
@@ -378,7 +386,7 @@ class TestOutilTraduction(unittest.TestCase):
         with BacASable() as b:
             b.ecrire_en("COM-E-01", empreinte_ok=False)
             dest = b.ecrire_en("CLD-Q-01", entete_sup="adaptation: true\n")
-            dest.write_text(dest.read_text(encoding="utf-8") + "\n## Adaptation note\n\nWhy.\n",
+            dest.write_text(dest.read_text(encoding="utf-8") + "\n## Adaptation note\n\nWhy: https://example.org/source\n",
                             encoding="utf-8")
             e = traduction.etat()
             self.assertEqual(e["perimees"], ["COM-E-01"])

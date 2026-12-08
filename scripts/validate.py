@@ -211,6 +211,8 @@ def check_traduction(lang):
             e(f"clause adaptée (adaptation: true) sans rubrique « ## {titre_note} »")
         if a_note and not tr.meta.get("adaptation"):
             e(f"rubrique « {titre_note} » présente : ajoutez « adaptation: true » à l'en-tête")
+        if a_note and not re.search(r"https?://", dict(tr.rubriques)[titre_note]):
+            e(f"rubrique « {titre_note} » sans source : citez au moins une URL officielle")
         body = "\n".join(md for _, md in tr.rubriques)
         appels = set(re.findall(r"\[\^([^\]]+)\]", body))
         if appels != set(fr.notes) or set(tr.notes) != set(fr.notes):
