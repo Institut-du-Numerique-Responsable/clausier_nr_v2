@@ -22,7 +22,7 @@ Smartphones / Tablets
 
 ## Level 1 (Must have)
 
-*EPEAT (base level) or repairability score > 7/10 (French index, for France) or equivalent, e.g. EU repairability class on the energy label*
+*EPEAT (base level) or repairability score > 7/10 (French repairability index) or equivalent, e.g. EU repairability class on the energy label*
 
 ## Level 2 (Nice to have)
 
@@ -32,4 +32,4 @@ Smartphones / Tablets
 
 ## Adaptation note
 
-The repairability score out of 10 is the French repairability index (indice de réparabilité); the French text already allows an equivalent. Since 20 June 2025, smartphones and slate tablets placed on the EU market show a repairability class from A to E on the energy label (Delegated Regulation (EU) 2023/1669, https://eur-lex.europa.eu/eli/reg_del/2023/1669/oj). No official correspondence exists between the French score and the EU classes: the equivalence is left to the Buyer.
+The repairability score out of 10 is the French repairability index (indice de réparabilité); the French text already allows an equivalent. In France, an order of 26 June 2025 repealed the repairability index for smartphones (https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051849718), and smartphones no longer appear among the products that must display it (https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/tout-savoir-sur-lindice-de-reparabilite, August 2026). Since 20 June 2025, smartphones and slate tablets placed on the EU market show a repairability class from A to E on the energy label (Delegated Regulation (EU) 2023/1669, https://eur-lex.europa.eu/eli/reg_del/2023/1669/oj). No official correspondence exists between the French score and the EU classes: the equivalence is left to the Buyer.

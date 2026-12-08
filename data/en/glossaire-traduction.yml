@@ -138,6 +138,9 @@ adaptations:
       - "https://eur-lex.europa.eu/eli/reg_del/2023/1669/oj"
       - "https://energy-efficient-products.ec.europa.eu/product-list/smartphones-and-tablets_en"
       - "https://eur-lex.europa.eu/eli/reg/2024/1781"
+      - "https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/tout-savoir-sur-lindice-de-reparabilite"
+      - "https://www.ecologie.gouv.fr/politiques-publiques/indice-durabilite"
+      - "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051849718"
     verifie: "2026-12-08"
     note: >-
       La classe de réparabilité UE ne couvre que smartphones et tablettes : pour les autres
@@ -299,4 +302,4 @@ signalements:
   - "MAT-E-04, MAT-Q-04, MAT-Q-10 : aucune correspondance officielle entre la note française sur 10 et les classes de réparabilité UE (A à E) ; l'équivalence est laissée à l'acheteur (note d'adaptation)."
   - "MAT-Q-01 à MAT-Q-07 : casse « Energy star » du V2 harmonisée en « Energy Star », comme en MAT-E-03."
   - "MAT-Q-13 : « RoHS-3 anticipé » traduit fidèlement (« Early RoHS-3 compliance ») ; la directive déléguée (UE) 2015/863, dite RoHS 3, s'applique depuis le 22 juillet 2019."
-  - "MAT-Q-04 : à vérifier sur Légifrance : l'étiquette énergie UE aurait remplacé l'indice de réparabilité français pour les smartphones et tablettes (arrêté du 26 juin 2025 cité par la relecture, non lu). Non écrit dans les notes tant que non vérifié."
+  - "Indice de réparabilité (vérifié le 2026-12-08, economie.gouv.fr du 18/08/2026, ecologie.gouv.fr) : obligatoire pour ordinateurs portables, tondeuses, lave-vaisselle, aspirateurs, nettoyeurs haute pression ; remplacé depuis 2025 par l'indice de durabilité pour téléviseurs et lave-linge ; abrogé pour les smartphones (arrêté du 26 juin 2025). MAT-Q-04 (smartphones) cite donc un indice qui ne s'applique plus en France : traduit fidèlement, signalé dans la note."
