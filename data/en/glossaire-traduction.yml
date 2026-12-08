@@ -1,0 +1,343 @@
+# Glossaire de traduction français -> anglais (anglais britannique, usage des institutions
+# européennes). Fixé avant la traduction des clauses (tâches 8 à 13) : chaque clause suit
+# ces termes. Les choix de terminologie relèvent de l'INR ; les modifier ici, puis dans les
+# textes déjà traduits.
+#
+# termes      : équivalences de vocabulaire, sans adaptation de fond.
+# adaptations : références propres à la France. L'équivalent international entre dans le
+#               texte anglais ; la référence française reste citée en option pour la France ;
+#               la clause porte « adaptation: true » et une rubrique « ## Adaptation note ».
+#               « verifie » donne la date de vérification de la source officielle ;
+#               « a_verifier » signale un équivalent à contrôler avant d'entrer dans une clause.
+# Ce fichier n'est pas une donnée du site : aucune empreinte, aucun chargement.
+
+termes:
+  # entrées fixées par la spécification (section 4)
+  - {fr: "Titulaire", en: "Contractor"}
+  - {fr: "Soumissionnaire", en: "Bidder"}
+  - {fr: "Acheteur", en: "Buyer"}
+  - {fr: "CCAP", en: "contract terms (CCAP)",
+     note: "Cahier des clauses administratives particulières : sigle français conservé entre parenthèses."}
+  - {fr: "CCTP", en: "technical specifications (CCTP)",
+     note: "Cahier des clauses techniques particulières : sigle français conservé entre parenthèses."}
+  - {fr: "CCAP & CCTP", en: "contract terms & technical specifications (CCAP & CCTP)",
+     note: "Libellés courts (phase « Requirements (CCAP & CCTP) », titres de sections, colonne Excel) : sigles seuls, comme dans le V2."}
+  - {fr: "Must have / Nice to have", en: "Must have / Nice to have", note: "Inchangés."}
+  - {fr: "Numérique Responsable (NR)", en: "Sustainable IT"}
+  - {fr: "RSE", en: "CSR (corporate social responsibility)"}
+  - {fr: "marché (public)", en: "(public) contract"}
+  - {fr: "livrable", en: "deliverable"}
+  # vocabulaire du clausier
+  - {fr: "Clausier Numérique Responsable", en: "Sustainable IT Procurement Clause Book"}
+  - {fr: "clausier", en: "clause book"}
+  - {fr: "clause", en: "clause"}
+  - {fr: "exigence", en: "requirement"}
+  - {fr: "Questionnaire type d'évaluation des soumissionnaires", en: "Standard bidder assessment questionnaire"}
+  - {fr: "cahier des charges", en: "specifications"}
+  - {fr: "phase d'exécution du marché", en: "contract performance phase"}
+  - {fr: "critère / critères", en: "criterion / criteria"}
+  - {fr: "Niveau 1 (Must have) / Niveau 2 (Nice to have)", en: "Level 1 (Must have) / Level 2 (Nice to have)"}
+  - {fr: "consultation", en: "tender / call for tenders"}
+  - {fr: "offre", en: "bid"}
+  - {fr: "pénalités", en: "penalties"}
+  - {fr: "pièce justificative / preuve", en: "supporting document / evidence"}
+  - {fr: "prestataire", en: "service provider"}
+  - {fr: "fournisseur", en: "supplier"}
+  - {fr: "sous-traitant", en: "subcontractor"}
+  # domaine
+  - {fr: "sobriété numérique", en: "digital sufficiency"}
+  - {fr: "écoconception", en: "ecodesign"}
+  - {fr: "réemploi", en: "reuse"}
+  - {fr: "reconditionnement / reconditionné", en: "refurbishment / refurbished"}
+  - {fr: "obsolescence programmée", en: "planned obsolescence"}
+  - {fr: "fin de vie", en: "end of life"}
+  - {fr: "durée de vie", en: "lifetime / service life"}
+  - {fr: "datacenter / centre de données", en: "data centre"}
+  - {fr: "matériels bureautiques", en: "office equipment"}
+  - {fr: "infogérance", en: "IT outsourcing (managed services)"}
+  - {fr: "TMA (tierce maintenance applicative)", en: "application maintenance (TMA)"}
+  - {fr: "MCO (maintien en conditions opérationnelles)", en: "operational maintenance (MCO)"}
+  - {fr: "ESN (entreprise de services du numérique)", en: "IT services company"}
+  - {fr: "mise en production (MEP)", en: "production release"}
+  - {fr: "PCA / PRA", en: "business continuity plan / disaster recovery plan (BCP / DRP)"}
+  - {fr: "IA / IAg", en: "AI / GenAI"}
+  - {fr: "SIA (système d'intelligence artificielle)", en: "AI system"}
+  - {fr: "IA Act / AI Act", en: "AI Act"}
+  - {fr: "modèles fondationnels", en: "foundation models"}
+  - {fr: "chabot (sic, V2)", en: "chatbot"}
+  - {fr: "bilan carbone", en: "carbon footprint (greenhouse gas inventory)"}
+  - {fr: "ACV (analyse de cycle de vie)", en: "LCA (life cycle assessment)"}
+  - {fr: "GES (gaz à effet de serre)", en: "GHG (greenhouse gases)"}
+  - {fr: "DEEE / D3E", en: "WEEE (waste electrical and electronic equipment)"}
+  - {fr: "EnR (énergies renouvelables)", en: "renewable energy"}
+  - {fr: "situation de handicap / personnes handicapées", en: "persons with disabilities"}
+  - {fr: "PMR (personnes à mobilité réduite)", en: "persons with reduced mobility"}
+  - {fr: "RGPD", en: "GDPR"}
+  - {fr: "CS3D / devoir de vigilance", en: "CSDDD (Corporate Sustainability Due Diligence Directive) / due diligence",
+     note: "Sigle anglais officiel : CSDDD. « plan de vigilance » : due diligence plan."}
+  - {fr: "EEE (Espace économique européen)", en: "EEA (European Economic Area)"}
+
+adaptations:
+  - reference_fr: "RGAA (Référentiel général d'amélioration de l'accessibilité)"
+    clauses: [CLD-Q-14, DEV-E-04, DEV-E-05, DEV-Q-01, LOG-E-04, LOG-Q-02]
+    equivalent: >-
+      EN 301 549 (harmonised European standard, which includes WCAG 2.1 level AA for web
+      content); European Accessibility Act, Directive (EU) 2019/882 (applicable since
+      28 June 2025); Web Accessibility Directive (EU) 2016/2102 for public sector bodies.
+      RGAA kept as the option for France. WCAG cited first in the English text, RGAA
+      second as the option for France (INR decision, 2026-12-08).
+    sources:
+      - "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf"
+      - "https://eur-lex.europa.eu/eli/dir/2019/882/oj"
+      - "https://eur-lex.europa.eu/eli/dir/2016/2102"
+    verifie: "2026-12-08"
+    note: >-
+      EN 301 549 V3.2.1 (WCAG 2.1) harmonisée au titre de la directive 2016/2102 ; V4.1.1
+      (WCAG 2.2), écrite pour l'EAA, publiée le 2 septembre 2026, citation au JO attendue le
+      16 décembre 2026 (https://nda.ie/news/en301549-published, vérifié le 2026-12-08).
+      Ne citer une version que si la clause en dépend ; EN 301 549 couvre plus que WCAG :
+      la citer « as incorporated in EN 301 549 » pour ne pas ajouter d'obligation.
+
+  - reference_fr: "RGESN (Référentiel général d'écoconception de services numériques, Arcep / Arcom)"
+    clauses: [CLD-Q-11, COM-E-02, DEV-Q-02, LOG-Q-01]
+    equivalent: >-
+      RGESN cited under its official English title, "General policy framework for the
+      ecodesign of digital services" (Arcep / Arcom, 2024), with the W3C Web Sustainability
+      Guidelines (WSG) or GR491 as alternatives.
+    sources:
+      - "https://www.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf"
+      - "https://www.w3.org/TR/web-sustainability-guidelines/"
+    verifie: "2026-12-08"
+    note: >-
+      Pas d'équivalent normatif international. Les WSG sont un projet de note de groupe du
+      W3C, pas une recommandation : ne pas les présenter comme une norme.
+
+  - reference_fr: "Loi REEN (réduction de l'empreinte environnementale du numérique en France)"
+    clauses: []
+    equivalent: >-
+      No international equivalent. Cited as French law, for France only.
+    sources: []
+    verifie: "2026-12-08"
+    note: "Citée dans les pages et le lexique ; repérer les clauses concernées en tâches 8 à 13."
+
+  - reference_fr: "Méthode ADEME / Bilan Carbone ; plateforme ADEME"
+    clauses: [COM-Q-06, COM-Q-08, MAT-E-02]
+    equivalent: >-
+      GHG Protocol or ISO 14064-1 (both already cited by the French text); public disclosure
+      on CDP. The ADEME / Bilan Carbone method and ADEME platform kept as the option for
+      France. Title of MAT-E-02: "Carbon footprint (LCA)".
+    sources:
+      - "https://ghgprotocol.org/corporate-standard"
+      - "https://www.iso.org/standard/66453.html"
+    verifie: "2026-12-08"
+
+  - reference_fr: "Indice de réparabilité / indice de durabilité (France)"
+    clauses: [IA-Q-09, MAT-E-04, MAT-Q-04, MAT-Q-10]
+    equivalent: >-
+      EU repairability class (A to E) on the energy label for smartphones and slate tablets,
+      Delegated Regulation (EU) 2023/1669 (from 20 June 2025); Ecodesign for Sustainable
+      Products Regulation (ESPR), Regulation (EU) 2024/1781; EN 45554 (assessment of the
+      ability to repair, reuse and upgrade). French index kept as the option for France.
+    sources:
+      - "https://eur-lex.europa.eu/eli/reg_del/2023/1669/oj"
+      - "https://energy-efficient-products.ec.europa.eu/product-list/smartphones-and-tablets_en"
+      - "https://eur-lex.europa.eu/eli/reg/2024/1781"
+      - "https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/tout-savoir-sur-lindice-de-reparabilite"
+      - "https://www.ecologie.gouv.fr/politiques-publiques/indice-durabilite"
+      - "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051849718"
+    verifie: "2026-12-08"
+    note: >-
+      La classe de réparabilité UE ne couvre que smartphones et tablettes : pour les autres
+      équipements, EN 45554 ou l'indice français.
+
+  - reference_fr: "Code de la commande publique ; marchés réservés (ESAT, EA, SIAE, ESS)"
+    clauses: [INF-Q-05, DEV-E-03, MAT-Q-17, CLD-Q-05, MAT-E-05, MAT-E-07]
+    equivalent: >-
+      Directives 2014/24/EU and 2014/25/EU; reserved contracts under Article 20 of
+      Directive 2014/24/EU (sheltered workshops and economic operators whose main aim is the
+      social and professional integration of disabled or disadvantaged persons); social
+      economy enterprises. French schemes (ESAT, EA, SIAE, ESS) kept as the option for France.
+    sources:
+      - "https://eur-lex.europa.eu/eli/dir/2014/24/2024-01-01/eng"
+    verifie: "2026-12-08"
+    a_verifier: "URL de la directive 2014/25/UE à vérifier avant usage."
+
+  - reference_fr: "SecNumCloud (ANSSI)"
+    clauses: [COM-Q-13]
+    equivalent: >-
+      SecNumCloud or an equivalent European qualification (the French text already says so),
+      for example the German BSI C5 attestation. EUCS still a draft scheme: not cited as
+      available.
+    sources:
+      - "https://cyber.gouv.fr/secnumcloud-pour-les-fournisseurs-de-services-cloud"
+      - "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Cloud-Computing/Kriterienkatalog-C5/kriterienkatalog-c5.html"
+    verifie: "2026-12-08"
+
+  - reference_fr: "AFNOR Spec 2314 « IA frugale »"
+    clauses: [IA-Q-02, CLD-Q-11]
+    equivalent: >-
+      AFNOR Spec 2314 on frugal AI (no international standard yet);
+      ISO/IEC 42001 already cited by IA-Q-02.
+    sources:
+      - "https://www.afnor.org/en/news/referential-for-measuring-and-reducing-environmental-impact-of-ia"
+    verifie: "2026-12-08"
+    note: "AFNOR Spec : document de normalisation volontaire (précision INR du 2026-12-08) : document de référence à usage volontaire, pouvant servir de base à une future norme, qui ne peut contredire une norme française ; pas une norme : le dire sans en changer la portée."
+
+  - reference_fr: "Label AFNOR Engagé RSE"
+    clauses: [COM-Q-01]
+    equivalent: >-
+      CSR assessment based on ISO 26000; AFNOR Engagé RSE kept as the option for France.
+    sources:
+      - "https://www.afnor.org/en/news/corporate-social-responsibility/csr-label/"
+    verifie: "2026-12-08"
+    note: "Texte retenu (COM-Q-01) : « AFNOR Engagé RSE (France) or equivalent » ; le label évalue la maturité selon ISO 26000, guide non certifiable."
+
+  - reference_fr: "Label Diversité (AFNOR) ; Charte de la diversité"
+    clauses: [COM-Q-03]
+    equivalent: >-
+      ISO 30415:2021, Human resource management — Diversity and inclusion; French label and
+      charter kept as the option for France.
+    sources:
+      - "https://www.iso.org/standard/71164.html"
+    verifie: "2026-12-08"
+    a_verifier: "Plateforme européenne des chartes de la diversité : URL à vérifier si citée."
+
+  - reference_fr: "Index de l'égalité professionnelle femmes-hommes"
+    clauses: [COM-Q-03]
+    equivalent: >-
+      Gender pay gap reporting under the EU Pay Transparency Directive, Directive (EU)
+      2023/970; French index kept as the option for France.
+    sources:
+      - "https://eur-lex.europa.eu/eli/dir/2023/970/oj/eng"
+    verifie: "2026-12-08"
+
+  - reference_fr: "Label Numérique Responsable, Charte Numérique Responsable, Certification NR (INR)"
+    clauses: [COM-Q-01, COM-E-02, DEV-Q-02]
+    equivalent: >-
+      Sustainable IT label (Label NR), Sustainable IT Charter and Sustainable IT
+      certification, under their official English names (INR / ISIT).
+    sources:
+      - "https://label-nr.fr/en/"
+      - "https://isit-europe.org/"
+    verifie: "2026-12-08"
+    note: "Pas une adaptation de fond : nom anglais officiel du même dispositif."
+
+  - reference_fr: "Devoir de vigilance (loi française de 2017) ; plan de vigilance"
+    clauses: [COM-Q-04]
+    equivalent: >-
+      Corporate Sustainability Due Diligence Directive (EU) 2024/1760 (CSDDD), as amended by
+      Omnibus I, Directive (EU) 2026/470; due diligence plan.
+    sources:
+      - "https://commission.europa.eu/business-economy-euro/doing-business-eu/corporate-sustainability-due-diligence_en"
+    verifie: "2026-12-08"
+    note: >-
+      Omnibus I relève les seuils (plus de 5 000 salariés et 1,5 Md€ de chiffre d'affaires) et
+      repousse l'application à 2029. Les chiffres de la page « Enjeux » (plus de 7 000
+      entreprises) suivent le français : traduire fidèlement et signaler l'écart au rapport.
+
+  - reference_fr: "Loi AGEC (anti-gaspillage pour une économie circulaire)"
+    clauses: []
+    equivalent: >-
+      WEEE Directive 2012/19/EU and the EU waste framework; AGEC kept as the option for France.
+    sources: []
+    a_verifier: "Clauses concernées et URL à vérifier en tâches 8 à 13."
+
+  - reference_fr: "PUE, CUE, WUE (indicateurs de datacenter)"
+    clauses: []
+    equivalent: >-
+      ISO/IEC 30134-2 (PUE), ISO/IEC 30134-8 (CUE), ISO/IEC 30134-9 (WUE). Not a French
+      reference: cite the standard only where the French text names a method.
+    sources:
+      - "https://www.iso.org/standard/77691.html"
+      - "https://www.iso.org/standard/77692.html"
+    verifie: "2026-12-08"
+    a_verifier: "URL d'ISO/IEC 30134-2 (édition 2026) à vérifier avant usage ; 77691 = partie 8 (CUE), 77692 = partie 9 (WUE)."
+
+  - reference_fr: "Guide des achats numériques responsables ; CCAG-TIC ; ANCT ; CIGREF"
+    clauses: []
+    equivalent: >-
+      EU green public procurement (GPP) criteria for computers, monitors, tablets and
+      smartphones (SWD(2021) 57) as general reference; French documents kept with an English
+      gloss in square brackets.
+    sources:
+      - "https://green-forum.ec.europa.eu/green-business/green-public-procurement/gpp-criteria-and-requirements_en"
+    verifie: "2026-12-08"
+
+  - reference_fr: "Opquast, GEEIS-AI, EPEAT, TCO Certified, Energy Star, Blue Angel, ISO 14001 / 14024 / 14040-14044 / 14064 / 42001 / 50001, CSRD, RGPD"
+    clauses: []
+    equivalent: "Already international or European: translate, do not adapt."
+    sources: []
+    verifie: "2026-12-08"
+
+  - reference_fr: "Normes PMR (accessibilité des personnes à mobilité réduite)"
+    clauses: [MAT-Q-16]
+    equivalent: >-
+      EN 301 549 (harmonised European standard on ICT accessibility, hardware included),
+      cited as an example; French PMR standards kept as the option for France.
+    sources:
+      - "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf"
+    verifie: "2026-12-08"
+
+  - reference_fr: "IRN (Indice de Résilience Numérique, association aDRI)"
+    clauses: [COM-E-05]
+    equivalent: >-
+      No international equivalent. Kept as IRN, spelt out in the adaptation note. Framework
+      still being consolidated and prospective (INR, 2026-12-08): the note says so.
+    sources:
+      - "https://digitalresilienceinitiative.org/"
+      - "https://digitalresilienceinitiative.org/faq"
+    verifie: "2026-12-08"
+
+# Points à reporter dans le rapport de traduction (règle : traduire l'ambiguïté sans trancher).
+signalements:
+  - "Lexique, REACH / RoHS : le français parle de « directives » ; REACH est un règlement (CE) n° 1907/2006. Traduit fidèlement."
+  - "Segment 6.3 : coquille du V2 « chabot » traduite « chatbot »."
+  - "Page « Enjeux » : « plus de 7 000 entreprises » soumises à la CS3D ; Omnibus I (directive (UE) 2026/470) a relevé les seuils. Traduire fidèlement (tâche 14) et signaler l'écart."
+  - "SecNumCloud : BSI C5 n'a pas d'exigence d'immunité aux lois extra-européennes ; la note d'adaptation de COM-Q-13 doit le dire."
+  - "COM-Q-10 : « faible impact \"globe\" » ambigu, gardé tel quel (« \"globe\" impact »)."
+  - "COM-Q-03 : « politiques de diversité et d'inclusion santé et sécurité » ambigu, gardé sans virgule."
+  - "COM-Q-07 : coquille « Science Based Target Initiative » corrigée en nom officiel « Science Based Targets initiative »."
+  - "COM-E-05 : sigle IRN non défini dans le V2 : Indice de Résilience Numérique (aDRI), explicité dans la note d'adaptation. Fiche à créer dans le wiki NR (brouillon dans wiki-nr, branche content/indice-resilience-numerique)."
+  - "MAT-Q-06, MAT-Q-07 : coquille « PLATINIUM » corrigée en nom officiel de la certification 80 PLUS « PLATINUM »."
+  - "MAT-Q-12 : « vide sanitaire » (sens : espace vide dans l'emballage) traduit « void space »."
+  - "MAT-E-05 : gras partiel « **Ra**pport » du V2 non reproduit (artefact de mise en forme)."
+  - "MAT-Q-16 : commentaire « (hauteur, clavier en braille. ?) » gardé tel quel, ponctuation comprise."
+  - "MAT-Q-01 : note 2 vers la page française du TCO Product Finder remplacée par la page anglaise (https://tcocertified.com/product-finder/)."
+  - "MAT-E-04, MAT-Q-04, MAT-Q-10 : aucune correspondance officielle entre la note française sur 10 et les classes de réparabilité UE (A à E) ; l'équivalence est laissée à l'acheteur (note d'adaptation)."
+  - "MAT-Q-01 à MAT-Q-07 : casse « Energy star » du V2 harmonisée en « Energy Star », comme en MAT-E-03."
+  - "MAT-Q-13 : « RoHS-3 anticipé » traduit fidèlement (« Early RoHS-3 compliance ») ; la directive déléguée (UE) 2015/863, dite RoHS 3, s'applique depuis le 22 juillet 2019."
+  - "Indice de réparabilité (vérifié le 2026-12-08, economie.gouv.fr du 18/08/2026, ecologie.gouv.fr) : obligatoire pour ordinateurs portables, tondeuses, lave-vaisselle, aspirateurs, nettoyeurs haute pression ; remplacé depuis 2025 par l'indice de durabilité pour téléviseurs et lave-linge ; abrogé pour les smartphones (arrêté du 26 juin 2025). MAT-Q-04 (smartphones) cite donc un indice qui ne s'applique plus en France : traduit fidèlement, signalé dans la note."
+  - "Segment cloud, note 20 : coquille « Carbon Usage Effectivenes » corrigée en « Effectiveness »."
+  - "CLD-Q-04 : « Hébergement en Europe (ou France) » : la France devient « le pays de l'Entreprise (France dans la version française) », comme COM-Q-14 ; note d'adaptation."
+  - "CLD-E-01, CLD-Q-11 : gras et italiques imbriqués du V2 simplifiés (artefacts de conversion), sans changer les mots mis en valeur."
+  - "Segment cloud : « l'entreprise » (acheteur) traduit « the Company » (règle de la tâche 8) ; « le Client » traduit « the Customer » ; « SOLUTION » en capitales gardé."
+  - "CLD-Q-08 : coquille « équivalant » traduite « equivalent »."
+  - "CLD-Q-11 : le V2 demande « les 78 critères prioritaires du RGESN » ; la version 2024 compte 78 critères dont 30 « Top priority ». Traduit fidèlement, signalé dans la note."
+  - "Termes GHG Protocol : « location-based » / « market-based » en minuscules avec trait d'union."
+  - "« compatibilité ascendante » / « compatibilité descendante » (LOG-E-03, LOG-Q-04, MAT-Q-15, DEV-E-06) : sens ambigu en français ; traduits littéralement « upward » / « downward compatibility », sans trancher."
+  - "LOG-E-04 : « taux de conformité » (mesure RGAA, part des critères respectés) : WCAG n'exprime pas la conformité en pourcentage ; équivalence du seuil de 50 % laissée à l'acheteur (note). Le RGAA classe « partiellement conforme » un service à au moins 50 % (≥) ; la clause dit « > 50 % », traduit fidèlement."
+  - "« maintenance curative / évolutive » (LOG-Q-05) : « corrective maintenance / enhancements »."
+  - "DEV-E-02 : coquille du titre « comptabilité » traduite « compatibility » (sens évident : compatibilité)."
+  - "DEV-Q-01 : coquilles « es basée », « attestions » traduites selon le sens ; phrase du niveau 1 gardée dans sa construction."
+  - "DEV-E-01 : niveau 1 « Réception validée : Avant la mise en production A chaque évolution… » gardé en une seule ligne, sans ponctuation ajoutée."
+  - "Segment prestations, 5.2.2 : renvoi « partie 1.1 » gardé tel quel (les exigences transverses sont en 1.2) ; lien interne #_bookmark0 hérité de l'ODT, sans cible."
+  - "IAE / SIAE / STPA / EA / ESAT / ESS (DEV-E-03, INF-Q-05) : catégories génériques en anglais, sigles français gardés « in France »."
+  - "DEV-E-03 : coquille « Attestation de d'éligibilité » traduite selon le sens."
+  - "DEV-Q-02 : le V2 disait le RGESN « standard interministériel » ; texte français corrigé le 2026-12-08 (décision INR) : « publié par l'Arcep et l'Arcom »."
+  - "Listes Markdown : une ligne vide avant chaque liste (sinon Python-Markdown affiche les puces en texte) ; règle ajoutée au validateur, CLD-Q-11/12/13 corrigées."
+  - "Segment ia, 6.3 : coquille « chabot » traduite « chatbot » ; « WCF (Water Consumption Footprint**) » : gras mal fermé corrigé ; 6.1.1 « **Enjeu environnemental : s**on » : gras mal coupé corrigé."
+  - "Segment ia, 6.2.1 : le V2 citait une paraphrase de la définition de l'AI Act ; remplacée en français et en anglais par le texte officiel de l'article 3(1) du règlement (UE) 2024/1689 (EUR-Lex, JO L du 12.7.2024), décision INR du 2026-12-08."
+  - "IA-Q-01 : « WCF (Water Footprint) » gardé tel quel (le segment développe WCF en Water Consumption Footprint)."
+  - "IA-Q-02 : « Réduction mesurée de X % de la consommation et ressources et empreinte » traduit sans trancher ; AFNOR Spec IA Frugale = AFNOR Spec 2314 (Frugal AI)."
+  - "IA-Q-04 : coquille « quels données » traduite selon le sens ; question sans point d'interrogation, gardée."
+  - "IA-Q-09 : indice de réparabilité adapté (EN 45554 hors France) ; il ne couvre ni serveurs ni accélérateurs de calcul."
+  - "IA-Q-01 : « RIA31 » non identifié (ni appel de note ni référence connue ; l'article 31 de l'AI Act traite des organismes notifiés) ; gardé tel quel, à vérifier par l'INR."
+  - "IA-Q-04 : l'art. 53(1)(a) de l'AI Act prévoit une documentation technique remise sur demande au Bureau de l'IA et aux autorités nationales, pas aux clients ; l'annexe XI y inclut la consommation d'énergie du modèle. Traduit fidèlement, à signaler à l'INR."
+  - "IA-Q-05 : « Art. 53 » : le résumé du contenu d'entraînement relève de l'art. 53(1)(d) ; gardé tel quel."
+  - "Page licence : texte d'image parasite de l'ODT (« dUne image contenant cercle… ») supprimé ; appel « 21 » gardé ; mention CC BY-NC-ND du V2 gardée, licence CC BY 4.0 de la version anglaise ajoutée."
+  - "Page enjeux-et-objectifs : appels de note 1 à 7 dans le texte, 5 notes seulement, numérotation décalée (note 4 = CSRD) ; « FCC » pour FTCC ; gardés tels quels. Titres de sources français suivis d'une glose anglaise entre crochets."
+  - "Pages du site : libellés d'interface repris de data/i18n/en.yml (« Select », « My selection », « Clear the selection »). Mentions légales : la version française prévaut. Accessibilité : statut « non conforme » gardé, PDF anglais balisé mentionné sans audit."
+  - "Page approche : « French Corporate Community » (pour French Tech Corporate Community) gardé tel quel."
+  - "Page enjeux-et-objectifs : « Science Based Target initiative » corrigé en « Targets » (nom officiel), comme pour COM-Q-07."
+  - "Page couverture : coquille « Aout » traduite « August »."
+  - "Page contribuer : aucune promesse de réponse en anglais ajoutée ; à décider par l'INR (public international)."

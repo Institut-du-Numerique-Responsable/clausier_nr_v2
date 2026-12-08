@@ -13,7 +13,9 @@ Contrôles :
    une clause portant un journal « modifications » est signalée comme modifiée,
    pas comme erronée ;
 3. chaque paragraphe hors tableau de l'ODT se retrouve dans content/pages,
-   content/segments ou data/lexique.yml ;
+   content/segments ou data/lexique.yml ; un paragraphe corrigé depuis le V2 est
+   signalé comme modifié s'il figure, tel quel, dans le champ « texte_v2 » d'une entrée
+   « modifications » de la page ou du segment ;
 4. chaque mot de chaque clause figure dans le PDF V2 (contrôle du rendu).
 
 Écrit docs/audit/rapport-integrite.md. Code de sortie 1 si une perte est détectée.
@@ -131,21 +133,27 @@ def main():
             extra.append(f"{c.id} ({c['statut']}) : clause sans équivalent dans le V2")
 
     # paragraphes hors tableaux
-    corpus = []
+    corpus, journal = [], []
     for p in list((ROOT / "content/pages").glob("*.md")) + list((ROOT / "content/segments").glob("*.md")):
         meta, body = clausier.load_page(p)
         corpus += [meta.get("titre_source", ""), body]
+        journal += [letters(md_to_text(m.get("texte_v2", ""))) for m in meta.get("modifications") or [] if m.get("texte_v2")]
     lex = clausier.load_yaml("lexique.yml")
     corpus.append(lex["introduction"])
     corpus += [f"{t['terme'] or ''} {t['definition']}" for t in lex["termes"]]
     corpus += sorted({t["categorie"] for t in lex["termes"] if t["categorie"]})
     corpus = letters(" ".join(md_to_text(x) for x in corpus))
-    para_total, para_missing = 0, []
+    para_total, para_missing, para_modified = 0, [], []
     for e in events:
         if e[0] == "p":
             para_total += 1
             for line in e[1].split("\n"):
-                if letters(md_to_text(line)) not in corpus:
+                lettres = letters(md_to_text(line))
+                if lettres in corpus:
+                    continue
+                if lettres and any(lettres in j for j in journal):
+                    para_modified.append(md_to_text(line)[:90])
+                else:
                     para_missing.append(md_to_text(line)[:90])
         # le sommaire est régénéré par chaque livrable : il n'est pas repris
         if e[0] == "h" and e[2] != "SOMMAIRE" and letters(e[2]) not in corpus:
@@ -194,6 +202,7 @@ def main():
         f"| Clauses sans équivalent dans le V2 | {len(extra)} |",
         f"| Paragraphes hors tableaux du V2 | {para_total} |",
         f"| Paragraphes ou titres introuvables dans content/ | {len(para_missing)} |",
+        f"| Paragraphes hors tableaux modifiés avec journal | {len(para_modified)} |",
         f"| Clauses dont un mot manque dans le texte du PDF | {len(pdf_gaps)} |",
         f"| Segments de 20 lettres comparés au PDF | {seg_total} |",
         f"| … retrouvés tels quels | {seg_ok} |",
@@ -210,6 +219,8 @@ def main():
         lines += ["## Clauses ajoutées depuis le V2", ""] + [f"- {x}" for x in extra] + [""]
     if para_missing:
         lines += ["## Textes hors tableaux introuvables", ""] + [f"- {x}" for x in para_missing] + [""]
+    if para_modified:
+        lines += ["## Textes hors tableaux modifiés (journal « modifications »)", ""] + [f"- {x}" for x in para_modified] + [""]
     if seg_review:
         page = {c.id: (c["source"] or {}).get("page_pdf") for c in clauses}
         lines += ["## Segments à relire dans le PDF", "",

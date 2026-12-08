@@ -23,6 +23,10 @@ source:
   cellules_fusionnees:
   - Critères
   - Questions
+modifications:
+- date: '2026-12-08'
+  description: "Niveau 1 : « score de réparabilité > 7/10 » remplacé par la classe de réparabilité de l'étiquette énergie UE, avec une note (*) : l'indice de réparabilité français a été abrogé pour les smartphones (arrêté du 26 juin 2025)."
+  rubrique: "Niveau 1 (Must have)"
 excel_preparation:
   ligne: 33
   segment: Matériels
@@ -47,7 +51,9 @@ Smartphones / Tablettes
 
 ## Niveau 1 (Must have)
 
-*EPEAT (niveau base) ou score de réparabilité > 7/10 ou équivalent*
+*EPEAT (niveau base) ou classe de réparabilité de l'étiquette énergie UE communiquée ou équivalent*\*
+
+\* Depuis le 20 juin 2025, les smartphones et tablettes vendus dans l'UE affichent une classe de réparabilité de A à E sur l'étiquette énergie (règlement délégué (UE) 2023/1669). L'indice de réparabilité français, noté sur 10 (seuil de 7/10 dans le V2), a été abrogé pour les smartphones par l'arrêté du 26 juin 2025.
 
 ## Niveau 2 (Nice to have)
 

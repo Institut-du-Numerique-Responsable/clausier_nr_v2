@@ -59,7 +59,12 @@ class TestContenu(unittest.TestCase):
             self.skipTest(str(exc))
         self.assertEqual(check_integrity.main(), 0)
         rapport = (ROOT / "docs/audit/rapport-integrite.md").read_text(encoding="utf-8")
-        self.assertIn("| Clauses identiques au V2, rubrique par rubrique | 102 |", rapport)
+        # MAT-Q-04 et DEV-Q-02 corrigées le 2026-12-08
+        self.assertIn("| Clauses identiques au V2, rubrique par rubrique | 100 |", rapport)
+        self.assertIn("| Clauses modifiées avec journal de modifications | 2 |", rapport)
+        # segment ia, 6.2.1 : définition de l'AI Act corrigée le 2026-12-08, journal dans le segment
+        self.assertIn("| Paragraphes ou titres introuvables dans content/ | 0 |", rapport)
+        self.assertIn("| Paragraphes hors tableaux modifiés avec journal | 1 |", rapport)
 
 
 if __name__ == "__main__":

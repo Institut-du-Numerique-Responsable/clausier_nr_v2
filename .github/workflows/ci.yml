@@ -19,12 +19,16 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Outils système (pdftotext, LibreOffice)
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils libreoffice-calc
+      - name: Outils système (pdftotext, LibreOffice, Pango pour WeasyPrint)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils libreoffice-calc libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
       - name: Dépendances
         run: pip install -r requirements.txt
       - name: Validation des fichiers Markdown
         run: python scripts/validate.py
+      - name: Validation de la traduction anglaise
+        run: python scripts/validate.py --lang en
+      - name: État de la traduction (manquantes, périmées, adaptées)
+        run: python scripts/traduction.py etat
       - name: Intégrité face au document V2
         run: python scripts/check_integrity.py
       - name: Tests

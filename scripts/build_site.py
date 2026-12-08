@@ -8,6 +8,10 @@ dépendances (PyYAML, Markdown), aucun node_modules. Voir docs/architecture.md.
 Toutes les adresses sont relatives : le site fonctionne à la racine d'un domaine comme
 dans un sous-dossier, et en ouvrant les fichiers en local.
 
+Langues : le français à la racine, l'anglais dans en/ (même arborescence). Une page
+anglaise dont le texte n'est pas encore traduit affiche le français, marqué lang="fr",
+avec un bandeau. sitemap.xml et robots.txt couvrent les deux langues.
+
 Usage : python scripts/build_site.py [--out dist/site]
 """
 import argparse
@@ -28,11 +32,8 @@ ROOT = clausier.ROOT
 ASSETS = ROOT / "site/assets"
 EXCEL = ROOT / "dist/excel/Clausier-Numerique-Responsable-V2.xlsx"
 PDF_V2 = ROOT / "sources/originaux/clausier-numerique-responsable-v2.pdf"
-NIVEAUX = ("Niveau 1 (Must have)", "Niveau 2 (Nice to have)")
-DESC = ("Clausier Numérique Responsable de l'INR et de la FTCC : 102 clauses types pour intégrer "
-        "le numérique responsable dans les achats IT (RFI/RFP, CCAP/CCTP, contrats). Licence CC BY 4.0.")
-STATUTS = {"brouillon": "brouillon", "en_revision": "en révision", "validee": "validée",
-           "archivee": "archivée"}
+PREFIXES = {"fr": "", "en": "en/"}   # dossier de chaque langue dans le site
+GRAVITE = {"fr": 0, "traduite": 0, "perimee": 1, "non_traduite": 2}
 
 esc = html.escape
 
@@ -42,28 +43,79 @@ def md(text):
                              extension_configs={"footnotes": {"BACKLINK_TEXT": "↩"}})
 
 
-def taille(path):
-    n = path.stat().st_size
-    return f"{n / 1_000_000:.1f} Mo".replace(".", ",") if n > 1_000_000 else f"{round(n / 1000)} Ko"
+def pire(*etats):
+    """État de traduction d'une page faite de plusieurs textes : le plus en retard."""
+    return max(etats, key=GRAVITE.get)
+
+
+def i18n_js():
+    """Contenu de assets/i18n.js : messages de clausier.js pour chaque langue."""
+    msgs = {lang: clausier.load_yaml(f"i18n/{lang}.yml").get("js", {}) for lang in clausier.LANGUES}
+    msgs = {lang: m for lang, m in msgs.items() if m}
+    return ("/* Généré par scripts/build_site.py depuis data/i18n/ : ne pas modifier. */\n"
+            "window.CLAUSIER_I18N = " + json.dumps(msgs, ensure_ascii=False, sort_keys=True) + ";\n")
 
 
 class Site:
-    def __init__(self, out):
+    def __init__(self, out, lang="fr"):
         self.out = out
-        self.meta = clausier.load_yaml("metadata.yml")
-        self.segs = clausier.segments()
+        self.lang = lang
+        self.i18n = clausier.load_yaml(f"i18n/{lang}.yml")
+        self.prefixe = PREFIXES[lang]
+        self.autre = next(lg for lg in clausier.LANGUES if lg != lang)   # langue de la bascule
+        # Contenu dupliqué : une page anglaise en repli français n'est pas indexée (noindex,
+        # hors sitemap, sans hreflang). noindex : ses chemins ; sans_equivalent : chemins
+        # dont la page de l'autre langue est noindex (rempli par build_all).
+        self.noindex, self.sans_equivalent = set(), set()
+        self.meta = clausier.load_yaml("metadata.yml", lang)
+        self.segs = clausier.load_yaml("segments.yml", lang)
         self.seg_by = {s["slug"]: s for s in self.segs["segments"]}
         self.sections = {sec["numero"]: (s, sec) for s in self.segs["segments"] for sec in s["sections"]}
-        self.clauses = clausier.published(clausier.load_clauses())
+        self.clauses = clausier.published(clausier.load_clauses(lang=lang))
+        # titres de rubriques -> champ, français compris (clause servie en repli français)
+        self.champ_de = {r["titre"]: r["champ"] for lg in dict.fromkeys(("fr", lang))
+                         for r in clausier.load_yaml("colonnes.yml", lg)["rubriques"]}
         # empreinte des ressources : l'hébergeur les met en cache 7 jours
         h = hashlib.sha256()
         for f in sorted(ASSETS.iterdir()):
             h.update(f.read_bytes())
+        h.update(i18n_js().encode("utf-8"))
         self.version_assets = h.hexdigest()[:10]
         titres = [c["titre"] for c in self.clauses]
         self.partage = {t for t in titres if titres.count(t) > 1}
 
     # ------------------------------------------------------------ outils
+    def t(self, cle, **valeurs):
+        """Libellé de data/i18n/<lang>.yml (clé pointée), gabarit rempli avec valeurs."""
+        v = self.i18n
+        for part in cle.split("."):
+            v = v[part]
+        return v.format_map(valeurs) if valeurs else v
+
+    def taille(self, path):
+        n = path.stat().st_size
+        u = self.i18n["unites"]
+        if n > 1_000_000:
+            return u["mo"].format(n=f"{n / 1_000_000:.1f}".replace(".", u["decimale"]))
+        return u["ko"].format(n=round(n / 1000))
+
+    def en_francais(self, etat):
+        """Vrai si le texte servi sur une page anglaise est le français (repli)."""
+        return self.lang != "fr" and etat == "non_traduite"
+
+    def bloc(self, etat, contenu, balise="div", attrs=""):
+        """Enveloppe un texte ; lang="fr" quand il est servi en français sur une page traduite."""
+        if balise == "div" and not attrs and not self.en_francais(etat):
+            return contenu
+        lang = ' lang="fr"' if self.en_francais(etat) else ""
+        return f"<{balise}{attrs}{lang}>{contenu}</{balise}>"
+
+    def urls(self, rel, ra):
+        """(adresse de cette page, adresse de la page équivalente dans l'autre langue)."""
+        if rel == "404.html":
+            return f"/{self.prefixe}404.html", "/" + PREFIXES[self.autre]
+        return ra + self.prefixe + rel, ra + PREFIXES[self.autre] + rel
+
     def sous(self, c):
         return {s["slug"]: s["libelle"] for s in self.seg_by[c["segment"]]["sous_segments"]}.get(
             c["sous_segment"], "")
@@ -72,21 +124,29 @@ class Site:
         """Précision affichée quand l'intitulé est partagé (cellule fusionnée du V2)."""
         if c["titre"] not in self.partage:
             return ""
-        com = clausier.md_to_plain(c.rubrique("Commentaires"))
+        com = clausier.md_to_plain(c.par_champ.get("commentaire", ""))
         return com if com and len(com) <= 70 else ""
 
     def phase(self, c):
         return self.segs["phases"][c["phase"]]["libelle"]
 
-    def head_seo(self, rel, titre, desc, jsonld):
+    def head_seo(self, rel, titre, desc, jsonld, etat="fr"):
         """URL canonique, OpenGraph et JSON-LD : adresses absolues, si l'URL du site est connue."""
         base = self.meta["liens"]["site"]
         out = []
+        if self.en_francais(etat):
+            out.append('<meta name="robots" content="noindex">')
+            self.noindex.add(rel)
         if base and not rel.endswith(".html"):
-            url = base + rel
+            url = base + self.prefixe + rel
             out += [f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">']
-        out += ['<meta property="og:type" content="website">', '<meta property="og:locale" content="fr_FR">',
-                f'<meta property="og:site_name" content="{esc(self.meta["titre"])}">',
+        if base and not rel.endswith(".html") and not self.en_francais(etat) and rel not in self.sans_equivalent:
+            out += [f'<link rel="alternate" hreflang="{lg}" href="{base}{PREFIXES[lg]}{rel}">'
+                    for lg in clausier.LANGUES]
+            out.append(f'<link rel="alternate" hreflang="x-default" href="{base}{rel}">')
+        out += ['<meta property="og:type" content="website">',
+                f'<meta property="og:locale" content="{self.t("og_locale")}">',
+                f'<meta property="og:site_name" content="{esc(self.t("titre_site"))}">',
                 f'<meta property="og:title" content="{esc(titre)}">',
                 f'<meta property="og:description" content="{esc(desc)}">']
         if jsonld:
@@ -106,77 +166,102 @@ class Site:
                  "url": "https://institutnr.org/"},
                 {"@type": "Organization", "name": "French Tech Corporate Community (FTCC)"}]
 
-    def write(self, rel, body, titre, desc="", actif="", jsonld=None):
-        depth = rel.count("/")
+    def bandeau(self, rel, ra, etat):
+        """Bandeau des pages traduites : statut de la traduction, lien vers la page française."""
+        if self.lang == "fr":
+            return ""
+        b = self.i18n["bandeau"]
+        _, fr = self.urls(rel, ra)
+        if rel == "404.html":
+            fr = "/"   # la 404 française n'a pas de sens comme équivalent : accueil
+        lignes = [f'<p>{self.t("bandeau.traduction", version=self.meta["version"])} '
+                  f'<a href="{fr}" hreflang="fr" lang="fr">{b["lien_fr"]}</a></p>']
+        if etat in ("non_traduite", "perimee"):
+            lignes.append(f'<p class="etat-page">{b[etat]}</p>')
+        return f'<div class="bandeau-trad" role="note">{"".join(lignes)}</div>\n'
+
+    def write(self, rel, body, titre, desc="", actif="", jsonld=None, etat=None):
+        """Écrit une page. rel : chemin relatif à la racine de la langue.
+
+        etat : état de traduction du texte de la page (voir clausier.ETATS), pour le bandeau."""
+        etat = etat or ("fr" if self.lang == "fr" else "traduite")
+        depth = (self.prefixe + rel).count("/")
         # la page 404 est servie à n'importe quelle profondeur : chemins absolus
-        r = "/" if rel == "404.html" else "../" * depth
-        desc = desc or DESC
-        nav = [("", "Accueil"), ("clausier/", "Clausier"), ("mode-emploi/", "Mode d'emploi"),
-               ("a-propos/", "À propos"), ("contribuer/", "Contribuer")]
+        ra = "/" if rel == "404.html" else "../" * depth   # racine des ressources partagées
+        r = ra + self.prefixe                                # racine de la langue
+        desc = desc or self.t("description")
+        g = self.i18n["gabarit"]
+        nav = [("", g["nav"]["accueil"]), ("clausier/", g["nav"]["clausier"]),
+               ("mode-emploi/", g["nav"]["mode_emploi"]), ("a-propos/", g["nav"]["a_propos"]),
+               ("contribuer/", g["nav"]["contribuer"])]
         items = "".join(
             f'<li><a href="{r}{h}"{" aria-current=\"page\"" if actif == h else ""}>{esc(t)}</a></li>'
             for h, t in nav)
         sel_cur = ' aria-current="page"' if actif == "selection/" else ""
-        items += (f'<li><a href="{r}selection/"{sel_cur}>Ma sélection '
+        items += (f'<li><a href="{r}selection/"{sel_cur}>{g["nav"]["selection"]} '
                   f'<span class="compteur" data-compteur hidden>0</span></a></li>')
         depot = self.meta["depot"]["url"]
-        lien_depot = (f'<p><a href="{depot}">Sources sur GitHub</a></p>' if depot
-                      else "<p>Dépôt des sources : publication à venir.</p>")
+        lien_depot = self.t("gabarit.depot", url=depot) if depot else self.t("gabarit.depot_absent")
         page_inr = self.meta["liens"]["page_inr"]
         if page_inr:
-            lien_depot = f'<p><a href="{page_inr}">Le clausier sur institutnr.org</a></p>' + lien_depot
+            lien_depot = self.t("gabarit.page_inr", url=page_inr) + lien_depot
+        lic = self.meta["licence_contenu"]
+        pied = self.t("gabarit.pied", version=self.meta["version"], licence_url=lic["url"],
+                      licence_court=lic["court"], r=r, contact=self.meta["contact"]["propositions"],
+                      liens=lien_depot)
+        sep = self.t("separateur_titre")
+        _, autre = self.urls(rel, ra)
+        bc = self.i18n["bascule"]
+        bascule = (f'<p class="langue"><a class="bascule" href="{autre}" hreflang="{bc["lang"]}" '
+                   f'lang="{bc["lang"]}">{bc["libelle"]}</a></p>')
         page = f"""<!doctype html>
-<html lang="fr">
+<html lang="{self.t("lang")}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(titre)}{"" if titre == self.meta["titre"] else " — " + self.meta["titre"]}</title>
+<title>{esc(titre)}{"" if titre == self.t("titre_site") else sep + self.t("titre_site")}</title>
 <meta name="description" content="{esc(desc)}">
-{self.head_seo(rel, titre, desc, jsonld)}
-<link rel="stylesheet" href="{r}assets/style.css?v={self.version_assets}">
-<script src="{r}assets/js.js?v={self.version_assets}"></script>
-<script src="{r}assets/clausier.js?v={self.version_assets}" defer></script>
-{self.balise_mesure(r)}
+{self.head_seo(rel, titre, desc, jsonld, etat)}
+<link rel="stylesheet" href="{ra}assets/style.css?v={self.version_assets}">
+<script src="{ra}assets/js.js?v={self.version_assets}"></script>
+<script src="{ra}assets/i18n.js?v={self.version_assets}" defer></script>
+<script src="{ra}assets/clausier.js?v={self.version_assets}" defer></script>
+{self.balise_mesure(ra)}
 </head>
 <body>
-<a class="evitement" href="#contenu">Aller au contenu</a>
+<a class="evitement" href="#contenu">{g["evitement"]}</a>
 <header class="entete"><div class="entete-int">
-<a class="marque" href="{r}"><b>Clausier Numérique Responsable</b><span>Version {self.meta["version"]}, FTCC et Institut du Numérique Responsable</span></a>
-<nav class="nav" aria-label="Navigation principale"><ul>{items}</ul></nav>
+<a class="marque" href="{r}">{self.t("gabarit.marque", version=self.meta["version"])}</a>
+<nav class="nav" aria-label="{g["nav_label"]}"><ul>{items}</ul></nav>
+{bascule}
 </div></header>
 <main id="contenu">
-{body}
+{self.bandeau(rel, ra, etat)}{body}
 </main>
 <footer class="pied"><div class="pied-int">
-<div><p><b>Clausier Numérique Responsable V{self.meta["version"]}</b></p>
-<p>© 2026 French Tech Corporate Community (FTCC) et Institut du Numérique Responsable (INR).
-Licence <a href="{self.meta["licence_contenu"]["url"]}">{self.meta["licence_contenu"]["court"]}</a> :
-réutilisation et modification libres, en citant la source. <a href="{r}credits/#reutiliser">Comment citer</a></p>
-<p>Propositions : <a href="mailto:{self.meta["contact"]["propositions"]}">{self.meta["contact"]["propositions"]}</a></p></div>
-<div><p><a href="{r}comment-lire/">Comment lire le clausier</a></p><p><a href="{r}lexique/">Lexique</a></p>
-<p><a href="{r}sources/">Sources documentaires</a></p><p><a href="{r}methodologie/">Méthodologie</a></p>
-<p><a href="{r}versions/">Historique des versions</a></p></div>
-<div><p><a href="{r}credits/">Crédits</a></p><p><a href="{r}mentions-legales/">Mentions légales</a></p>
-<p><a href="{r}accessibilite/">Accessibilité : non conforme</a></p>
-<p><a href="{r}cookies/">Cookies et données personnelles</a></p>
-<p><a href="https://institutnr.org/">institutnr.org</a></p>{lien_depot}
-<p>Site sans cookie.</p></div>
+{pied}
 </div></footer>
 </body>
 </html>
 """
-        path = self.out / rel / "index.html" if not rel.endswith(".html") else self.out / rel
+        base = self.out / self.prefixe
+        path = base / rel / "index.html" if not rel.endswith(".html") else base / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(page, encoding="utf-8")
 
     def ligne(self, c, r):
         pre = self.precision(c)
         precis = f'<span class="precis">{esc(pre)}</span>' if pre else ""
-        return (f'<li class="ligne" data-id="{c.id}" data-segment="{c["segment"]}" data-phase="{c["phase"]}">'
+        cls, marque = "ligne", ""
+        if c.etat in ("non_traduite", "perimee"):
+            cls += " " + c.etat.replace("_", "-")
+            marque = f'<span class="etat-trad">{self.t("etats." + c.etat)}</span>'
+        lang = ' lang="fr"' if self.en_francais(c.etat) else ""
+        return (f'<li class="{cls}" data-id="{c.id}" data-segment="{c["segment"]}" data-phase="{c["phase"]}">'
                 f'<span class="ident">{c.id}</span>'
-                f'<span><a class="titre" href="{r}clausier/clauses/{c.id}/">{esc(c["titre"])}</a>{precis}</span>'
+                f'<span><a class="titre" href="{r}clausier/clauses/{c.id}/"{lang}>{esc(c["titre"])}</a>{precis}{marque}</span>'
                 f'<button type="button" class="retenir" data-id="{c.id}" aria-pressed="false">'
-                f'<span class="etat">Retenir</span><span class="sr-only"> {c.id}</span></button></li>')
+                f'<span class="etat">{self.t("retenir")}</span><span class="sr-only"> {c.id}</span></button></li>')
 
     def liste_section(self, num, r):
         items = "".join(self.ligne(c, r) for c in self.clauses if c["section"] == num)
@@ -191,77 +276,52 @@ réutilisation et modification libres, en citant la source. <a href="{r}credits/
             for ph in ("questionnaire", "exigences"):
                 n = sum(1 for c in self.clauses if c["segment"] == s["slug"] and c["phase"] == ph)
                 tot[ph] += n
+                aria = self.t("accueil.cellule_aria", n=n, segment=esc(s["libelle"]),
+                             phase=self.t("accueil.phases." + ph))
                 cells.append(f'<td><a href="clausier/?segment={s["slug"]}&amp;phase={ph}" '
-                             f'aria-label="{n} clauses {esc(s["libelle"])}, {ph}">{n}</a></td>' if n
-                             else '<td><span class="vide" aria-label="aucune clause">–</span></td>')
+                             f'aria-label="{aria}">{n}</a></td>' if n
+                             else f'<td><span class="vide" aria-label="{self.t("accueil.cellule_vide")}">–</span></td>')
             lignes.append(f'<tr><th scope="row"><a href="clausier/segments/{s["slug"]}/">'
                           f'{s["numero"]}. {esc(s["libelle"])}</a></th>{"".join(cells)}</tr>')
         membres = self.meta["liens"]["espace_membre_classeur"]
+        intro = self.t("accueil.intro", n=len(self.clauses), membres=membres, ra="../" * self.prefixe.count("/"),
+                       pdf=PDF_V2.name, taille=self.taille(PDF_V2))
         body = f"""
 <div class="accueil">
 <div>
-<h1>Des clauses numérique responsable prêtes à intégrer dans vos achats IT</h1>
-<p class="chapo">Prenez les clauses utiles à votre achat, ajustez-les à votre contexte et
-intégrez-les à votre consultation, votre RFI, votre RFP, votre cahier des charges ou votre
-contrat. {len(self.clauses)} clauses en six segments d'achat, rédigées par une cinquantaine
-d'entreprises et d'organisations publiques.</p>
-<div class="actions">
-<a class="bouton" href="clausier/">Parcourir les clauses</a>
-<a class="bouton second" href="{membres}">Classeur Excel (adhérents INR)</a>
-</div>
-<p>Cochez les clauses qui vous servent, puis exportez-les depuis
-<a href="selection/">Ma sélection</a>. Pas de compte à créer ; votre sélection reste dans votre
-navigateur.</p>
-<p>Le classeur Excel du clausier est réservé aux adhérents de l'INR : il se télécharge depuis
-<a href="{membres}">l'espace membre</a>.</p>
-<p class="discret">Document d'origine : <a href="telechargements/{PDF_V2.name}">Clausier V2 en PDF</a>
-({taille(PDF_V2)}, 44 pages). Version PDF générée depuis le site : à venir.</p>
+{intro}
 </div>
 <table class="matrice">
-<caption>Nombre de clauses par segment et par partie</caption>
-<thead><tr><th scope="col">Segment d'achat</th><th scope="col">Questionnaire<br>RFI/RFP</th><th scope="col">Exigences<br>CCAP & CCTP</th></tr></thead>
+{self.t("accueil.matrice")}
 <tbody>{"".join(lignes)}</tbody>
-<tfoot><tr><th scope="row">Total</th><td>{tot["questionnaire"]}</td><td>{tot["exigences"]}</td></tr></tfoot>
+<tfoot><tr><th scope="row">{self.t("accueil.total")}</th><td>{tot["questionnaire"]}</td><td>{tot["exigences"]}</td></tr></tfoot>
 </table>
 </div>
-<div class="texte">
-<h2>Deux niveaux pour chaque critère</h2>
-<p>Le <b>Niveau 1 (Must have)</b> regroupe les éléments essentiels attendus dans la réponse.
-Le <b>Niveau 2 (Nice to have)</b> regroupe les éléments complémentaires qui renforcent et
-valorisent la réponse. Adaptez les critères, leur poids et les exigences à la stratégie
-d'achat de votre organisation. <a href="comment-lire/">Comment lire le clausier</a></p>
-<h2>Qui porte le clausier</h2>
-<p>La French Tech Corporate Community (FTCC) et l'Institut du Numérique Responsable (INR)
-coordonnent le clausier. Richard Bury et Claire Lardière (EDF) en ont piloté la réalisation.
-<a href="credits/">Voir les crédits</a></p>
-<p>Pour en savoir plus sur l'Institut du Numérique Responsable :
-<a href="https://institutnr.org/clausier-numerique-ecoresponsable">la page du clausier sur institutnr.org</a>.</p>
-</div>
+{self.t("accueil.suite")}
 """
         base = self.meta["liens"]["site"] or ""
         lic = self.meta["licence_contenu"]
         dataset = {
             "@context": "https://schema.org", "@type": "Dataset",
             "name": f'{self.meta["titre"]} V{self.meta["version"]}',
-            "description": DESC, "inLanguage": "fr", "version": self.meta["version"],
+            "description": self.t("description"), "inLanguage": self.t("lang"), "version": self.meta["version"],
             "license": "https://creativecommons.org/licenses/by/4.0/",
             "creditText": lic["attribution"], "creator": self.org(),
-            "keywords": ["numérique responsable", "achats responsables", "clausier", "RFI", "RFP",
-                         "CCAP", "CCTP", "écoconception", "accessibilité numérique", "commande publique"],
+            "keywords": self.t("accueil.mots_cles"),
             "isAccessibleForFree": True,
             "distribution": [
                 {"@type": "DataDownload", "encodingFormat": "application/pdf",
                  "contentUrl": f"{base}telechargements/{PDF_V2.name}"},
                 {"@type": "DataDownload", "encodingFormat": "application/json",
-                 "contentUrl": f"{base}donnees/clauses.json"},
+                 "contentUrl": f"{base}{self.prefixe}donnees/clauses.json"},
                 {"@type": "DataDownload", "encodingFormat": "text/markdown",
-                 "contentUrl": f"{base}llms-full.txt"}],
+                 "contentUrl": f"{base}{self.prefixe}llms-full.txt"}],
         }
         if base:
-            dataset["url"] = base
+            dataset["url"] = base + self.prefixe
         if self.meta["depot"]["url"]:
             dataset["sameAs"] = [self.meta["depot"]["url"], self.meta["liens"]["page_inr"]]
-        self.write("", body, self.meta["titre"], actif="", jsonld=dataset)
+        self.write("", body, self.t("titre_site"), actif="", jsonld=dataset)
 
     def catalogue(self):
         r = "../"
@@ -278,17 +338,16 @@ coordonnent le clausier. Richard Bury et Claire Lardière (EDF) en ont piloté l
             groupes.append(f'<section class="groupe" data-groupe aria-labelledby="g-{s["slug"]}">'
                            f'<h2 id="g-{s["slug"]}"><a href="segments/{s["slug"]}/">{s["numero"]}. '
                            f'{esc(s["libelle"])}</a></h2>{"".join(secs)}</section>')
+        c_ = self.i18n["catalogue"]
         body = f"""
-<h1>Les clauses</h1>
-<p class="chapo">{len(self.clauses)} clauses, dans l'ordre du clausier. Filtrez, recherchez,
-puis cochez « Retenir » pour composer votre sélection.</p>
+{self.t("catalogue.intro", n=len(self.clauses))}
 <div class="catalogue">
-<form id="filtres" class="filtres" role="search" data-donnees="../donnees/clauses.json" aria-label="Filtrer les clauses">
-<fieldset><legend><label for="q">Rechercher</label></legend>
-<input type="search" id="q" name="q" placeholder="ex. réparabilité, RGAA, PUE" autocomplete="off"></fieldset>
-<fieldset><legend>Partie</legend>{phases}</fieldset>
-<fieldset><legend>Segment</legend>{segs}</fieldset>
-<button type="button" class="bouton second" data-reinit>Tout afficher</button>
+<form id="filtres" class="filtres" role="search" data-donnees="../donnees/clauses.json" aria-label="{c_["filtres_label"]}">
+<fieldset><legend><label for="q">{c_["rechercher"]}</label></legend>
+<input type="search" id="q" name="q" placeholder="{c_["exemple"]}" autocomplete="off"></fieldset>
+<fieldset><legend>{c_["partie"]}</legend>{phases}</fieldset>
+<fieldset><legend>{c_["segment"]}</legend>{segs}</fieldset>
+<button type="button" class="bouton second" data-reinit>{c_["tout_afficher"]}</button>
 </form>
 <div>
 <p id="resultat" class="resultat" aria-live="polite"></p>
@@ -296,7 +355,7 @@ puis cochez « Retenir » pour composer votre sélection.</p>
 </div>
 </div>
 """
-        self.write("clausier/", body, "Les clauses", actif="clausier/")
+        self.write("clausier/", body, c_["titre"], actif="clausier/")
 
     def fiche(self, i, c):
         r = "../../../"
@@ -310,69 +369,80 @@ puis cochez « Retenir » pour composer votre sélection.</p>
         if m:
             notes, rendu = m.group(0).replace('class="footnote"', 'class="footnotes"'), rendu[:m.start()]
         blocs = re.split(r"(?=<h2>)", rendu)
-        hors, niv = [], []
+        hors, niv, adapt = [], [], ""
         for b in blocs:
             if not b.strip():
                 continue
             t = re.match(r"<h2>(.*?)</h2>", b)
             titre = html.unescape(t.group(1)) if t else ""
-            if titre in NIVEAUX:
-                cls = "n1" if titre == NIVEAUX[0] else "n2"
+            champ = self.champ_de.get(titre)
+            if champ in ("niveau_1", "niveau_2"):
+                cls = "n1" if champ == "niveau_1" else "n2"
                 niv.append(f'<section class="niveau {cls} contenu">{b}</section>')
+            elif champ == "note_adaptation":
+                # note de la version anglaise : explication, pas une obligation
+                adapt = f'<aside class="adaptation contenu" aria-label="{esc(titre)}">{b}</aside>'
             else:
                 hors.append(f'<section class="rubrique contenu">{b}</section>')
+        texte = "".join(hors) + "\n" + (f'<div class="niveaux">{"".join(niv)}</div>' if niv else "") + "\n" + notes
+        if self.en_francais(c.etat):
+            texte = self.bloc(c.etat, texte)
+        texte += adapt
         pre = self.precision(c)
         prev_c = self.clauses[i - 1] if i > 0 else None
         next_c = self.clauses[i + 1] if i + 1 < len(self.clauses) else None
+        f = self.i18n["fiche"]
         voisin = lambda x, lab: (f'<a href="../{x.id}/">{lab} {x.id}</a>' if x else "<span></span>")  # noqa: E731
         sous = self.sous(c)
-        sujet = f"Clausier NR V2 – proposition sur {c.id}"
+        sujet = self.t("fiche.sujet", id=c.id)
         modifs = "".join(f"<li>{esc(m['date'])} : {esc(m['description'])}</li>"
                          for m in (c["modifications"] or []))
+        page_pdf = self.t("fiche.page", page=src["page_pdf"]) if src.get("page_pdf") else ""
+        repris = self.t("fiche.repris", version=esc(c["version"]))
+        if src.get("page_pdf"):
+            repris += self.t("fiche.repris_section", section=esc(src.get("section", "")), page=src.get("page_pdf"))
         body = f"""
-<p class="fil"><a href="{r}clausier/">Clauses</a> / <a href="{r}clausier/segments/{seg["slug"]}/">{esc(seg["libelle"])}</a></p>
+<p class="fil"><a href="{r}clausier/">{f["fil"]}</a> / <a href="{r}clausier/segments/{seg["slug"]}/">{esc(seg["libelle"])}</a></p>
 <div class="fiche-tete">
 <span class="ident">{c.id}</span>
-<h1>{esc(c["titre"])}</h1>
-{f'<p class="chapo">{esc(pre)}</p>' if pre else ""}
+{self.bloc(c.etat, esc(c["titre"]), "h1")}
+{self.bloc(c.etat, esc(pre), "p", ' class="chapo"') if pre else ""}
 <ul class="meta">
-<li><b>Segment</b> {seg["numero"]}. {esc(seg["libelle"])}{(" / " + esc(sous)) if sous else ""}</li>
-<li><b>Partie</b> {esc(self.phase(c))}</li>
-<li><b>Section du V2</b> {esc(c["section"])}{f", page {src['page_pdf']}" if src.get("page_pdf") else ""}</li>
+<li><b>{f["segment"]}</b> {seg["numero"]}. {esc(seg["libelle"])}{(" / " + esc(sous)) if sous else ""}</li>
+<li><b>{f["partie"]}</b> {esc(self.phase(c))}</li>
+<li><b>{f["section"]}</b> {esc(c["section"])}{page_pdf}</li>
 </ul>
-<div class="actions"><button type="button" class="retenir" data-id="{c.id}" aria-pressed="false"><span class="etat">Retenir</span><span class="sr-only"> {c.id}</span></button></div>
+<div class="actions"><button type="button" class="retenir" data-id="{c.id}" aria-pressed="false"><span class="etat">{self.t("retenir")}</span><span class="sr-only"> {c.id}</span></button></div>
 </div>
-{"".join(hors)}
-{f'<div class="niveaux">{"".join(niv)}</div>' if niv else ""}
-{notes}
-<aside class="trace" aria-label="Origine de la clause">
-<h2>Origine et suivi</h2>
+{texte}
+<aside class="trace" aria-label="{f["origine_label"]}">
+<h2>{f["origine_titre"]}</h2>
 <ul>
-<li>Texte repris du Clausier Numérique Responsable V{esc(c["version"])}{f", section {esc(src.get('section', ''))}, page {src.get('page_pdf')}" if src.get("page_pdf") else ""}.</li>
-<li>Statut : {STATUTS[c["statut"]]}.</li>
-{f"<li>Modifications depuis le V2 :<ul>{modifs}</ul></li>" if modifs else "<li>Aucune modification depuis le V2.</li>"}
-<li><a href="mailto:{self.meta["contact"]["propositions"]}?subject={esc(sujet)}">Proposer une modification de cette clause</a></li>
+<li>{repris}.</li>
+<li>{self.t("fiche.statut", statut=self.i18n["statuts"][c["statut"]])}</li>
+{f"<li>{f['modifications']}<ul>{modifs}</ul></li>" if modifs else f"<li>{f['sans_modification']}</li>"}
+<li><a href="mailto:{self.meta["contact"]["propositions"]}?subject={esc(sujet)}">{f["proposer"]}</a></li>
 </ul>
 </aside>
-<nav class="voisins" aria-label="Clauses voisines">{voisin(prev_c, "Précédente :")}{voisin(next_c, "Suivante :")}</nav>
+<nav class="voisins" aria-label="{f["voisins_label"]}">{voisin(prev_c, f["precedente"])}{voisin(next_c, f["suivante"])}</nav>
 """
-        desc = f"{c.id} : {c['titre']}. {self.phase(c)}, segment {seg['libelle']}."
+        desc = self.t("fiche.description", id=c.id, titre=c["titre"], phase=self.phase(c), segment=seg["libelle"])
         base = self.meta["liens"]["site"] or ""
         ld = {"@context": "https://schema.org", "@type": "CreativeWork", "identifier": c.id,
-              "name": f"{c.id} — {c['titre']}", "description": desc, "inLanguage": "fr",
-              "genre": "Clause contractuelle type", "about": seg["titre_source"],
+              "name": f"{c.id} — {c['titre']}", "description": desc, "inLanguage": self.t("lang"),
+              "genre": f["genre"], "about": seg["titre_source"],
               "isPartOf": {"@type": "Dataset", "name": f'{self.meta["titre"]} V{self.meta["version"]}',
                            **({"url": base} if base else {})},
               "license": "https://creativecommons.org/licenses/by/4.0/",
               "creditText": self.meta["licence_contenu"]["attribution"], "creator": self.org()}
         if base:
-            ld["url"] = f"{base}clausier/clauses/{c.id}/"
+            ld["url"] = f"{base}{self.prefixe}clausier/clauses/{c.id}/"
         self.write(f"clausier/clauses/{c.id}/", body, f"{c.id} {c['titre']}", desc, actif="clausier/",
-                   jsonld=ld)
+                   jsonld=ld, etat=c.etat)
 
     def segment(self, s):
         r = "../../../"
-        meta, body = clausier.load_page(ROOT / "content/segments" / f"{s['slug']}.md")
+        meta, body, etat = clausier.load_page_lang("segments", s["slug"], self.lang)
         def remplace(m):
             return "\n\n" + self.liste_section(m.group(1), r) + "\n\n"
         body = re.sub(r'\[([^\]]+)\]\(#_bookmark0\)', r"\1", body)  # signet ODT sans cible (D-05)
@@ -381,38 +451,38 @@ puis cochez « Retenir » pour composer votre sélection.</p>
             (self.liste_section(re.search(r'"(.+)"', p).group(1), r) if p.startswith("<!--") else md(p))
             for p in parts)
         page = f"""
-<p class="fil"><a href="{r}clausier/">Clauses</a></p>
+<p class="fil"><a href="{r}clausier/">{self.t("segment.fil")}</a></p>
 <h1>{s["numero"]}. {esc(s["libelle"])}</h1>
-<p class="discret">Titre dans le V2 : {esc(meta["titre_source"])}</p>
-<div class="contenu texte-large">{rendu}</div>
+<p class="discret">{self.t("segment.titre_v2", titre=esc(meta["titre_source"]))}</p>
+{self.bloc(etat, rendu, attrs=' class="contenu texte-large"')}
 """
-        self.write(f"clausier/segments/{s['slug']}/", page, s["libelle"], actif="clausier/")
+        self.write(f"clausier/segments/{s['slug']}/", page, s["libelle"], actif="clausier/", etat=etat)
 
-    def page_md(self, rel, src, titre, intro="", actif=""):
-        meta, body = clausier.load_page(src)
-        self.write(rel, f'<div class="texte contenu"><h1>{esc(titre)}</h1>{intro}{md(body)}</div>',
-                   titre, meta.get("description", ""), actif)
+    def page_md(self, rel, kind, name, titre, intro="", actif=""):
+        meta, body, etat = clausier.load_page_lang(kind, name, self.lang)
+        self.write(rel, f'<div class="texte contenu"><h1>{esc(titre)}</h1>{intro}{self.bloc(etat, md(body))}</div>',
+                   titre, meta.get("description", ""), actif, etat=etat)
 
     def pages(self):
-        P = ROOT / "content/pages"
-        S = ROOT / "content/site"
-        for name, titre, actif in [("mode-emploi", "Mode d'emploi", "mode-emploi/"),
-                                   ("methodologie", "Méthodologie", ""),
-                                   ("contribuer", "Contribuer", "contribuer/"),
-                                   ("mentions-legales", "Mentions légales", ""),
-                                   ("accessibilite", "Déclaration d'accessibilité", ""),
-                                   ("cookies", "Cookies et données personnelles", "")]:
-            self.page_md(f"{name}/", S / f"{name}.md", titre, actif=actif)
-        src_note = '<p class="discret">Texte du Clausier Numérique Responsable V2.</p>'
-        self.page_md("comment-lire/", P / "comment-lire.md", "Comment lire le clausier", src_note)
-        self.page_md("sources/", P / "sources-documentaires.md", "Sources documentaires", src_note)
-        _, enjeux = clausier.load_page(P / "enjeux-et-objectifs.md")
-        _, approche = clausier.load_page(P / "approche.md")
-        self.write("a-propos/", f'<div class="texte contenu"><h1>À propos du clausier</h1>{src_note}'
-                   f'<h2>Enjeux et objectifs</h2>{md(enjeux)}<h2>L\'approche</h2>{md(approche)}</div>',
-                   "À propos", actif="a-propos/")
+        pg = self.i18n["pages"]
+        for name, cle, actif in [("mode-emploi", "mode_emploi", "mode-emploi/"),
+                                 ("methodologie", "methodologie", ""),
+                                 ("contribuer", "contribuer", "contribuer/"),
+                                 ("mentions-legales", "mentions_legales", ""),
+                                 ("accessibilite", "accessibilite", ""),
+                                 ("cookies", "cookies", "")]:
+            self.page_md(f"{name}/", "site", name, pg[cle], actif=actif)
+        src_note = pg["note_source"]
+        self.page_md("comment-lire/", "pages", "comment-lire", pg["comment_lire"], src_note)
+        self.page_md("sources/", "pages", "sources-documentaires", pg["sources"], src_note)
+        _, enjeux, e1 = clausier.load_page_lang("pages", "enjeux-et-objectifs", self.lang)
+        _, approche, e2 = clausier.load_page_lang("pages", "approche", self.lang)
+        self.write("a-propos/", f'<div class="texte contenu"><h1>{pg["a_propos_h1"]}</h1>{src_note}'
+                   f'<h2>{pg["enjeux"]}</h2>{self.bloc(e1, md(enjeux))}'
+                   f'<h2>{pg["approche"]}</h2>{self.bloc(e2, md(approche))}</div>',
+                   pg["a_propos"], actif="a-propos/", etat=pire(e1, e2))
         # lexique
-        lex = clausier.load_yaml("lexique.yml")
+        lex = clausier.load_yaml("lexique.yml", self.lang)
         cats, html_lex = [], []
         for t in lex["termes"]:
             if t["categorie"] not in cats:
@@ -421,73 +491,73 @@ puis cochez « Retenir » pour composer votre sélection.</p>
             items = "".join(f"<dt>{esc(t['terme'] or '')}</dt><dd>{md(t['definition'])[3:-4]}</dd>"
                             for t in lex["termes"] if t["categorie"] == cat)
             html_lex.append(f"<h2>{esc(cat)}</h2><dl class=\"lexique\">{items}</dl>")
-        self.write("lexique/", f'<div class="texte contenu"><h1>Lexique</h1>{src_note}'
-                   f'<p>{esc(lex["introduction"])}</p>{"".join(html_lex)}</div>', "Lexique")
+        e_lex = "fr" if self.lang == "fr" else clausier.etat_yaml("lexique.yml", self.lang)
+        corps_lex = self.bloc(e_lex, f'<p>{esc(lex["introduction"])}</p>{"".join(html_lex)}')
+        self.write("lexique/", f'<div class="texte contenu"><h1>{pg["lexique"]}</h1>{src_note}'
+                   f'{corps_lex}</div>', pg["lexique"], etat=e_lex)
         # crédits
-        _, remerciements = clausier.load_page(P / "remerciements.md")
+        _, remerciements, e_rem = clausier.load_page_lang("pages", "remerciements", self.lang)
         lic = self.meta["licence_contenu"]
-        self.write("credits/", f"""<div class="texte contenu"><h1>Crédits</h1>
-<h2>Clausier Numérique Responsable V2</h2>
-<p>Coordination : French Tech Corporate Community (FTCC) et Institut du Numérique Responsable (INR).</p>
-<h3>Remerciements (texte du V2)</h3>
-{md(remerciements)}
-<h2>Classeur Excel</h2>
-<p><b>Paul Saulnier</b> — Contribution initiale à la structuration et à la préparation du classeur
-Excel du Clausier Numérique Responsable V2. Le classeur et le site reprennent son modèle de
-colonnes, son classement par segment, sous-segment et phase, et son lexique catégorisé.</p>
-<h2 id="reutiliser">Réutiliser le clausier</h2>
-<p>{esc(lic["mention"])}</p>
-<p>Vous pouvez copier, adapter, modifier et diffuser les clauses, y compris dans un cadre
-commercial (marchés, prestations de conseil, outils), à condition de <b>citer la source</b>, de
-fournir le lien vers la licence et d'indiquer si vous avez modifié le texte.
-<a href="{lic["url"]}">Texte de la licence {lic["court"]}</a></p>
-<p>Formule à reprendre :</p>
-<blockquote><p>{esc(lic["attribution"])}</p></blockquote>
-<p>Pour une clause adaptée, ajoutez par exemple « d'après la clause CLD-Q-01, modifiée ».</p>
-<p class="discret">Le PDF du V2 d'origine porte encore la mention « CC BY-NC-ND 4.0 » ; la licence
-CC BY 4.0 s'applique au clausier diffusé ici.</p>
-<h2>Site</h2>
-<p>Site statique généré à partir des sources Markdown du clausier, sans cookie, sans
-police téléchargée, sans service tiers. Couleurs inspirées de la charte de l'INR.</p>
-</div>""", "Crédits")
+        corps = self.t("pages.credits_corps", remerciements=self.bloc(e_rem, md(remerciements)), mention=esc(lic["mention"]),
+                       licence_url=lic["url"], licence_court=lic["court"], attribution=esc(lic["attribution"]))
+        self.write("credits/", f"""<div class="texte contenu"><h1>{pg["credits"]}</h1>
+{corps}
+</div>""", pg["credits"], etat=e_rem)
         # versions
         chg = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         chg = re.sub(r"\A# .*\n", "", chg)
-        self.write("versions/", f'<div class="texte contenu"><h1>Historique des versions</h1>{md(chg)}</div>',
-                   "Historique des versions")
+        e_chg = "fr" if self.lang == "fr" else "non_traduite"   # CHANGELOG.md : français seulement
+        self.write("versions/", f'<div class="texte contenu"><h1>{pg["versions"]}</h1>{self.bloc(e_chg, md(chg))}</div>',
+                   pg["versions"], etat=e_chg)
+
+    def references(self):
+        """Liste commune des références citées (data/references-citees.yml), titres dans la langue."""
+        import references
+        pg = self.i18n["pages"]
+        donnees, cites = references.charger(), references.liens_cites()
+        pages = {"enjeux-et-objectifs": ("a-propos/", pg["a_propos"]), "approche": ("a-propos/", pg["a_propos"]),
+                 "sources-documentaires": ("sources/", pg["sources"]), "sources": ("sources/", pg["sources"]),
+                 "comment-lire": ("comment-lire/", pg["comment_lire"]), "lexique": ("lexique/", pg["lexique"])}
+        segs = {s["slug"]: s["libelle"] for s in self.segs["segments"]}
+
+        def lien(nom):
+            if re.fullmatch(r"[A-Z]+-[QE]-\d+", nom):
+                return f'<a href="../clausier/clauses/{nom}/">{nom}</a>'
+            if nom in segs:
+                return f'<a href="../clausier/segments/{nom}/">{esc(segs[nom])}</a>'
+            if nom in pages:
+                return f'<a href="../{pages[nom][0]}">{esc(pages[nom][1])}</a>'
+            return esc(pg["references_document_v2"])
+
+        cle = "titre_fr" if self.lang == "fr" else "titre_en"
+        blocs = []
+        for cat in donnees["categories"]:
+            items = []
+            for r in sorted((r for r in donnees["references"] if r["categorie"] == cat["id"]),
+                            key=lambda r: r[cle].lower()):
+                cits = references.citations(r, cites)
+                noms = sorted({n for _, n in cits}, key=lambda n: (not re.fullmatch(r"[A-Z]+-[QE]-\d+", n), n))
+                liens = ", ".join(dict.fromkeys(lien(n) for n in noms))
+                note = (f' ({esc(pg["references_note_en"])})'
+                        if self.lang == "fr" and not any(lg == "fr" for lg, _ in cits) else "")
+                items.append(f'<li><a href="{esc(r["url"])}">{esc(r[cle])}</a>'
+                             f'<br><span class="discret">{esc(pg["references_cite"])} {liens}{note}</span></li>')
+            blocs.append(f'<h2>{esc(cat[self.lang])}</h2><ul class="references">{"".join(items)}</ul>')
+        self.write("references/", f'<div class="texte contenu"><h1>{pg["references"]}</h1>'
+                   f'{pg["references_intro"]}{"".join(blocs)}</div>', pg["references"])
 
     def selection(self):
-        body = f"""
-<h1>Ma sélection</h1>
-<div id="selection" data-donnees="../donnees/clauses.json" data-racine="../">
-<p id="sel-etat" class="resultat" aria-live="polite"></p>
-<div id="sel-vide" class="vide-selection">
-<p>Aucune clause retenue pour l'instant. Parcourez <a href="../clausier/">les clauses</a> et
-cochez « Retenir » sur celles qui servent votre consultation.</p>
-<p class="discret">La sélection est enregistrée dans ce navigateur uniquement.</p>
-</div>
-<div id="sel-actions" class="actions" hidden>
-<button type="button" class="bouton" id="exp-md">Exporter en Markdown</button>
-<button type="button" class="bouton second" id="exp-csv">Exporter en CSV (Excel, LibreOffice)</button>
-<button type="button" class="bouton second" id="exp-txt">Exporter en texte</button>
-<button type="button" class="bouton second" id="exp-print">Imprimer ou enregistrer en PDF</button>
-<button type="button" class="bouton second" id="sel-vider">Vider la sélection</button>
-</div>
-<div id="sel-liste"></div>
-</div>
-<noscript><p>Cette page a besoin de JavaScript. Sans JavaScript, consultez
-<a href="../clausier/">la liste des clauses</a> ou le PDF du V2. Les adhérents de l'INR disposent aussi du
-<a href="{self.meta["liens"]["espace_membre_classeur"]}">classeur Excel</a> dans l'espace membre.</p></noscript>
-"""
-        self.write("selection/", body, "Ma sélection", actif="selection/")
+        body = "\n" + self.t("selection.corps", membres=self.meta["liens"]["espace_membre_classeur"]) + "\n"
+        self.write("selection/", body, self.t("selection.titre"), actif="selection/")
 
     def donnees(self):
-        champ = {r["titre"]: r["champ"] for r in clausier.load_yaml("colonnes.yml")["rubriques"]}
-        champs = clausier.load_yaml("colonnes.yml")["champs"]
+        colonnes = clausier.load_yaml("colonnes.yml", self.lang)
+        champ = {r["titre"]: r["champ"] for r in colonnes["rubriques"]}
+        champs = colonnes["champs"]
         d = {
             "titre": self.meta["titre"] + " V" + self.meta["version"],
-            "source": "Clausier Numérique Responsable V" + self.meta["version"] + ", FTCC et INR",
-            "licence": self.meta["licence_contenu"]["mention"] + " À citer : "
+            "source": self.t("donnees.source", version=self.meta["version"]),
+            "licence": self.meta["licence_contenu"]["mention"] + self.t("donnees.a_citer")
                        + self.meta["licence_contenu"]["attribution"],
             "champs": champ,
             "colonnes_csv": [[k, v] for k, v in champs.items()],
@@ -496,50 +566,35 @@ cochez « Retenir » sur celles qui servent votre consultation.</p>
                 "sous_segment": self.sous(c), "phase": self.phase(c), "section": c["section"],
                 "url": f"clausier/clauses/{c.id}/",
                 "rubriques": [[t, m] for t, m in c.rubriques], "notes": c.notes,
+                **({"etat": c.etat} if self.lang != "fr" else {}),
             } for c in self.clauses],
         }
-        p = self.out / "donnees/clauses.json"
+        p = self.out / self.prefixe / "donnees/clauses.json"
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    def robots_et_ia(self):
-        """robots.txt, sitemap.xml, llms.txt (index) et llms-full.txt (texte intégral)."""
+    def llms(self):
+        """llms.txt (index) et llms-full.txt (texte intégral) de la langue, à sa racine."""
         base = self.meta["liens"]["site"]
         lic = self.meta["licence_contenu"]
-        pages = sorted(p.relative_to(self.out).parent.as_posix() for p in self.out.rglob("index.html"))
-        pages = ["" if p == "." else p + "/" for p in pages if p not in ("selection",)]
-        robots = ["# Clausier Numérique Responsable : contenu sous licence CC BY 4.0, à citer.",
-                  "User-agent: *", "Allow: /", "", "# Index pour les moteurs génératifs : /llms.txt",
-                  "# Texte intégral du clausier : /llms-full.txt"]
-        if base:
-            robots += ["", f"Sitemap: {base}sitemap.xml"]
-            urls = "".join(f"<url><loc>{base}{p}</loc></url>" for p in pages)
-            (self.out / "sitemap.xml").write_text(
-                '<?xml version="1.0" encoding="UTF-8"?>\n'
-                f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n',
-                encoding="utf-8")
-        (self.out / "robots.txt").write_text("\n".join(robots) + "\n", encoding="utf-8")
-        if self.meta.get("indexnow_cle"):
-            cle = self.meta["indexnow_cle"]
-            (self.out / f"{cle}.txt").write_text(cle, encoding="utf-8")
-        b = base or ""
+        L = self.i18n["llms"]
+        racine = (base or "") + self.prefixe
+        b = racine
         idx = [f"# {self.meta['titre']} V{self.meta['version']}", "",
-               f"> {DESC}", "",
-               "Bibliothèque de clauses prérédigées : chaque organisation y prend ce qu'elle juge "
-               "nécessaire et l'adapte à son contexte (consultation, RFI, RFP, cahier des charges, contrat). "
-               "Chaque clause propose deux niveaux : Niveau 1 (Must have) et Niveau 2 (Nice to have).", "",
-               f"Licence : {lic['nom']}. Citer : {lic['attribution']}", "",
-               "## Documents", "",
-               f"- [Texte intégral de toutes les clauses (Markdown)]({b}llms-full.txt)",
-               f"- [Classeur Excel, réservé aux adhérents INR (espace membre)]({self.meta['liens']['espace_membre_classeur']})",
-               f"- [Document PDF V2, qui fait foi]({b}telechargements/{PDF_V2.name})",
-               f"- [Données JSON]({b}donnees/clauses.json)",
-               f"- [Comment lire le clausier]({b}comment-lire/)",
-               f"- [Page officielle sur institutnr.org]({self.meta['liens']['page_inr']})"]
+               f"> {self.t('description')}", "",
+               L["presentation"], "",
+               self.t("llms.licence", nom=lic["nom"], attribution=lic["attribution"]), "",
+               L["documents"], "",
+               f"- [{L['texte_integral']}]({b}llms-full.txt)",
+               f"- [{L['classeur']}]({self.meta['liens']['espace_membre_classeur']})",
+               f"- [{L['pdf']}]({base or ''}telechargements/{PDF_V2.name})",
+               f"- [{L['json']}]({b}donnees/clauses.json)",
+               f"- [{L['comment_lire']}]({b}comment-lire/)",
+               f"- [{L['page_inr']}]({self.meta['liens']['page_inr']})"]
         if self.meta["depot"]["url"]:
-            idx.append(f"- [Sources sur GitHub]({self.meta['depot']['url']})")
-        full = [f"# {self.meta['titre']} V{self.meta['version']} — texte intégral", "",
-                f"> {lic['mention']} Citer : {lic['attribution']}", ""]
+            idx.append(f"- [{L['depot']}]({self.meta['depot']['url']})")
+        full = [f"# {self.t('llms.titre_complet', titre=self.meta['titre'] + ' V' + self.meta['version'])}", "",
+                self.t("llms.citer", mention=lic["mention"], attribution=lic["attribution"]), ""]
         for s_ in self.segs["segments"]:
             idx += ["", f"## {s_['numero']}. {s_['libelle']}", ""]
             full += [f"# {s_['titre_source']}", ""]
@@ -548,26 +603,25 @@ cochez « Retenir » sur celles qui servent votre consultation.</p>
                 for c in (x for x in self.clauses if x["section"] == sec["numero"]):
                     idx.append(f"- [{c.id} — {c['titre']}]({b}clausier/clauses/{c.id}/): {self.phase(c)}")
                     full += [f"### {c.id} — {c['titre']}", "",
-                             f"Segment : {s_['libelle']}{' / ' + self.sous(c) if self.sous(c) else ''}. "
-                             f"Partie : {self.phase(c)}. Adresse : {b}clausier/clauses/{c.id}/", ""]
+                             self.t("llms.ligne_clause",
+                                    segment=s_["libelle"] + (" / " + self.sous(c) if self.sous(c) else ""),
+                                    phase=self.phase(c), url=f"{b}clausier/clauses/{c.id}/"), ""]
+                    if self.en_francais(c.etat):
+                        # pas de doublon du texte français : renvoi vers la page française
+                        full += [self.t("llms.non_traduite", url=f"{base or '/'}clausier/clauses/{c.id}/"), ""]
+                        continue
                     for t, m in c.rubriques:
                         full += [f"#### {t}", "", m, ""]
                     full += [f"[^{n}]: {t}" for n, t in c.notes.items()]
                     if c.notes:
                         full.append("")
-        (self.out / "llms.txt").write_text("\n".join(idx) + "\n", encoding="utf-8")
-        (self.out / "llms-full.txt").write_text("\n".join(full) + "\n", encoding="utf-8")
+        autre = clausier.load_yaml(f"i18n/{self.autre}.yml")["llms"]["renvoi"]
+        idx += ["", autre.format(b=base or "/")]
+        (self.out / self.prefixe / "llms.txt").write_text("\n".join(idx) + "\n", encoding="utf-8")
+        (self.out / self.prefixe / "llms-full.txt").write_text("\n".join(full) + "\n", encoding="utf-8")
 
     def build(self):
-        if self.out.exists():
-            shutil.rmtree(self.out)
-        self.out.mkdir(parents=True)
-        shutil.copytree(ASSETS, self.out / "assets")
-        dl = self.out / "telechargements"
-        dl.mkdir()
-        # Le classeur Excel n'est pas publié sur le site : il est réservé aux adhérents
-        # (espace membre, liens.espace_membre_classeur dans data/metadata.yml).
-        shutil.copy2(PDF_V2, dl / PDF_V2.name)
+        """Pages de la langue dans out/<prefixe>. Les fichiers communs : voir build_all."""
         self.accueil()
         self.catalogue()
         for i, c in enumerate(self.clauses):
@@ -575,20 +629,77 @@ cochez « Retenir » sur celles qui servent votre consultation.</p>
         for s in self.segs["segments"]:
             self.segment(s)
         self.pages()
+        self.references()
         self.selection()
         self.donnees()
-        self.write("404.html", '<div class="texte"><h1>Page introuvable</h1><p>Cette adresse ne '
-                   'correspond à aucune page. Les clauses sont listées dans le '
-                   '<a href="clausier/">catalogue</a>.</p></div>', "Page introuvable")
-        self.robots_et_ia()
-        (self.out / ".nojekyll").write_text("", encoding="utf-8")
-        shutil.copy2(ROOT / "site/htaccess", self.out / ".htaccess")
-        return len(list(self.out.rglob("*.html")))
+        # la 404 est servie à n'importe quelle profondeur : liens absolus
+        self.write("404.html", self.t("page_404.corps", r="/" + self.prefixe), self.t("page_404.titre"))
+        self.llms()
+
+
+def robots_et_sitemap(out, sites):
+    """robots.txt, sitemap.xml et clé IndexNow : communs aux deux langues."""
+    fr = sites[0]
+    base = fr.meta["liens"]["site"]
+    pages = sorted(p.relative_to(out).parent.as_posix() for p in out.rglob("index.html"))
+    exclues = {PREFIXES[s.lang] + "selection" for s in sites}   # page propre au navigateur
+    exclues |= {(PREFIXES[s.lang] + rel).rstrip("/") or "." for s in sites for rel in s.noindex}
+    pages = ["" if p == "." else p + "/" for p in pages if p not in exclues]
+    robots = [fr.i18n["llms"]["robots_entete"], "User-agent: *", "Allow: /", ""]
+    for s in sites:
+        robots += [s.i18n["llms"]["robots_index"], s.i18n["llms"]["robots_complet"]]
+    if base:
+        robots += ["", f"Sitemap: {base}sitemap.xml"]
+        urls = "".join(f"<url><loc>{base}{p}</loc></url>" for p in pages)
+        (out / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n',
+            encoding="utf-8")
+    (out / "robots.txt").write_text("\n".join(robots) + "\n", encoding="utf-8")
+    if fr.meta.get("indexnow_cle"):
+        cle = fr.meta["indexnow_cle"]
+        (out / f"{cle}.txt").write_text(cle, encoding="utf-8")
+
+
+def build_all(out):
+    """Site complet : français à la racine de out, anglais dans out/en/, fichiers communs.
+
+    Renvoie le nombre de pages HTML."""
+    out = Path(out)
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    shutil.copytree(ASSETS, out / "assets")
+    (out / "assets/i18n.js").write_text(i18n_js(), encoding="utf-8")
+    dl = out / "telechargements"
+    dl.mkdir()
+    # Le classeur Excel n'est pas publié sur le site : il est réservé aux adhérents
+    # (espace membre, liens.espace_membre_classeur dans data/metadata.yml).
+    shutil.copy2(PDF_V2, dl / PDF_V2.name)
+    sites = [Site(out, lang) for lang in clausier.LANGUES]
+    fr, traductions = sites[0], sites[1:]
+    for site in traductions + [fr]:   # traductions d'abord : le français apprend leurs pages noindex
+        if site is fr:
+            fr.sans_equivalent = set().union(*(t.noindex for t in traductions))
+        site.build()
+        if site.prefixe:
+            # page d'erreur dans la langue du dossier (Apache, hébergement OVH)
+            (out / site.prefixe / ".htaccess").write_text(
+                f"# Généré par scripts/build_site.py : page d'erreur de la version {site.lang}.\n"
+                f"ErrorDocument 404 /{site.prefixe}404.html\n", encoding="utf-8")
+    robots_et_sitemap(out, sites)
+    (out / ".nojekyll").write_text("", encoding="utf-8")
+    shutil.copy2(ROOT / "site/htaccess", out / ".htaccess")
+    return len(list(out.rglob("*.html")))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(ROOT / "dist/site"))
+    a = ap.parse_args(argv)
+    n = build_all(Path(a.out))
+    print(f"{n} pages -> {Path(a.out)}")
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "dist/site"))
-    a = ap.parse_args()
-    n = Site(Path(a.out)).build()
-    print(f"{n} pages -> {Path(a.out)}")
+    main()

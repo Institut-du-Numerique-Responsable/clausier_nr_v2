@@ -4,3 +4,4 @@ openpyxl==3.1.5        # classeur Excel
 Markdown==3.11.1       # rendu HTML du site
 fastjsonschema==2.22.2 # validation des en-têtes (schemas/clause.schema.json)
 lxml==6.1.3            # lecture de l'ODT : migration et contrôle d'intégrité seulement
+weasyprint==70.0       # PDF anglais (scripts/build_pdf.py) ; bibliothèques système Pango requises

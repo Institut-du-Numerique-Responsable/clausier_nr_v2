@@ -1,0 +1,352 @@
+# Libellés d'interface du site (français).
+#
+# Chaque valeur est un gabarit Python : {nom} est remplacé à la génération (Site.t).
+# Les gabarits HTML gardent les adresses relatives : {r} est la racine de la langue
+# (« ../ », « ../../en/ »…), {ra} la racine des ressources partagées (assets/).
+# data/i18n/en.yml reprend les mêmes clés.
+
+lang: "fr"
+og_locale: "fr_FR"
+description: "Clausier Numérique Responsable de l'INR et de la FTCC : 102 clauses types pour intégrer le numérique responsable dans les achats IT (RFI/RFP, CCAP/CCTP, contrats). Licence CC BY 4.0."
+titre_site: "Clausier Numérique Responsable"
+separateur_titre: " — "
+
+# Lien de bascule vers l'autre langue (en-tête de chaque page).
+bascule:
+  libelle: "English"
+  lang: "en"
+
+# Tailles de fichier : {n} est le nombre.
+unites:
+  mo: "{n} Mo"
+  ko: "{n} Ko"
+  decimale: ","
+
+statuts:
+  brouillon: "brouillon"
+  en_revision: "en révision"
+  validee: "validée"
+  archivee: "archivée"
+
+gabarit:
+  evitement: "Aller au contenu"
+  marque: "<b>Clausier Numérique Responsable</b><span>Version {version}, FTCC et Institut du Numérique Responsable</span>"
+  nav_label: "Navigation principale"
+  nav:
+    accueil: "Accueil"
+    clausier: "Clausier"
+    mode_emploi: "Mode d'emploi"
+    a_propos: "À propos"
+    contribuer: "Contribuer"
+    selection: "Ma sélection"
+  depot: '<p><a href="{url}">Sources sur GitHub</a></p>'
+  depot_absent: "<p>Dépôt des sources : publication à venir.</p>"
+  page_inr: '<p><a href="{url}">Le clausier sur institutnr.org</a></p>'
+  pied: |-
+    <div><p><b>Clausier Numérique Responsable V{version}</b></p>
+    <p>© 2026 French Tech Corporate Community (FTCC) et Institut du Numérique Responsable (INR).
+    Licence <a href="{licence_url}">{licence_court}</a> :
+    réutilisation et modification libres, en citant la source. <a href="{r}credits/#reutiliser">Comment citer</a></p>
+    <p>Propositions : <a href="mailto:{contact}">{contact}</a></p></div>
+    <div><p><a href="{r}comment-lire/">Comment lire le clausier</a></p><p><a href="{r}lexique/">Lexique</a></p>
+    <p><a href="{r}sources/">Sources documentaires</a></p><p><a href="{r}references/">Références citées</a></p><p><a href="{r}methodologie/">Méthodologie</a></p>
+    <p><a href="{r}versions/">Historique des versions</a></p></div>
+    <div><p><a href="{r}credits/">Crédits</a></p><p><a href="{r}mentions-legales/">Mentions légales</a></p>
+    <p><a href="{r}accessibilite/">Accessibilité : non conforme</a></p>
+    <p><a href="{r}cookies/">Cookies et données personnelles</a></p>
+    <p><a href="https://institutnr.org/">institutnr.org</a></p>{liens}
+    <p>Site sans cookie.</p></div>
+
+retenir: "Retenir"
+
+accueil:
+  cellule_aria: "{n} clauses {segment}, {phase}"
+  cellule_vide: "aucune clause"
+  phases:
+    questionnaire: "questionnaire"
+    exigences: "exigences"
+  intro: |-
+    <h1>Des clauses numérique responsable prêtes à intégrer dans vos achats IT</h1>
+    <p class="chapo">Prenez les clauses utiles à votre achat, ajustez-les à votre contexte et
+    intégrez-les à votre consultation, votre RFI, votre RFP, votre cahier des charges ou votre
+    contrat. {n} clauses en six segments d'achat, rédigées par une cinquantaine
+    d'entreprises et d'organisations publiques.</p>
+    <div class="actions">
+    <a class="bouton" href="clausier/">Parcourir les clauses</a>
+    <a class="bouton second" href="{membres}">Classeur Excel (adhérents INR)</a>
+    </div>
+    <p>Cochez les clauses qui vous servent, puis exportez-les depuis
+    <a href="selection/">Ma sélection</a>. Pas de compte à créer ; votre sélection reste dans votre
+    navigateur.</p>
+    <p>Le classeur Excel du clausier est réservé aux adhérents de l'INR : il se télécharge depuis
+    <a href="{membres}">l'espace membre</a>.</p>
+    <p class="discret">Document d'origine : <a href="{ra}telechargements/{pdf}">Clausier V2 en PDF</a>
+    ({taille}, 44 pages). Version PDF générée depuis le site : à venir.</p>
+  matrice: |-
+    <caption>Nombre de clauses par segment et par partie</caption>
+    <thead><tr><th scope="col">Segment d'achat</th><th scope="col">Questionnaire<br>RFI/RFP</th><th scope="col">Exigences<br>CCAP & CCTP</th></tr></thead>
+  total: "Total"
+  suite: |-
+    <div class="texte">
+    <h2>Deux niveaux pour chaque critère</h2>
+    <p>Le <b>Niveau 1 (Must have)</b> regroupe les éléments essentiels attendus dans la réponse.
+    Le <b>Niveau 2 (Nice to have)</b> regroupe les éléments complémentaires qui renforcent et
+    valorisent la réponse. Adaptez les critères, leur poids et les exigences à la stratégie
+    d'achat de votre organisation. <a href="comment-lire/">Comment lire le clausier</a></p>
+    <h2>Qui porte le clausier</h2>
+    <p>La French Tech Corporate Community (FTCC) et l'Institut du Numérique Responsable (INR)
+    coordonnent le clausier. Richard Bury et Claire Lardière (EDF) en ont piloté la réalisation.
+    <a href="credits/">Voir les crédits</a></p>
+    <p>Pour en savoir plus sur l'Institut du Numérique Responsable :
+    <a href="https://institutnr.org/clausier-numerique-ecoresponsable">la page du clausier sur institutnr.org</a>.</p>
+    </div>
+  mots_cles: ["numérique responsable", "achats responsables", "clausier", "RFI", "RFP", "CCAP", "CCTP", "écoconception", "accessibilité numérique", "commande publique"]
+
+catalogue:
+  titre: "Les clauses"
+  intro: |-
+    <h1>Les clauses</h1>
+    <p class="chapo">{n} clauses, dans l'ordre du clausier. Filtrez, recherchez,
+    puis cochez « Retenir » pour composer votre sélection.</p>
+  filtres_label: "Filtrer les clauses"
+  rechercher: "Rechercher"
+  exemple: "ex. réparabilité, RGAA, PUE"
+  partie: "Partie"
+  segment: "Segment"
+  tout_afficher: "Tout afficher"
+
+fiche:
+  fil: "Clauses"
+  segment: "Segment"
+  partie: "Partie"
+  section: "Section du V2"
+  page: ", page {page}"
+  origine_label: "Origine de la clause"
+  origine_titre: "Origine et suivi"
+  repris: "Texte repris du Clausier Numérique Responsable V{version}"
+  repris_section: ", section {section}, page {page}"
+  statut: "Statut : {statut}."
+  modifications: "Modifications depuis le V2 :"
+  sans_modification: "Aucune modification depuis le V2."
+  sujet: "Clausier NR V2 – proposition sur {id}"
+  proposer: "Proposer une modification de cette clause"
+  voisins_label: "Clauses voisines"
+  precedente: "Précédente :"
+  suivante: "Suivante :"
+  description: "{id} : {titre}. {phase}, segment {segment}."
+  genre: "Clause contractuelle type"
+
+segment:
+  fil: "Clauses"
+  titre_v2: "Titre dans le V2 : {titre}"
+
+pages:
+  mode_emploi: "Mode d'emploi"
+  methodologie: "Méthodologie"
+  contribuer: "Contribuer"
+  mentions_legales: "Mentions légales"
+  accessibilite: "Déclaration d'accessibilité"
+  cookies: "Cookies et données personnelles"
+  note_source: '<p class="discret">Texte du Clausier Numérique Responsable V2.</p>'
+  comment_lire: "Comment lire le clausier"
+  sources: "Sources documentaires"
+  a_propos: "À propos"
+  a_propos_h1: "À propos du clausier"
+  enjeux: "Enjeux et objectifs"
+  approche: "L'approche"
+  lexique: "Lexique"
+  credits: "Crédits"
+  versions: "Historique des versions"
+  references: "Références citées"
+  references_intro: "<p>Documents cités par le clausier, dans ses clauses, ses pages et les notes d'adaptation de la version anglaise. La même liste figure sur le site anglais, avec les titres en anglais.</p>"
+  references_cite: "Cité dans :"
+  references_note_en: "note d'adaptation de la version anglaise"
+  references_document_v2: "document V2"
+  credits_corps: |-
+    <h2>Clausier Numérique Responsable V2</h2>
+    <p>Coordination : French Tech Corporate Community (FTCC) et Institut du Numérique Responsable (INR).</p>
+    <h3>Remerciements (texte du V2)</h3>
+    {remerciements}
+    <h2>Classeur Excel</h2>
+    <p><b>Paul Saulnier</b> — Contribution initiale à la structuration et à la préparation du classeur
+    Excel du Clausier Numérique Responsable V2. Le classeur et le site reprennent son modèle de
+    colonnes, son classement par segment, sous-segment et phase, et son lexique catégorisé.</p>
+    <h2 id="reutiliser">Réutiliser le clausier</h2>
+    <p>{mention}</p>
+    <p>Vous pouvez copier, adapter, modifier et diffuser les clauses, y compris dans un cadre
+    commercial (marchés, prestations de conseil, outils), à condition de <b>citer la source</b>, de
+    fournir le lien vers la licence et d'indiquer si vous avez modifié le texte.
+    <a href="{licence_url}">Texte de la licence {licence_court}</a></p>
+    <p>Formule à reprendre :</p>
+    <blockquote><p>{attribution}</p></blockquote>
+    <p>Pour une clause adaptée, ajoutez par exemple « d'après la clause CLD-Q-01, modifiée ».</p>
+    <p class="discret">Le PDF du V2 d'origine porte encore la mention « CC BY-NC-ND 4.0 » ; la licence
+    CC BY 4.0 s'applique au clausier diffusé ici.</p>
+    <h2>Site</h2>
+    <p>Site statique généré à partir des sources Markdown du clausier, sans cookie, sans
+    police téléchargée, sans service tiers. Couleurs inspirées de la charte de l'INR.</p>
+
+selection:
+  titre: "Ma sélection"
+  corps: |-
+    <h1>Ma sélection</h1>
+    <div id="selection" data-donnees="../donnees/clauses.json" data-racine="../">
+    <p id="sel-etat" class="resultat" aria-live="polite"></p>
+    <div id="sel-vide" class="vide-selection">
+    <p>Aucune clause retenue pour l'instant. Parcourez <a href="../clausier/">les clauses</a> et
+    cochez « Retenir » sur celles qui servent votre consultation.</p>
+    <p class="discret">La sélection est enregistrée dans ce navigateur uniquement.</p>
+    </div>
+    <div id="sel-actions" class="actions" hidden>
+    <button type="button" class="bouton" id="exp-md">Exporter en Markdown</button>
+    <button type="button" class="bouton second" id="exp-csv">Exporter en CSV (Excel, LibreOffice)</button>
+    <button type="button" class="bouton second" id="exp-txt">Exporter en texte</button>
+    <button type="button" class="bouton second" id="exp-print">Imprimer ou enregistrer en PDF</button>
+    <button type="button" class="bouton second" id="sel-vider">Vider la sélection</button>
+    </div>
+    <div id="sel-liste"></div>
+    </div>
+    <noscript><p>Cette page a besoin de JavaScript. Sans JavaScript, consultez
+    <a href="../clausier/">la liste des clauses</a> ou le PDF du V2. Les adhérents de l'INR disposent aussi du
+    <a href="{membres}">classeur Excel</a> dans l'espace membre.</p></noscript>
+
+page_404:
+  titre: "Page introuvable"
+  corps: '<div class="texte"><h1>Page introuvable</h1><p>Cette adresse ne correspond à aucune page. Les clauses sont listées dans le <a href="{r}clausier/">catalogue</a>.</p></div>'
+
+donnees:
+  source: "Clausier Numérique Responsable V{version}, FTCC et INR"
+  a_citer: " À citer : "
+
+llms:
+  robots_entete: "# Clausier Numérique Responsable : contenu sous licence CC BY 4.0, à citer."
+  robots_index: "# Index pour les moteurs génératifs : /llms.txt"
+  robots_complet: "# Texte intégral du clausier : /llms-full.txt"
+  presentation: "Bibliothèque de clauses prérédigées : chaque organisation y prend ce qu'elle juge nécessaire et l'adapte à son contexte (consultation, RFI, RFP, cahier des charges, contrat). Chaque clause propose deux niveaux : Niveau 1 (Must have) et Niveau 2 (Nice to have)."
+  licence: "Licence : {nom}. Citer : {attribution}"
+  documents: "## Documents"
+  texte_integral: "Texte intégral de toutes les clauses (Markdown)"
+  classeur: "Classeur Excel, réservé aux adhérents INR (espace membre)"
+  pdf: "Document PDF V2, qui fait foi"
+  json: "Données JSON"
+  comment_lire: "Comment lire le clausier"
+  page_inr: "Page officielle sur institutnr.org"
+  depot: "Sources sur GitHub"
+  titre_complet: "{titre} — texte intégral"
+  citer: "> {mention} Citer : {attribution}"
+  ligne_clause: "Segment : {segment}. Partie : {phase}. Adresse : {url}"
+  # renvoi ajouté à l'index llms.txt de l'autre langue ({b} : adresse du site)
+  renvoi: |-
+    ## Version française
+
+    - [Index en français]({b}llms.txt)
+    - [Texte intégral en français]({b}llms-full.txt)
+
+# Messages de site/assets/clausier.js (servis par assets/i18n.js).
+js:
+  retenue: "Retenue"
+  retenir: "Retenir"
+  aucune: "Aucune clause ne correspond. Élargissez les filtres ou modifiez la recherche."
+  affichees: " clauses affichées"
+  affichee: " clause affichée"
+  chargement: " (recherche dans les intitulés, texte complet en cours de chargement)"
+  indisponible: "Texte complet indisponible : la recherche porte sur les intitulés."
+  retenues: " clauses retenues, dans l'ordre du clausier."
+  retenue_une: " clause retenue."
+  retirer: "Retirer de la sélection"
+  selection: " — sélection"
+  source: "Source : "
+  csv_entetes: ["ID", "Segment", "Sous segment", "Phase", "Critère"]
+  erreur: "Le texte des clauses n'a pas pu être chargé. Rechargez la page."
+  fichier: "clausier-nr-selection"
+  evenement: "Sélection"
+
+# Classeur Excel (scripts/build_excel.py).
+excel:
+  fichier: "Clausier-Numerique-Responsable-V2.xlsx"
+  feuilles:
+    presentation: "Présentation"
+    catalogue: "Catalogue"
+    selection: "Sélection"
+    retenues: "Clauses retenues"
+    lexique: "Lexique"
+    references: "Références"
+    credits: "Crédits"
+    donnees: "Données"
+  tableaux:   # noms des tableaux structurés (lettres, chiffres, _)
+    catalogue: "Catalogue"
+    selection: "Selection"
+    lexique: "Lexique"
+    references: "References"
+  oui: "Oui"
+  non: "Non"
+  colonnes:
+    id: "ID"
+    critere: "Critère"
+    commentaire: "Commentaire"
+    exigences: "Exigences"
+    livrables: "Livrables"
+    questions: "Questions"
+    niveau_1: "Niveau 1 (Must have)"
+    niveau_2: "Niveau 2 (Nice to have)"
+    segment: "Segment"
+    sous_segment: "Sous segment"
+    phase: "Phase"
+    section: "Section V2"
+    page: "Page PDF V2"
+    numero: "N°"
+    clause: "Clause"
+    retenir: "Retenir"
+    rang: "Rang"
+    terme: "Terme"
+    definition: "Définition"
+    categorie: "Catégorie"
+    reference: "Référence"
+    adresse: "Adresse"
+  presentation:
+    titre: "{titre} — version {version}"
+    coordination: "Coordonné par {editeurs}. {n} clauses."
+    et: " et "
+    h_presentation: "Présentation"
+    paragraphes:
+      - "Le présent clausier type vise à aider les prescripteurs et les acheteurs à rédiger les documents de consultation et à évaluer les offres des soumissionnaires de manière rigoureuse et objective."
+      - "Pour chaque segment, il propose deux parties : des critères attendus en phase amont d’un marché, formulés sous forme de questionnaire (RFI/RFP) visant à sélectionner et évaluer les soumissionnaires ; des exigences à satisfaire par les titulaires sur la durée de vie du marché, à intégrer dans les documents contractuels (CCAP & CCTP)."
+      - "Chaque critère présente autant que possible deux niveaux : un niveau socle « Must have » (Niveau 1) et un niveau plus ambitieux « Nice to have » (Niveau 2)."
+      - "(Texte repris de la section « Comment lire le Clausier Numérique Responsable ? » du document V2 et de la feuille Notice du classeur de préparation.)"
+    h_mode: "Mode d’emploi du classeur"
+    mode:
+      - "1. Feuille « {catalogue} » : toutes les clauses, avec leur texte complet. Utilisez les flèches de filtre des en-têtes (Segment, Sous segment, Phase…) pour consulter un périmètre."
+      - "2. Feuille « {selection} » : choisissez « {oui} » dans la colonne « {retenir} » (cellules jaunes) pour chaque clause utile à votre consultation. Les filtres fonctionnent aussi ici."
+      - "3. Feuille « {retenues} » : les clauses retenues s’y regroupent automatiquement, dans l’ordre du clausier, avec leur texte complet. Copiez-les dans vos documents de consultation."
+      - "4. Les identifiants (ex. COM-Q-01) sont stables : ils désignent la même clause dans le classeur, sur le site et dans le dépôt Markdown. Citez-les dans vos échanges."
+      - "Les critères, leur poids et les exigences sont à adapter aux spécificités et à la stratégie d’achat de chaque organisation."
+    h_licence: "Licence et réutilisation"
+    licence: "{mention} Réutilisation et modification libres, y compris commerciales, à condition de citer la source et d’indiquer les modifications."
+    citer: "À citer : {attribution}"
+    propositions: "Propositions d’actualisation : {contact}"
+    credits: "Crédits : voir la feuille « {credits} »."
+    genere: "Fichier généré automatiquement à partir des sources Markdown du clausier. Ne modifiez pas les clauses ici : proposez vos modifications sur le dépôt."
+  selection:
+    consigne: "Choisissez « {oui} » dans la colonne « {retenir} » (cellules jaunes) pour chaque clause à retenir."
+    compte: "Clauses retenues :"
+    aide_titre: "Retenir la clause ?"
+    aide: "{oui} pour l’ajouter à la feuille « {retenues} »."
+  retenues:
+    consigne: "Clauses retenues dans la feuille « {selection} », regroupées automatiquement. Ne pas saisir ici."
+  references:
+    intro: "Sources documentaires citées par le clausier (section « Sources documentaires » du V2)."
+  credits:
+    titre: "Crédits"
+    h_classeur: "Classeur Excel"
+    saulnier: "Paul Saulnier — Contribution initiale à la structuration et à la préparation du classeur Excel du Clausier Numérique Responsable V2. Le présent classeur reprend son modèle de colonnes, son classement par segment, sous-segment et phase, et son lexique catégorisé."
+    h_v2: "Clausier Numérique Responsable V2"
+    coordination: "Coordination : {editeurs}."
+    pilotage: "Pilotage : {pilotage}."
+    sep_pilotage: " ; "
+    h_remerciements: "Remerciements (texte du V2)"
+    h_licence: "Licence"
+    citer: "À citer : {attribution}"
+  pied: "&A — page &P / &N"
+  proprietes:
+    description: "Généré à partir du dépôt Markdown du clausier. Classeur fondé sur le travail de structuration de Paul Saulnier."
+    mots_cles: "numérique responsable; achats; clausier; RFI; RFP; CCAP; CCTP"

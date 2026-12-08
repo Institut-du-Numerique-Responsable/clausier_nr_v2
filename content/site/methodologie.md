@@ -17,12 +17,22 @@ les liens. Chaque clause indique sa section, son tableau et sa page dans le PDF 
 foi.
 
 Un contrôle compare chaque clause au V2, rubrique par rubrique, puis cherche son texte dans le
-PDF. Il vérifie aussi la reprise des textes hors tableaux. Résultat : 102 clauses sur 102
-identiques au V2.
+PDF. Il vérifie aussi la reprise des textes hors tableaux. Résultat de la reprise : 102
+clauses sur 102 identiques au V2. Depuis, deux clauses et un paragraphe ont été corrigés ;
+chacun garde la trace du texte du V2 dans son journal de modifications.
 
 Le classeur de préparation de Paul Saulnier a fourni le modèle de colonnes, le classement par
 segment, sous-segment et phase, et le lexique. L'audit liste les écarts entre ce classeur et
 le V2 ; le comité les arbitre, et le texte des clauses reste celui du V2 en attendant.
+
+## Version anglaise
+
+La version anglaise traduit et adapte le V2 pour un public international. Chaque texte
+anglais garde l'empreinte du texte français dont il est tiré : quand le français change, la
+traduction apparaît comme périmée jusqu'à sa mise à jour. Une référence propre à la France
+cède la place à son équivalent international, la référence française restant citée pour la
+France ; une note d'adaptation, sourcée, l'explique sous la clause. La version française
+fait foi.
 
 ## Évolutions
 

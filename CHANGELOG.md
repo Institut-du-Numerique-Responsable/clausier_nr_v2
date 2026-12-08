@@ -5,10 +5,52 @@ Ce fichier suit les versions du **contenu** du clausier. Format inspiré de
 
 ## Non publié
 
+Rien pour l'instant.
+
+## 2.1.0 (8 décembre 2026)
+
+### Ajouté
+
+- Version anglaise complète du clausier (102 clauses) : site sous `/en/`, PDF anglais
+  joint à la Release GitHub, classeur anglais dans l'espace membre de l'INR. Si une
+  traduction prend du retard sur le français, le site affiche la clause française avec un
+  bandeau ; le classeur et le PDF anglais ne se génèrent qu'avec une traduction complète.
+- Adaptation internationale : quand une clause cite une loi, une norme ou un dispositif
+  français, la version anglaise donne l'équivalent européen ou international et garde la
+  référence française en option pour la France. Une note d'adaptation sourcée l'explique.
+  La version française fait foi.
+- Glossaire de traduction (`data/en/glossaire-traduction.yml`) et rapport de traduction
+  (`docs/audit/rapport-traduction.md`).
+- Lexique : entrée IRN (Indice de Résilience Numérique, association aDRI).
+- Balises `hreflang` entre les pages françaises et anglaises.
+- Signalement des pages du site à Bing par IndexNow.
+- Pages mentions légales, accessibilité et cookies ; mesure d'audience Matomo.
+- Page « Références citées » (`/references/`, `/en/references/`) : une liste commune des
+  50 documents cités par le clausier, titres en français et en anglais, avec les clauses et
+  les pages qui les citent. Un test vérifie que toute adresse citée y figure.
+
 ### Modifié
 
 - Le classeur Excel est réservé aux adhérents de l'INR : il se télécharge depuis l'espace
   membre. Le site et les Releases GitHub ne le publient plus.
+- Redirections HTTPS et `www` actives sur le site.
+
+### Corrigé
+
+- MAT-Q-04 (smartphones et tablettes), niveau 1 : la note de l'indice de réparabilité
+  français (> 7/10) laisse place à la classe de réparabilité de l'étiquette énergie UE,
+  avec une note marquée d'un astérisque. L'arrêté du 26 juin 2025 a abrogé l'indice
+  français pour les smartphones. Le site et le classeur portent la correction ; le PDF du
+  V2 reste inchangé. Rapport d'intégrité : 100 clauses identiques au V2, 2 modifiées avec
+  leur journal.
+- DEV-Q-02, niveau 1 : « le standard interministériel en France » devient « publié par
+  l'Arcep et l'Arcom », les deux autorités qui gèrent le RGESN.
+- Segment 6 (IA), 6.2.1 : la définition attribuée à l'AI Act était une paraphrase. Le site
+  cite le texte officiel de l'article 3, point 1, du règlement (UE) 2024/1689, en français
+  et en anglais. Le contrôle d'intégrité accepte désormais un journal « modifications » dans
+  les pages et les segments.
+
+## 2.0.0 (19 octobre 2026)
 
 ### Ajouté
 

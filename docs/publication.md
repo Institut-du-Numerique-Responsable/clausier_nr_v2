@@ -16,6 +16,7 @@
 |---|---|
 | Consulter le clausier en ligne | `https://clausier.institutnr.org/` |
 | Télécharger le PDF | `https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/clausier-numerique-responsable-v2.pdf` |
+| Download the PDF (English) | `https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/sustainable-it-procurement-clause-book-v2.pdf` (à partir de la Release v2.1.0) |
 | Contribuer sur GitHub | `https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2` |
 
 Les adresses `releases/latest/download/…` existent dès la première Release (tag `v…`).

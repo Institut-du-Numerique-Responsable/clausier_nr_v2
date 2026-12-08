@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Tests des livrables : classeur Excel, site, cohérence des identifiants entre formats."""
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -30,7 +31,7 @@ BUDGET = {"html": 60_000, "css": 15_000, "js": 15_000, "json": 200_000}
 def setUpModule():
     build_excel.build(TMP / "clausier.xlsx", preselect=["COM-Q-13", "MAT-Q-02", "IA-Q-06"])
     build_site.EXCEL = TMP / "clausier.xlsx"
-    build_site.Site(TMP / "site").build()
+    build_site.build_all(TMP / "site")
 
 
 def tearDownModule():
@@ -88,6 +89,19 @@ class TestExcel(unittest.TestCase):
         autre = TMP / "bis.xlsx"
         build_excel.build(autre, preselect=["COM-Q-13", "MAT-Q-02", "IA-Q-06"])
         self.assertEqual(autre.read_bytes(), (TMP / "clausier.xlsx").read_bytes())
+
+    def test_valeurs_identiques_a_la_reference(self):
+        """Toutes les cellules du classeur français, feuille par feuille, face à une empreinte.
+
+        Un changement voulu se constate ici : CLAUSIER_MAJ_REFERENCE=1 puis relire le diff."""
+        import hashlib
+        ref = ROOT / "tests/donnees/reference-fr-excel.json"
+        emp = {ws.title: hashlib.sha256(json.dumps([[c.value for c in row] for row in ws.iter_rows()],
+                                                   ensure_ascii=False, default=str).encode()).hexdigest()
+               for ws in self.wb}
+        if os.environ.get("CLAUSIER_MAJ_REFERENCE") == "1":
+            ref.write_text(json.dumps(emp, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        self.assertEqual(emp, json.loads(ref.read_text(encoding="utf-8")))
 
     @unittest.skipUnless(shutil.which("soffice"), "LibreOffice absent")
     def test_recalcul_libreoffice(self):
@@ -170,7 +184,8 @@ class TestSite(unittest.TestCase):
     site = TMP / "site"
 
     def pages(self):
-        return sorted(self.site.rglob("*.html"))
+        """Pages françaises (le site anglais, dans en/, a ses tests : test_site_en.py)."""
+        return sorted(p for p in self.site.rglob("*.html") if not p.relative_to(self.site).as_posix().startswith("en/"))
 
     def test_classeur_reserve_aux_adherents(self):
         """Le site ne publie pas le classeur Excel : il renvoie vers l'espace membre."""
@@ -292,6 +307,78 @@ class TestSite(unittest.TestCase):
         self.assertIn("Institut du Numérique Responsable (INR) et French Tech Corporate Community", page)
         self.assertIn("<b>Paul Saulnier</b> — Contribution initiale à la structuration et à la "
                       "préparation du classeur\nExcel du Clausier Numérique Responsable V2", page)
+
+
+
+
+def texte_des_clauses(site):
+    """{ID: texte des rubriques, niveaux et notes de la fiche}, balises retirées."""
+    import html as _html
+    out = {}
+    for page in sorted((site / "clausier/clauses").glob("*/index.html")):
+        h = page.read_text(encoding="utf-8")
+        blocs = re.findall(r'<section class="(?:rubrique|niveau [^"]*) contenu">(.*?)</section>', h, re.S)
+        blocs += re.findall(r'<div class="footnotes">(.*?)</div>', h, re.S)
+        texte = _html.unescape(re.sub(r"<[^>]+>", " ", " ".join(blocs)))
+        out[page.parent.name] = re.sub(r"\s+", " ", texte).strip()
+    return out
+
+
+class TestNonRegressionFrancais(unittest.TestCase):
+    """Le site français peut évoluer (mise en page, libellés), pas le texte des clauses."""
+    REF = ROOT / "tests/donnees/reference-fr-clauses.json"
+
+    def test_texte_des_clauses_identique_a_la_reference(self):
+        ref = json.loads(self.REF.read_text(encoding="utf-8"))
+        self.assertEqual(texte_des_clauses(TMP / "site"), ref)
+
+    PAGES = {"index.html": "index.html", "clausier/index.html": "catalogue.html",
+             "clausier/clauses/COM-E-01/index.html": "fiche-COM-E-01.html",
+             "selection/index.html": "selection.html", "404.html": "404.html", "llms.txt": "llms.txt"}
+    DOSSIER = ROOT / "tests/donnees/reference-fr-pages"
+
+    def test_pages_de_reference_identiques(self):
+        """Pages entières du site français, empreinte des ressources neutralisée.
+
+        Un changement voulu du site français se constate ici : régénérer la référence avec
+        CLAUSIER_MAJ_REFERENCE=1 python -m unittest tests.test_livrables, puis relire le diff."""
+        maj = os.environ.get("CLAUSIER_MAJ_REFERENCE") == "1"
+        for src, nom in self.PAGES.items():
+            texte = re.sub(r"\?v=[0-9a-f]{10}", "?v=X", (TMP / "site" / src).read_text(encoding="utf-8"))
+            ref = self.DOSSIER / nom
+            if maj:
+                ref.parent.mkdir(parents=True, exist_ok=True)
+                ref.write_text(texte, encoding="utf-8")
+            self.assertEqual(texte, ref.read_text(encoding="utf-8"), src)
+
+    def test_404_liens_absolus(self):
+        """La 404 est servie à n'importe quelle profondeur : ses liens internes sont absolus."""
+        parser = Liens()
+        parser.feed((TMP / "site/404.html").read_text(encoding="utf-8"))
+        relatifs = [r for r in parser.refs
+                    if not urlparse(r).scheme and not r.startswith(("/", "#", "mailto:"))]
+        self.assertEqual(relatifs, [])
+
+
+class TestJavascript(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_libelles_sans_i18n_js_pas_de_undefined(self):
+        """Si assets/i18n.js ne charge pas, clausier.js n'affiche jamais « undefined »."""
+        script = r"""
+const fs=require("fs"),vm=require("vm");
+const etat={textContent:"init"};
+const btn={dataset:{id:"COM-E-01"},setAttribute(){},closest(){return null},addEventListener(){},querySelector(){return etat}};
+const ctx={window:{},localStorage:{getItem(){return '["COM-E-01"]'},setItem(){}},
+  document:{documentElement:{lang:"fr"},querySelectorAll(q){return q.startsWith("button.retenir")?[btn]:[]},
+  getElementById(){return null},querySelector(){return null},addEventListener(e,f){f()}},
+  location:{search:"",pathname:"/"},history:{replaceState(){}},URLSearchParams,fetch:()=>Promise.reject()};
+vm.createContext(ctx); vm.runInContext(fs.readFileSync(process.argv[1],"utf8"),ctx);
+process.stdout.write(String(etat.textContent));
+"""
+        out = subprocess.run(["node", "-e", script, str(ROOT / "site/assets/clausier.js")],
+                             capture_output=True, text=True, check=True).stdout
+        self.assertNotIn("undefined", out)
+        self.assertEqual(out, "init")   # le libellé produit par le serveur reste affiché
 
 
 if __name__ == "__main__":

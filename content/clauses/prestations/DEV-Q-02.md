@@ -20,6 +20,10 @@ source:
   - Questions
   - Niveau 1 (Must have)
   - Niveau 2 (Nice to have)
+modifications:
+- date: '2026-12-08'
+  description: "Niveau 1 : « qui est le standard interministériel en France » remplacé par « publié par l'Arcep et l'Arcom » : le RGESN est géré par l'Arcep et l'Arcom."
+  rubrique: "Niveau 1 (Must have)"
 excel_preparation:
   ligne: 84
   segment: Prestations
@@ -44,7 +48,7 @@ Le Prestataire s’engage à ce que les membres de l’équipe affectés à l’
 ## Niveau 1 (Must have)
 
 - Attestation de formation pour les profils clés de l'équipe (Product Owner, Designer UX/UI, Développeur Lead).
-- La formation doit explicitement couvrir le RGESN (Référentiel Général d'Écoconception de Services Numériques), qui est le standard interministériel en France.
+- La formation doit explicitement couvrir le RGESN (Référentiel Général d'Écoconception de Services Numériques), publié par l'Arcep et l'Arcom.
 
 ## Niveau 2 (Nice to have)
 

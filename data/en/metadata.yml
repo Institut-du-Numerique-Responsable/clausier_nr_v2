@@ -1,0 +1,16 @@
+# English metadata (translation of data/metadata.yml). Merged over the French file: only
+# the keys below change; configuration (links, repository, analytics, keys) stays French.
+traduction:
+  source_sha256: '7f6ffe4edf2c9360bee17479f8e6c07d41b56ea96010a7a8db6dcd69199ff401'
+  date: '2026-12-08'
+
+titre: "Sustainable IT Procurement Clause Book"
+date_source: "August 2026"
+pilotage:
+  - "Richard BURY, Director of the Sustainable IT programme, EDF Group"
+  - "Claire LARDIERE, Sustainable IT project manager, EDF SA"
+
+licence_contenu:
+  url: "https://creativecommons.org/licenses/by/4.0/deed.en"
+  mention: "Sustainable IT Procurement Clause Book, English translation and adaptation of the Clausier Numérique Responsable V2.1 © 2026 FTCC & INR, CC BY 4.0. The French version prevails."
+  attribution: "Sustainable IT Procurement Clause Book, English translation and adaptation of the Clausier Numérique Responsable V2.1, Institut du Numérique Responsable (INR) and French Tech Corporate Community (FTCC), licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.en"

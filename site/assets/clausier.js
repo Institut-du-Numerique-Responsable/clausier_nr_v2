@@ -3,6 +3,11 @@
 (function () {
   "use strict";
   var CLE = "clausier-nr-v2-selection";
+  /* Libellés de la langue de la page (assets/i18n.js, généré depuis data/i18n/). */
+  var I18N = window.CLAUSIER_I18N || {};
+  var T = I18N[document.documentElement.lang] || I18N.fr || {};
+  /* Libellé, ou texte de repli si assets/i18n.js n'a pas chargé (jamais « undefined »). */
+  function L(cle, repli) { return T[cle] != null ? T[cle] : (repli === undefined ? "" : repli); }
   var donnees = null;
 
   /* ---------- sélection (stockage local) ---------- */
@@ -29,7 +34,8 @@
   }
   function majBouton(b, retenue) {
     b.setAttribute("aria-pressed", retenue ? "true" : "false");
-    b.querySelector(".etat").textContent = retenue ? "Retenue" : "Retenir";
+    var etat = b.querySelector(".etat");
+    etat.textContent = L(retenue ? "retenue" : "retenir", etat.textContent);
     var ligne = b.closest(".ligne");
     if (ligne) { ligne.classList.toggle("retenue", retenue); }
   }
@@ -98,8 +104,8 @@
         if (ok) { n++; }
       });
       groupes.forEach(function (g) { g.hidden = !g.querySelector(".ligne:not([hidden])"); });
-      sortie.textContent = n === 0 ? "Aucune clause ne correspond. Élargissez les filtres ou modifiez la recherche."
-        : n + (n > 1 ? " clauses affichées" : " clause affichée") + (mots.length && !index ? " (recherche dans les intitulés, texte complet en cours de chargement)" : "");
+      sortie.textContent = n === 0 ? L("aucune")
+        : n + (n > 1 ? L("affichees") : L("affichee")) + (mots.length && !index ? L("chargement") : "");
       var p = new URLSearchParams();
       if (segs.length < form.querySelectorAll("input[name=segment]").length) { segs.forEach(function (s) { p.append("segment", s); }); }
       if (phases.length < 2) { phases.forEach(function (s) { p.append("phase", s); }); }
@@ -114,7 +120,7 @@
           index[c.id] = normaliser([c.id, c.titre].concat(c.rubriques.map(function (r) { return r[1]; })).join(" "));
         });
         appliquer();
-      }).catch(function () { sortie.textContent = "Texte complet indisponible : la recherche porte sur les intitulés."; });
+      }).catch(function () { sortie.textContent = L("indisponible"); });
     }
     form.addEventListener("change", appliquer);
     var minuterie = null;
@@ -156,7 +162,7 @@
       var cs = retenues(d);
       liste.textContent = "";
       actions.hidden = cs.length === 0;
-      etat.textContent = cs.length === 0 ? "" : cs.length + (cs.length > 1 ? " clauses retenues, dans l'ordre du clausier." : " clause retenue.");
+      etat.textContent = cs.length === 0 ? "" : cs.length + (cs.length > 1 ? L("retenues") : L("retenue_une"));
       document.getElementById("sel-vide").hidden = cs.length > 0;
       cs.forEach(function (c) {
         var art = el("article", "sel-clause");
@@ -177,7 +183,7 @@
         if (notes.length) {
           art.appendChild(el("p", "discret", notes.map(function (n) { return "[" + n + "] " + c.notes[n]; }).join("\n")));
         }
-        var b = el("button", "bouton second no-print", "Retirer de la sélection");
+        var b = el("button", "bouton second no-print", L("retirer"));
         b.type = "button";
         b.addEventListener("click", function () { basculer(c.id); afficher(d); });
         art.appendChild(b);
@@ -185,7 +191,7 @@
       });
     }
     function telecharger(nom, type, contenu) {
-      if (window._paq) { window._paq.push(["trackEvent", "Sélection", "Export", nom.split(".").pop()]); }
+      if (window._paq) { window._paq.push(["trackEvent", L("evenement"), "Export", nom.split(".").pop()]); }
       var url = URL.createObjectURL(new Blob([contenu], { type: type }));
       var a = el("a");
       a.href = url; a.download = nom;
@@ -193,7 +199,7 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     }
     function exportMarkdown(d) {
-      var out = ["# " + d.titre + " — sélection", "", "Source : " + d.source + ". " + d.licence, ""];
+      var out = ["# " + d.titre + L("selection"), "", L("source") + d.source + ". " + d.licence, ""];
       retenues(d).forEach(function (c) {
         out.push("## " + c.id + " — " + c.titre, "", "*" + c.segment + (c.sous_segment ? " / " + c.sous_segment : "") + ", " + c.phase + "*", "");
         c.rubriques.forEach(function (r) { out.push("### " + r[0], "", r[1], ""); });
@@ -203,7 +209,7 @@
       return out.join("\n");
     }
     function exportTexte(d) {
-      var out = [d.titre + " — sélection", "Source : " + d.source + ". " + d.licence, ""];
+      var out = [d.titre + L("selection"), L("source") + d.source + ". " + d.licence, ""];
       retenues(d).forEach(function (c) {
         out.push("=".repeat(70), c.id + " — " + c.titre, c.segment + (c.sous_segment ? " / " + c.sous_segment : "") + ", " + c.phase, "");
         c.rubriques.forEach(function (r) { out.push(r[0] + " :", texteBrut(r[1]), ""); });
@@ -214,7 +220,7 @@
     function exportCsv(d) {
       var champs = d.colonnes_csv;
       var esc = function (s) { return '"' + String(s || "").replace(/"/g, '""') + '"'; };
-      var lignes = [["ID", "Segment", "Sous segment", "Phase", "Critère"].concat(champs.map(function (c) { return c[1]; })).map(esc).join(";")];
+      var lignes = [L("csv_entetes", ["ID", "Segment", "", "Phase", ""]).concat(champs.map(function (c) { return c[1]; })).map(esc).join(";")];
       retenues(d).forEach(function (c) {
         var v = {};
         c.rubriques.forEach(function (r) { v[d.champs[r[0]]] = texteBrut(r[1]); });
@@ -224,13 +230,13 @@
     }
     charger(zone.dataset.donnees).then(function (d) {
       afficher(d);
-      document.getElementById("exp-md").addEventListener("click", function () { telecharger("clausier-nr-selection.md", "text/markdown;charset=utf-8", exportMarkdown(d)); });
-      document.getElementById("exp-csv").addEventListener("click", function () { telecharger("clausier-nr-selection.csv", "text/csv;charset=utf-8", exportCsv(d)); });
-      document.getElementById("exp-txt").addEventListener("click", function () { telecharger("clausier-nr-selection.txt", "text/plain;charset=utf-8", exportTexte(d)); });
+      document.getElementById("exp-md").addEventListener("click", function () { telecharger(L("fichier", "clausier") + ".md", "text/markdown;charset=utf-8", exportMarkdown(d)); });
+      document.getElementById("exp-csv").addEventListener("click", function () { telecharger(L("fichier", "clausier") + ".csv", "text/csv;charset=utf-8", exportCsv(d)); });
+      document.getElementById("exp-txt").addEventListener("click", function () { telecharger(L("fichier", "clausier") + ".txt", "text/plain;charset=utf-8", exportTexte(d)); });
       document.getElementById("exp-print").addEventListener("click", function () { window.print(); });
       document.getElementById("sel-vider").addEventListener("click", function () { ecrire([]); afficher(d); });
     }).catch(function () {
-      etat.textContent = "Le texte des clauses n'a pas pu être chargé. Rechargez la page.";
+      etat.textContent = L("erreur");
     });
   }
 
