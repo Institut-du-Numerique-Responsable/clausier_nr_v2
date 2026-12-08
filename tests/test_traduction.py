@@ -209,7 +209,26 @@ class TestValidationEn(unittest.TestCase):
             avec_note = next(c for c in clausier.load_clauses() if c.notes)
             b.ecrire_en(avec_note.id, corps="".join(
                 f"## {t}\n\nText.\n\n" for t in _titres_en(avec_note)))
-            self.assertTrue(any(avec_note.id in e and "note" in e for e in erreurs_en()))
+            self.assertTrue(any(avec_note.id in e and "appels de note" in e for e in erreurs_en()))
+
+    def test_note_adaptation_doit_etre_en_dernier(self):
+        with BacASable() as b:
+            dest = b.ecrire_en("COM-E-01", entete_sup="adaptation: true\n")
+            t = dest.read_text(encoding="utf-8")
+            dest.write_text(t.replace("## Deliverables", "## Adaptation note\n\nWhy.\n\n## Deliverables"),
+                            encoding="utf-8")
+            self.assertTrue(any("en dernier" in e for e in erreurs_en()))
+
+    def test_fichiers_illisibles_signales_sans_plantage(self):
+        with BacASable() as b:
+            b.ecrire_en("COM-E-01")
+            b.fr("COM-E-01").write_text("pas d'en-tête\n", encoding="utf-8")
+            page = clausier.CONTENT / "en/pages/approche.md"
+            page.parent.mkdir(parents=True)
+            page.write_text("sans en-tête\n", encoding="utf-8")
+            errs = erreurs_en()
+            self.assertTrue(any("COM-E-01" in e for e in errs))
+            self.assertTrue(any("approche" in e for e in errs))
 
     def test_entete_sans_empreinte_refuse(self):
         with BacASable() as b:
@@ -284,6 +303,37 @@ class TestOutilTraduction(unittest.TestCase):
             e = traduction.etat()
             self.assertNotIn("pages/approche", e["perimees"])
             self.assertNotIn("data/lexique.yml", e["perimees"])
+
+    def test_empreinte_ne_touche_que_le_bloc_traduction(self):
+        with BacASable():
+            yml = clausier.DATA / "en/references.yml"
+            yml.write_text("references:\n  - id: a\n    date: '2001-01-01'\n    note: 'source_sha256: z'\n"
+                           "traduction:\n  source_sha256: 'x'\n  date: '2020-01-01'\n", encoding="utf-8")
+            traduction.mettre_a_jour("data/references.yml")
+            texte = yml.read_text(encoding="utf-8")
+            self.assertIn("    date: '2001-01-01'", texte)
+            self.assertIn("note: 'source_sha256: z'", texte)
+            self.assertIn(f"  source_sha256: '{clausier.empreinte(clausier.DATA / 'references.yml')}'", texte)
+            self.assertNotIn("2020-01-01", texte)
+            self.assertEqual(clausier.etat_yaml("references.yml"), "traduite")
+
+    def test_empreinte_sans_bloc_refusee(self):
+        with BacASable():
+            page = clausier.CONTENT / "en/pages/approche.md"
+            page.parent.mkdir(parents=True)
+            page.write_text("---\ntitre: x\n---\n\nsource_sha256: y\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                traduction.mettre_a_jour("pages/approche")
+            self.assertIn("source_sha256: y", page.read_text(encoding="utf-8"))
+
+    def test_couverture_ignore_clause_non_publiee(self):
+        with BacASable() as b:
+            b.ecrire_en("COM-E-01")
+            src = b.fr("COM-E-01")
+            src.write_text(src.read_text(encoding="utf-8").replace("statut: validee", "statut: archivee"),
+                           encoding="utf-8")
+            self.assertEqual(traduction.etat()["couverture"], "0/101")
+            self.assertEqual(validate.couverture("en"), "0/101")
 
     def test_empreinte_cible_inconnue(self):
         with BacASable():

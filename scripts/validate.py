@@ -180,7 +180,11 @@ def check_traduction(lang):
         except Exception as exc:  # fichier illisible : on continue sur les autres
             e(str(exc))
             continue
-        fr = clausier.parse_clause(source)
+        try:
+            fr = clausier.parse_clause(source)
+        except Exception as exc:
+            e(f"clause française illisible ({_rel(source)}) : {exc}")
+            continue
         traduites.append(tr.meta["id"])
         if tr.meta["id"] != path.stem:
             e(f"l'identifiant de l'en-tête ({tr.meta['id']}) diffère du nom du fichier")
@@ -221,10 +225,15 @@ def check_traduction(lang):
             if not source.exists():
                 errors.append(f"{rel}: traduction sans page française (content/{kind}/{path.name})")
                 continue
-            meta, _ = clausier.load_page(path)
-            if not (meta.get("traduction") or {}).get("source_sha256"):
+            try:
+                meta, _ = clausier.load_page(path)
+                sha = ((meta or {}).get("traduction") or {}).get("source_sha256")
+            except Exception as exc:
+                errors.append(f"{rel}: {exc}")
+                continue
+            if not sha:
                 errors.append(f"{rel}: en-tête sans « traduction: source_sha256 »")
-            elif meta["traduction"]["source_sha256"] != clausier.empreinte(source):
+            elif sha != clausier.empreinte(source):
                 warnings.append(f"{rel}: traduction périmée (la page française a changé)")
 
     for name in YAML_TRADUITS:
@@ -232,6 +241,12 @@ def check_traduction(lang):
         if etat == "perimee":
             warnings.append(f"data/{lang}/{name}: traduction périmée ou sans empreinte")
     return traduites, errors, warnings
+
+
+def couverture(lang):
+    """« n/total » : clauses publiées servies dans la langue, sur le total des clauses publiées."""
+    clauses = clausier.published(clausier.load_clauses(lang=lang))
+    return f"{sum(1 for c in clauses if c.lang == lang)}/{len(clauses)}"
 
 
 def main():
@@ -248,8 +263,7 @@ def main():
         print(f"{len(clauses)} clauses lues ({dict(statuts)}), "
               f"{len(errors)} erreur(s), {len(warnings)} avertissement(s).")
     else:
-        total = len(clausier.published(clausier.load_clauses()))
-        print(f"{len(clauses)}/{total} clauses traduites ({args.lang}), "
+        print(f"{couverture(args.lang)} clauses traduites ({args.lang}), "
               f"{len(errors)} erreur(s), {len(warnings)} avertissement(s).")
     return 1 if errors else 0
 

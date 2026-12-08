@@ -19,11 +19,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import clausier  # noqa: E402
-from validate import TYPES_PAGES, YAML_TRADUITS  # noqa: E402
+from validate import TYPES_PAGES, YAML_TRADUITS, couverture  # noqa: E402
 
 RAPPORT = clausier.ROOT / "docs/audit/rapport-traduction.md"
-SHA_RE = re.compile(r"^(\s*source_sha256:\s*).*$", re.M)
-DATE_RE = re.compile(r"^(\s*date:\s*).*$", re.M)
+CLE_RE = re.compile(r"^([ \t]+)(source_sha256|date):.*$")
 
 
 def _textes(lang):
@@ -54,8 +53,7 @@ def etat(lang="en"):
             res["manquantes"].append(cible)
         elif e == "perimee":
             res["perimees"].append(cible)
-    traduites = sum(1 for c in clauses if c.lang == lang)
-    res["couverture"] = f"{traduites}/{len(clauses)}"
+    res["couverture"] = couverture(lang)
     return res
 
 
@@ -84,13 +82,31 @@ def mettre_a_jour(cible, lang="en"):
     tr, src = _fichiers(cible, lang)
     if not tr.exists():
         raise ValueError(f"aucune traduction pour {cible} : {tr}")
-    texte = tr.read_text(encoding="utf-8")
-    if not SHA_RE.search(texte):
-        raise ValueError(f"{tr} : pas de champ « traduction: source_sha256 »")
-    texte = SHA_RE.sub(lambda m: f"{m.group(1)}'{clausier.empreinte(src)}'", texte, count=1)
-    texte = DATE_RE.sub(lambda m: f"{m.group(1)}'{date.today().isoformat()}'", texte, count=1)
+    texte = _maj_bloc(tr.read_text(encoding="utf-8"), clausier.empreinte(src), date.today().isoformat())
+    if texte is None:
+        raise ValueError(f"{tr} : pas de bloc « traduction: » avec « source_sha256 »")
     tr.write_text(texte, encoding="utf-8")
     return tr
+
+
+def _maj_bloc(texte, sha, jour):
+    """Met à jour source_sha256 et date dans le seul bloc « traduction: » de premier niveau
+    (en-tête d'une page, racine d'un YAML). Renvoie None si le bloc ou l'empreinte manque."""
+    lignes = texte.split("\n")
+    try:
+        debut = next(i for i, ligne in enumerate(lignes) if ligne.rstrip() == "traduction:")
+    except StopIteration:
+        return None
+    vu_sha = False
+    for i in range(debut + 1, len(lignes)):
+        m = CLE_RE.match(lignes[i])
+        if not lignes[i].startswith((" ", "\t")):
+            break
+        if m:
+            valeur = sha if m.group(2) == "source_sha256" else jour
+            vu_sha = vu_sha or m.group(2) == "source_sha256"
+            lignes[i] = f"{m.group(1)}{m.group(2)}: '{valeur}'"
+    return "\n".join(lignes) if vu_sha else None
 
 
 def ecrire_rapport(out=RAPPORT, lang="en"):
