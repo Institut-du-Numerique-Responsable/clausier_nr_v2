@@ -47,7 +47,10 @@ avant publication.
   français, hors adaptation internationale documentée.
 - Une adaptation qui baisse le niveau d'exigence : l'équivalent international retenu doit
   viser le même résultat que la référence française.
-- Une régression des livrables français : URL du site, nom et contenu du classeur, tests.
+- Une régression des livrables français : URL du site cassées, texte des clauses modifié,
+  fonction perdue (filtres, sélection, exports, formules du classeur), tests en échec. Le site
+  et le classeur français peuvent évoluer (décision de l'utilisateur, 8 décembre 2026) : mise
+  en page, libellés, nouvelles fonctions communes aux deux langues.
 - Une traduction qui dérive en silence du français après une correction.
 - Un PDF anglais moins lisible ou moins accessible que le site.
 
@@ -223,7 +226,8 @@ Règles :
   en-têtes depuis `data/i18n/en.yml` (Overview, Catalogue, Selection, Selected clauses,
   Glossary, References, Credits) ; colonne supplémentaire « Adaptation note ».
 - Fichier : `dist/excel/Sustainable-IT-Procurement-Clause-Book-V2.xlsx`. Le classeur français
-  reste identique octet pour octet (test de non-régression).
+  peut évoluer (structure commune aux deux langues) ; il garde son nom de fichier, ses
+  feuilles et ses formules de sélection.
 - Espace membre : le mu-plugin sert un second fichier (paramètre `lang=en`, liste blanche de
   deux noms), avec un bouton anglais sur la page projet et la page Ressources INR.
 
@@ -255,10 +259,10 @@ Règles :
 
 ### 8. Tests
 
-- Non-régression : classeur français identique octet pour octet à celui de `main`. Site
-  français : chaque page comparée à celle de `main` après retrait des seuls ajouts prévus
-  (balises `hreflang`, lien de bascule de langue, entrées anglaises de `sitemap.xml`,
-  `robots.txt`, `llms.txt`). Toute autre différence fait échouer le test. Choix de Claude.
+- Non-régression française : mêmes URL (aucune page française disparue), texte des 102
+  clauses identique à celui de `main` dans le site, le `clauses.json` et le classeur,
+  formules de sélection du classeur fonctionnelles, tests existants verts. La mise en page
+  et les libellés peuvent changer. Choix de Claude.
 - Contenu : 102 clauses anglaises, rubriques alignées, aucune rubrique vide, aucun mot
   français résiduel détecté sur une liste de contrôle (« Titulaire », « marché »,
   « exigence »…), hors noms propres et notes.
@@ -277,6 +281,7 @@ Règles :
 - Publication au fil de l'eau ; une clause française modifiée devra être adaptée en anglais.
 - Critères propres à la France adaptés à l'international dans la version anglaise.
 - Le PDF français existant reste le PDF français : aucun PDF français généré.
+- Le site et le classeur français peuvent évoluer.
 
 ## Choix de Claude (à vérifier)
 
