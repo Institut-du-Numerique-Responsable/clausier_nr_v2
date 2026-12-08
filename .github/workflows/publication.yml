@@ -40,7 +40,7 @@ jobs:
           mkdir -p dist/release
           cp sources/originaux/clausier-numerique-responsable-v2.pdf dist/release/
           (cd dist && zip -qr release/clausier-numerique-responsable-site.zip site)
-      - name: PDF anglais (non bloquant : une traduction périmée n'empêche pas la Release française)
+      - name: PDF anglais, non bloquant (une traduction périmée n'empêche pas la Release française)
         continue-on-error: true
         run: python scripts/build_pdf.py --out dist/release/sustainable-it-procurement-clause-book-v2.pdf
       - uses: actions/upload-artifact@v7
