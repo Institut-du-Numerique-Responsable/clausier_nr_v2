@@ -530,7 +530,8 @@ class Site:
         self.pages()
         self.selection()
         self.donnees()
-        self.write("404.html", self.t("page_404.corps", r=self.prefixe), self.t("page_404.titre"))
+        # la 404 est servie à n'importe quelle profondeur : liens absolus
+        self.write("404.html", self.t("page_404.corps", r="/" + self.prefixe), self.t("page_404.titre"))
         self.robots_et_ia()
         (self.out / ".nojekyll").write_text("", encoding="utf-8")
         shutil.copy2(ROOT / "site/htaccess", self.out / ".htaccess")

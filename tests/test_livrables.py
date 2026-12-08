@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Tests des livrables : classeur Excel, site, cohérence des identifiants entre formats."""
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -294,8 +295,6 @@ class TestSite(unittest.TestCase):
                       "préparation du classeur\nExcel du Clausier Numérique Responsable V2", page)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 def texte_des_clauses(site):
@@ -318,3 +317,55 @@ class TestNonRegressionFrancais(unittest.TestCase):
     def test_texte_des_clauses_identique_a_la_reference(self):
         ref = json.loads(self.REF.read_text(encoding="utf-8"))
         self.assertEqual(texte_des_clauses(TMP / "site"), ref)
+
+    PAGES = {"index.html": "index.html", "clausier/index.html": "catalogue.html",
+             "clausier/clauses/COM-E-01/index.html": "fiche-COM-E-01.html",
+             "selection/index.html": "selection.html", "404.html": "404.html", "llms.txt": "llms.txt"}
+    DOSSIER = ROOT / "tests/donnees/reference-fr-pages"
+
+    def test_pages_de_reference_identiques(self):
+        """Pages entières du site français, empreinte des ressources neutralisée.
+
+        Un changement voulu du site français se constate ici : régénérer la référence avec
+        CLAUSIER_MAJ_REFERENCE=1 python -m unittest tests.test_livrables, puis relire le diff."""
+        maj = os.environ.get("CLAUSIER_MAJ_REFERENCE") == "1"
+        for src, nom in self.PAGES.items():
+            texte = re.sub(r"\?v=[0-9a-f]{10}", "?v=X", (TMP / "site" / src).read_text(encoding="utf-8"))
+            ref = self.DOSSIER / nom
+            if maj:
+                ref.parent.mkdir(parents=True, exist_ok=True)
+                ref.write_text(texte, encoding="utf-8")
+            self.assertEqual(texte, ref.read_text(encoding="utf-8"), src)
+
+    def test_404_liens_absolus(self):
+        """La 404 est servie à n'importe quelle profondeur : ses liens internes sont absolus."""
+        parser = Liens()
+        parser.feed((TMP / "site/404.html").read_text(encoding="utf-8"))
+        relatifs = [r for r in parser.refs
+                    if not urlparse(r).scheme and not r.startswith(("/", "#", "mailto:"))]
+        self.assertEqual(relatifs, [])
+
+
+class TestJavascript(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "node absent")
+    def test_libelles_sans_i18n_js_pas_de_undefined(self):
+        """Si assets/i18n.js ne charge pas, clausier.js n'affiche jamais « undefined »."""
+        script = r"""
+const fs=require("fs"),vm=require("vm");
+const etat={textContent:"init"};
+const btn={dataset:{id:"COM-E-01"},setAttribute(){},closest(){return null},addEventListener(){},querySelector(){return etat}};
+const ctx={window:{},localStorage:{getItem(){return '["COM-E-01"]'},setItem(){}},
+  document:{documentElement:{lang:"fr"},querySelectorAll(q){return q.startsWith("button.retenir")?[btn]:[]},
+  getElementById(){return null},querySelector(){return null},addEventListener(e,f){f()}},
+  location:{search:"",pathname:"/"},history:{replaceState(){}},URLSearchParams,fetch:()=>Promise.reject()};
+vm.createContext(ctx); vm.runInContext(fs.readFileSync(process.argv[1],"utf8"),ctx);
+process.stdout.write(String(etat.textContent));
+"""
+        out = subprocess.run(["node", "-e", script, str(ROOT / "site/assets/clausier.js")],
+                             capture_output=True, text=True, check=True).stdout
+        self.assertNotIn("undefined", out)
+        self.assertEqual(out, "init")   # le libellé produit par le serveur reste affiché
+
+
+if __name__ == "__main__":
+    unittest.main()

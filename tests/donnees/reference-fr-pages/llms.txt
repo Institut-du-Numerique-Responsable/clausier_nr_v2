@@ -1,0 +1,137 @@
+# Clausier Numérique Responsable V2.0
+
+> Clausier Numérique Responsable de l'INR et de la FTCC : 102 clauses types pour intégrer le numérique responsable dans les achats IT (RFI/RFP, CCAP/CCTP, contrats). Licence CC BY 4.0.
+
+Bibliothèque de clauses prérédigées : chaque organisation y prend ce qu'elle juge nécessaire et l'adapte à son contexte (consultation, RFI, RFP, cahier des charges, contrat). Chaque clause propose deux niveaux : Niveau 1 (Must have) et Niveau 2 (Nice to have).
+
+Licence : Creative Commons Attribution 4.0 International (CC BY 4.0). Citer : Clausier Numérique Responsable, Institut du Numérique Responsable (INR) et French Tech Corporate Community (FTCC), licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.fr
+
+## Documents
+
+- [Texte intégral de toutes les clauses (Markdown)](https://clausier.institutnr.org/llms-full.txt)
+- [Classeur Excel, réservé aux adhérents INR (espace membre)](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes)
+- [Document PDF V2, qui fait foi](https://clausier.institutnr.org/telechargements/clausier-numerique-responsable-v2.pdf)
+- [Données JSON](https://clausier.institutnr.org/donnees/clauses.json)
+- [Comment lire le clausier](https://clausier.institutnr.org/comment-lire/)
+- [Page officielle sur institutnr.org](https://institutnr.org/clausier-numerique-ecoresponsable)
+- [Sources sur GitHub](https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2)
+
+## 1. Exigences communes
+
+- [COM-Q-01 — Labels et démarches RSE appliquées aux activités numériques et IT](https://clausier.institutnr.org/clausier/clauses/COM-Q-01/): Questionnaire (RFI/RFP)
+- [COM-Q-02 — Labels et démarches Numérique responsable](https://clausier.institutnr.org/clausier/clauses/COM-Q-02/): Questionnaire (RFI/RFP)
+- [COM-Q-03 — Équité, Diversité et Inclusion](https://clausier.institutnr.org/clausier/clauses/COM-Q-03/): Questionnaire (RFI/RFP)
+- [COM-Q-04 — Devoir de Vigilance et Droits Fondamentaux](https://clausier.institutnr.org/clausier/clauses/COM-Q-04/): Questionnaire (RFI/RFP)
+- [COM-Q-05 — Souveraineté numérique](https://clausier.institutnr.org/clausier/clauses/COM-Q-05/): Questionnaire (RFI/RFP)
+- [COM-Q-06 — Transparence sur l’empreinte environnementale de l’entreprise](https://clausier.institutnr.org/clausier/clauses/COM-Q-06/): Questionnaire (RFI/RFP)
+- [COM-Q-07 — Objectifs globaux de réduction des émissions de gaz à effet de serre](https://clausier.institutnr.org/clausier/clauses/COM-Q-07/): Questionnaire (RFI/RFP)
+- [COM-Q-08 — Empreinte environnementale de la prestation](https://clausier.institutnr.org/clausier/clauses/COM-Q-08/): Questionnaire (RFI/RFP)
+- [COM-Q-09 — Formation Numérique Responsable](https://clausier.institutnr.org/clausier/clauses/COM-Q-09/): Questionnaire (RFI/RFP)
+- [COM-Q-10 — Déplacements professionnels de la prestation](https://clausier.institutnr.org/clausier/clauses/COM-Q-10/): Questionnaire (RFI/RFP)
+- [COM-Q-11 — Déplacement domicile / travail](https://clausier.institutnr.org/clausier/clauses/COM-Q-11/): Questionnaire (RFI/RFP)
+- [COM-Q-12 — Compensation CO2](https://clausier.institutnr.org/clausier/clauses/COM-Q-12/): Questionnaire (RFI/RFP)
+- [COM-Q-13 — Immunité Juridique et Souveraineté des Données](https://clausier.institutnr.org/clausier/clauses/COM-Q-13/): Questionnaire (RFI/RFP)
+- [COM-Q-14 — Localisation des données & traitements](https://clausier.institutnr.org/clausier/clauses/COM-Q-14/): Questionnaire (RFI/RFP)
+- [COM-Q-15 — Structure capitalistique](https://clausier.institutnr.org/clausier/clauses/COM-Q-15/): Questionnaire (RFI/RFP)
+- [COM-Q-16 — Justification et Frugalité du modèle d'IA](https://clausier.institutnr.org/clausier/clauses/COM-Q-16/): Questionnaire (RFI/RFP)
+- [COM-Q-17 — Éthique, biais et non-discrimination](https://clausier.institutnr.org/clausier/clauses/COM-Q-17/): Questionnaire (RFI/RFP)
+- [COM-E-01 — Le TITULAIRE doit avoir une démarche RSE](https://clausier.institutnr.org/clausier/clauses/COM-E-01/): Exigences (CCAP & CCTP)
+- [COM-E-02 — Clause de formation au Numérique Responsable](https://clausier.institutnr.org/clausier/clauses/COM-E-02/): Exigences (CCAP & CCTP)
+- [COM-E-03 — Le TITULAIRE doit mesurer l’empreinte carbone de la prestation effectuée et s’engager à la minimiser](https://clausier.institutnr.org/clausier/clauses/COM-E-03/): Exigences (CCAP & CCTP)
+- [COM-E-04 — Garantie de non-accès tiers](https://clausier.institutnr.org/clausier/clauses/COM-E-04/): Exigences (CCAP & CCTP)
+- [COM-E-05 — Trajectoire de résilience](https://clausier.institutnr.org/clausier/clauses/COM-E-05/): Exigences (CCAP & CCTP)
+- [COM-E-06 — Cartographie des flux](https://clausier.institutnr.org/clausier/clauses/COM-E-06/): Exigences (CCAP & CCTP)
+- [COM-E-07 — Clause de responsabilité sociale et éthique de l'IA](https://clausier.institutnr.org/clausier/clauses/COM-E-07/): Exigences (CCAP & CCTP)
+- [COM-E-08 — Maintien de la Frugalité](https://clausier.institutnr.org/clausier/clauses/COM-E-08/): Exigences (CCAP & CCTP)
+- [COM-E-09 — Stockage responsable](https://clausier.institutnr.org/clausier/clauses/COM-E-09/): Exigences (CCAP & CCTP)
+- [COM-E-10 — Pilotage de la Localisation](https://clausier.institutnr.org/clausier/clauses/COM-E-10/): Exigences (CCAP & CCTP)
+
+## 2. Matériels
+
+- [MAT-Q-01 — Écolabels/certification de produits](https://clausier.institutnr.org/clausier/clauses/MAT-Q-01/): Questionnaire (RFI/RFP)
+- [MAT-Q-02 — Écolabels/certification de produits](https://clausier.institutnr.org/clausier/clauses/MAT-Q-02/): Questionnaire (RFI/RFP)
+- [MAT-Q-03 — Écolabels/certification de produits](https://clausier.institutnr.org/clausier/clauses/MAT-Q-03/): Questionnaire (RFI/RFP)
+- [MAT-Q-04 — Écolabels/certification de produits](https://clausier.institutnr.org/clausier/clauses/MAT-Q-04/): Questionnaire (RFI/RFP)
+- [MAT-Q-05 — Écolabels/certification de produits](https://clausier.institutnr.org/clausier/clauses/MAT-Q-05/): Questionnaire (RFI/RFP)
+- [MAT-Q-06 — Écolabels/certification de produits](https://clausier.institutnr.org/clausier/clauses/MAT-Q-06/): Questionnaire (RFI/RFP)
+- [MAT-Q-07 — Performance énergétique - Efficacité énergétique](https://clausier.institutnr.org/clausier/clauses/MAT-Q-07/): Questionnaire (RFI/RFP)
+- [MAT-Q-08 — Logistique Durable](https://clausier.institutnr.org/clausier/clauses/MAT-Q-08/): Questionnaire (RFI/RFP)
+- [MAT-Q-09 — MCO & Réparabilité](https://clausier.institutnr.org/clausier/clauses/MAT-Q-09/): Questionnaire (RFI/RFP)
+- [MAT-Q-10 — MCO & Réparabilité](https://clausier.institutnr.org/clausier/clauses/MAT-Q-10/): Questionnaire (RFI/RFP)
+- [MAT-Q-11 — Économie circulaire](https://clausier.institutnr.org/clausier/clauses/MAT-Q-11/): Questionnaire (RFI/RFP)
+- [MAT-Q-12 — Emballages écoconçu](https://clausier.institutnr.org/clausier/clauses/MAT-Q-12/): Questionnaire (RFI/RFP)
+- [MAT-Q-13 — Conformité Santé (RoHS/REACH)](https://clausier.institutnr.org/clausier/clauses/MAT-Q-13/): Questionnaire (RFI/RFP)
+- [MAT-Q-14 — Santé (Ondes/DAS)](https://clausier.institutnr.org/clausier/clauses/MAT-Q-14/): Questionnaire (RFI/RFP)
+- [MAT-Q-15 — Inclusion (Logiciel)](https://clausier.institutnr.org/clausier/clauses/MAT-Q-15/): Questionnaire (RFI/RFP)
+- [MAT-Q-16 — Accessibilité (imprimantes multifonctions)](https://clausier.institutnr.org/clausier/clauses/MAT-Q-16/): Questionnaire (RFI/RFP)
+- [MAT-Q-17 — Impact Social (ESS)](https://clausier.institutnr.org/clausier/clauses/MAT-Q-17/): Questionnaire (RFI/RFP)
+- [MAT-E-01 — Écoconception & Labels](https://clausier.institutnr.org/clausier/clauses/MAT-E-01/): Exigences (CCAP & CCTP)
+- [MAT-E-02 — Bilan Carbone (ACV)](https://clausier.institutnr.org/clausier/clauses/MAT-E-02/): Exigences (CCAP & CCTP)
+- [MAT-E-03 — Performance Énergétique](https://clausier.institutnr.org/clausier/clauses/MAT-E-03/): Exigences (CCAP & CCTP)
+- [MAT-E-04 — Indice de Réparabilité](https://clausier.institutnr.org/clausier/clauses/MAT-E-04/): Exigences (CCAP & CCTP)
+- [MAT-E-05 — Fin de vie & Réemploi](https://clausier.institutnr.org/clausier/clauses/MAT-E-05/): Exigences (CCAP & CCTP)
+- [MAT-E-06 — Substances Dangereuses (REACH/RoHS)](https://clausier.institutnr.org/clausier/clauses/MAT-E-06/): Exigences (CCAP & CCTP)
+- [MAT-E-07 — Seconde vie (Réemploi)](https://clausier.institutnr.org/clausier/clauses/MAT-E-07/): Exigences (CCAP & CCTP)
+
+## 3. Services cloud
+
+- [CLD-Q-01 — PUE](https://clausier.institutnr.org/clausier/clauses/CLD-Q-01/): Questionnaire (RFI/RFP)
+- [CLD-Q-02 — WUE](https://clausier.institutnr.org/clausier/clauses/CLD-Q-02/): Questionnaire (RFI/RFP)
+- [CLD-Q-03 — CUE](https://clausier.institutnr.org/clausier/clauses/CLD-Q-03/): Questionnaire (RFI/RFP)
+- [CLD-Q-04 — Transparence & Souveraineté](https://clausier.institutnr.org/clausier/clauses/CLD-Q-04/): Questionnaire (RFI/RFP)
+- [CLD-Q-05 — Impact Social & Économie Circulaire](https://clausier.institutnr.org/clausier/clauses/CLD-Q-05/): Questionnaire (RFI/RFP)
+- [CLD-Q-06 — Réversibilité](https://clausier.institutnr.org/clausier/clauses/CLD-Q-06/): Questionnaire (RFI/RFP)
+- [CLD-Q-07 — Souveraineté du Support](https://clausier.institutnr.org/clausier/clauses/CLD-Q-07/): Questionnaire (RFI/RFP)
+- [CLD-Q-08 — Management de Efficacité énergétique](https://clausier.institutnr.org/clausier/clauses/CLD-Q-08/): Questionnaire (RFI/RFP)
+- [CLD-Q-09 — Gestion du cycle de vie](https://clausier.institutnr.org/clausier/clauses/CLD-Q-09/): Questionnaire (RFI/RFP)
+- [CLD-Q-10 — Progrès et Innovation](https://clausier.institutnr.org/clausier/clauses/CLD-Q-10/): Questionnaire (RFI/RFP)
+- [CLD-Q-11 — Écoconception](https://clausier.institutnr.org/clausier/clauses/CLD-Q-11/): Questionnaire (RFI/RFP)
+- [CLD-Q-12 — Cycle de Vie des Données](https://clausier.institutnr.org/clausier/clauses/CLD-Q-12/): Questionnaire (RFI/RFP)
+- [CLD-Q-13 — Transparence](https://clausier.institutnr.org/clausier/clauses/CLD-Q-13/): Questionnaire (RFI/RFP)
+- [CLD-Q-14 — Accessibilité](https://clausier.institutnr.org/clausier/clauses/CLD-Q-14/): Questionnaire (RFI/RFP)
+- [CLD-Q-15 — Droit à la déconnexion](https://clausier.institutnr.org/clausier/clauses/CLD-Q-15/): Questionnaire (RFI/RFP)
+- [CLD-E-01 — Dashboard de Performance Carbone](https://clausier.institutnr.org/clausier/clauses/CLD-E-01/): Exigences (CCAP & CCTP)
+- [CLD-E-02 — Souveraineté et Localisation](https://clausier.institutnr.org/clausier/clauses/CLD-E-02/): Exigences (CCAP & CCTP)
+- [CLD-E-03 — Réversibilité et Autonomie](https://clausier.institutnr.org/clausier/clauses/CLD-E-03/): Exigences (CCAP & CCTP)
+
+## 4. Logiciels
+
+- [LOG-Q-01 — Écoconception Logicielle](https://clausier.institutnr.org/clausier/clauses/LOG-Q-01/): Questionnaire (RFI/RFP)
+- [LOG-Q-02 — Accessibilité numérique](https://clausier.institutnr.org/clausier/clauses/LOG-Q-02/): Questionnaire (RFI/RFP)
+- [LOG-Q-03 — Droit à la déconnexion](https://clausier.institutnr.org/clausier/clauses/LOG-Q-03/): Questionnaire (RFI/RFP)
+- [LOG-Q-04 — Obsolescence & Inclusion](https://clausier.institutnr.org/clausier/clauses/LOG-Q-04/): Questionnaire (RFI/RFP)
+- [LOG-Q-05 — Gestion des Mises à jour](https://clausier.institutnr.org/clausier/clauses/LOG-Q-05/): Questionnaire (RFI/RFP)
+- [LOG-Q-06 — Standards Ouverts & Interopérabilité](https://clausier.institutnr.org/clausier/clauses/LOG-Q-06/): Questionnaire (RFI/RFP)
+- [LOG-E-01 — Mesure de l'Empreinte Carbone](https://clausier.institutnr.org/clausier/clauses/LOG-E-01/): Exigences (CCAP & CCTP)
+- [LOG-E-02 — Stratégie d'écointégration](https://clausier.institutnr.org/clausier/clauses/LOG-E-02/): Exigences (CCAP & CCTP)
+- [LOG-E-03 — Lutte contre l'Obsolescence](https://clausier.institutnr.org/clausier/clauses/LOG-E-03/): Exigences (CCAP & CCTP)
+- [LOG-E-04 — Accessibilité Numérique](https://clausier.institutnr.org/clausier/clauses/LOG-E-04/): Exigences (CCAP & CCTP)
+- [LOG-E-05 — Droit à la Déconnexion](https://clausier.institutnr.org/clausier/clauses/LOG-E-05/): Exigences (CCAP & CCTP)
+
+## 5. Prestations
+
+- [DEV-Q-01 — Accessibilité Numérique](https://clausier.institutnr.org/clausier/clauses/DEV-Q-01/): Questionnaire (RFI/RFP)
+- [DEV-Q-02 — Écoconception](https://clausier.institutnr.org/clausier/clauses/DEV-Q-02/): Questionnaire (RFI/RFP)
+- [DEV-E-01 — Le TITULAIRE doit piloter l’écoconception des services numériques](https://clausier.institutnr.org/clausier/clauses/DEV-E-01/): Exigences (CCAP & CCTP)
+- [DEV-E-02 — Le TITULAIRE doit garantir la comptabilité du SERVICE sur des matériels anciens](https://clausier.institutnr.org/clausier/clauses/DEV-E-02/): Exigences (CCAP & CCTP)
+- [DEV-E-03 — Engagement Social et Inclusion](https://clausier.institutnr.org/clausier/clauses/DEV-E-03/): Exigences (CCAP & CCTP)
+- [DEV-E-04 — Accessibilité Numérique](https://clausier.institutnr.org/clausier/clauses/DEV-E-04/): Exigences (CCAP & CCTP)
+- [DEV-E-05 — Accessibilité Numérique](https://clausier.institutnr.org/clausier/clauses/DEV-E-05/): Exigences (CCAP & CCTP)
+- [DEV-E-06 — Inclusion (compatibilité terminaux anciens / faible connectivité)](https://clausier.institutnr.org/clausier/clauses/DEV-E-06/): Exigences (CCAP & CCTP)
+- [INF-Q-01 — Amélioration continue de la prestation fournie](https://clausier.institutnr.org/clausier/clauses/INF-Q-01/): Questionnaire (RFI/RFP)
+- [INF-Q-02 — Infogérance à distance](https://clausier.institutnr.org/clausier/clauses/INF-Q-02/): Questionnaire (RFI/RFP)
+- [INF-Q-03 — Infogérance à distance](https://clausier.institutnr.org/clausier/clauses/INF-Q-03/): Questionnaire (RFI/RFP)
+- [INF-Q-04 — Optimisation durable de la Supply Chain](https://clausier.institutnr.org/clausier/clauses/INF-Q-04/): Questionnaire (RFI/RFP)
+- [INF-Q-05 — Réparation des matériels](https://clausier.institutnr.org/clausier/clauses/INF-Q-05/): Questionnaire (RFI/RFP)
+
+## 6. IA
+
+- [IA-Q-01 — Mesure de l'Empreinte Carbone](https://clausier.institutnr.org/clausier/clauses/IA-Q-01/): Questionnaire (RFI/RFP)
+- [IA-Q-02 — Efficience & Frugalité Numérique](https://clausier.institutnr.org/clausier/clauses/IA-Q-02/): Questionnaire (RFI/RFP)
+- [IA-Q-03 — Localisation & Intensité Carbone](https://clausier.institutnr.org/clausier/clauses/IA-Q-03/): Questionnaire (RFI/RFP)
+- [IA-Q-04 — Empreinte Environnementale](https://clausier.institutnr.org/clausier/clauses/IA-Q-04/): Questionnaire (RFI/RFP)
+- [IA-Q-05 — Gouvernance des Données](https://clausier.institutnr.org/clausier/clauses/IA-Q-05/): Questionnaire (RFI/RFP)
+- [IA-Q-06 — Sobriété du Modèle](https://clausier.institutnr.org/clausier/clauses/IA-Q-06/): Questionnaire (RFI/RFP)
+- [IA-Q-07 — Empreinte environnementale](https://clausier.institutnr.org/clausier/clauses/IA-Q-07/): Questionnaire (RFI/RFP)
+- [IA-Q-08 — Efficacité énergétique](https://clausier.institutnr.org/clausier/clauses/IA-Q-08/): Questionnaire (RFI/RFP)
+- [IA-Q-09 — Écoconception matérielle](https://clausier.institutnr.org/clausier/clauses/IA-Q-09/): Questionnaire (RFI/RFP)
