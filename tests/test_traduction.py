@@ -70,10 +70,28 @@ class TestChargeur(unittest.TestCase):
             self.assertEqual((c.lang, c.etat), ("fr", "non_traduite"))
             self.assertIn("exigences", c.par_champ)
 
-    def test_clause_perimee(self):
+    def test_clause_perimee_apres_correction_du_francais(self):
         with BacASable() as b:
-            b.ecrire_en("COM-E-01", empreinte_ok=False)
+            b.ecrire_en("COM-E-01")
+            self.assertEqual(clause(clausier.load_clauses(lang="en"), "COM-E-01").etat, "traduite")
+            src = b.fr("COM-E-01")
+            src.write_text(src.read_text(encoding="utf-8").replace("démarche RSE", "démarche RSE formalisée", 1),
+                           encoding="utf-8")
             self.assertEqual(clause(clausier.load_clauses(lang="en"), "COM-E-01").etat, "perimee")
+
+    def test_titre_absent_garde_le_titre_francais(self):
+        with BacASable() as b:
+            b.ecrire_en("COM-E-01").write_text(
+                b.ecrire_en("COM-E-01").read_text(encoding="utf-8").replace("titre: An English title\n", ""),
+                encoding="utf-8")
+            self.assertEqual(clause(clausier.load_clauses(lang="en"), "COM-E-01")["titre"],
+                             "Le TITULAIRE doit avoir une démarche RSE")
+
+    def test_langue_inconnue_refusee(self):
+        with self.assertRaises(ValueError):
+            clausier.load_clauses(lang="de")
+        with self.assertRaises(ValueError):
+            clausier.load_page_lang("pages", "approche", "de")
 
     def test_ordre_et_nombre_identiques(self):
         with BacASable() as b:

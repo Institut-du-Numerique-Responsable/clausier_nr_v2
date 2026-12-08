@@ -132,14 +132,20 @@ def _traduire(fr, lang):
                       lang="fr", etat="non_traduite")
     tr = parse_clause(path)
     meta = dict(fr.meta)
-    meta["titre"] = tr.meta.get("titre")
+    meta["titre"] = tr.meta.get("titre") or fr.meta.get("titre")
     meta["adaptation"] = bool(tr.meta.get("adaptation", False))
     meta["traduction"] = tr.meta.get("traduction")
     return Clause(path, meta, tr.titre_corps, tr.rubriques, tr.notes, lang=lang,
                   etat=_etat_traduction(tr.meta, fr.path), source_fr=fr.path)
 
 
+def _langue(lang):
+    if lang not in LANGUES:
+        raise ValueError(f"langue inconnue : {lang!r} (attendu : {', '.join(LANGUES)})")
+
+
 def load_clauses(include_archived=True, lang="fr"):
+    _langue(lang)
     clauses = [parse_clause(p) for p in sorted((CONTENT / "clauses").rglob("*.md"))]
     if lang != "fr":
         clauses = [_traduire(c, lang) for c in clauses]
@@ -162,6 +168,7 @@ def load_page_lang(kind, name, lang="fr"):
 
     kind : « pages », « segments » ou « site ».
     """
+    _langue(lang)
     fr = CONTENT / kind / f"{name}.md"
     if lang == "fr":
         return (*load_page(fr), "fr")
