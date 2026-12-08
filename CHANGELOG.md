@@ -5,17 +5,45 @@ Ce fichier suit les versions du **contenu** du clausier. Format inspiré de
 
 ## Non publié
 
-### Corrigé
+Rien pour l'instant.
 
-- MAT-Q-04 (smartphones et tablettes), niveau 1 : la note de l'indice de réparabilité
-  français (> 7/10) laisse place à la classe de réparabilité de l'étiquette énergie UE,
-  avec une note marquée d'un astérisque. L'arrêté du 26 juin 2025 a abrogé l'indice
-  français pour les smartphones. Le PDF du V2 reste inchangé.
+## 2.1.0 (en préparation)
+
+Publication prévue à la fin de la traduction anglaise.
+
+### Ajouté
+
+- Version anglaise du clausier : site sous `/en/`, classeur Excel et PDF anglais. Le site
+  publie les clauses au fil de la traduction ; une clause non traduite reste en français,
+  signalée par un bandeau. Le classeur et le PDF anglais ne se génèrent qu'une fois la
+  traduction complète.
+- Adaptation internationale : quand une clause cite une loi, une norme ou un dispositif
+  français, la version anglaise donne l'équivalent européen ou international et garde la
+  référence française en option pour la France. Une note d'adaptation sourcée l'explique.
+  La version française fait foi.
+- Glossaire de traduction (`data/en/glossaire-traduction.yml`) et rapport de traduction
+  (`docs/audit/rapport-traduction.md`).
+- Lexique : entrée IRN (Indice de Résilience Numérique, association aDRI).
+- Balises `hreflang` entre les pages françaises et anglaises.
+- Signalement des pages du site à Bing par IndexNow.
+- Pages mentions légales, accessibilité et cookies ; mesure d'audience Matomo.
 
 ### Modifié
 
 - Le classeur Excel est réservé aux adhérents de l'INR : il se télécharge depuis l'espace
   membre. Le site et les Releases GitHub ne le publient plus.
+- Redirections HTTPS et `www` actives sur le site.
+
+### Corrigé
+
+- MAT-Q-04 (smartphones et tablettes), niveau 1 : la note de l'indice de réparabilité
+  français (> 7/10) laisse place à la classe de réparabilité de l'étiquette énergie UE,
+  avec une note marquée d'un astérisque. L'arrêté du 26 juin 2025 a abrogé l'indice
+  français pour les smartphones. Le site et le classeur portent la correction ; le PDF du
+  V2 reste inchangé. Rapport d'intégrité : 101 clauses identiques au V2, 1 modifiée avec
+  son journal.
+
+## 2.0.0 (19 octobre 2026)
 
 ### Ajouté
 
