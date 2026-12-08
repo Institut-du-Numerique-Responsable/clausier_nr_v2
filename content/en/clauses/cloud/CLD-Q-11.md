@@ -17,6 +17,7 @@ Number of RGESN rules or other international framework
 
 The Contractor undertakes to design, develop and operate the digital services covered by the Contract in accordance with the principles of digital sufficiency.
 This commitment is based on:
+
 - ***Compliance with frameworks***: priority application of the ***RGESN*** (French general policy framework for the ecodesign of digital services) or, failing that, of ***GR491***.
 - **Continuity of the approach**: for managed services, the Contractor must demonstrate that the ecodesign choices are maintained and optimised throughout the operating phase (corrective maintenance and enhancements).
 

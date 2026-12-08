@@ -200,6 +200,11 @@ def check_traduction(lang):
         for t, md in tr.rubriques:
             if not md:
                 e(f"rubrique vide : « ## {t} »")
+            lignes = md.splitlines()
+            for avant, ligne in zip(lignes, lignes[1:]):
+                if re.match(r"[-*] ", ligne) and avant.strip() and not re.match(r"\s*([-*] |\d+\. )", avant):
+                    e(f"« ## {t} » : liste sans ligne vide après « {avant.strip()[:40]} » (puces affichées en texte)")
+                    break
         attendu = [champ_fr.get(t) for t, _ in fr.rubriques]
         obtenu = [champ_en.get(t) for t in titres if t != titre_note]
         if obtenu != attendu:

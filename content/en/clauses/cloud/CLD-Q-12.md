@@ -16,6 +16,7 @@ traduction:
 ## Questions
 
 The Contractor undertakes to integrate the principles of data sufficiency from the design phase of the SOLUTION.
+
 - **Life cycle**: for each category of data processed, the Contractor must define a limited retention period and a mechanism for automatic purging or compressed archiving at end of life.
 - **Volume optimisation**: the Contractor provides the Customer with features and administration tools to monitor and actively reduce the volumes of data stored (deduplication, compression, assisted deletion).
 

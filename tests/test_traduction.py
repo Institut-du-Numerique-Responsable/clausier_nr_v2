@@ -316,6 +316,15 @@ class TestValidationEn(unittest.TestCase):
                             encoding="utf-8")
             self.assertTrue(any("COM-E-01" in e and "source" in e for e in erreurs_en()))
 
+    def test_liste_collee_au_paragraphe_refusee(self):
+        """Sans ligne vide avant une liste, Python-Markdown affiche les puces en texte."""
+        with BacASable() as b:
+            dest = b.ecrire_en("COM-E-01")
+            t = dest.read_text(encoding="utf-8")
+            dest.write_text(t.replace("## Deliverables\n\n", "## Deliverables\n\nIntro:\n- item\n\n", 1),
+                            encoding="utf-8")
+            self.assertTrue(any("COM-E-01" in e and "ligne vide" in e for e in erreurs_en()))
+
     def test_note_adaptation_doit_etre_en_dernier(self):
         with BacASable() as b:
             dest = b.ecrire_en("COM-E-01", entete_sup="adaptation: true\n")
