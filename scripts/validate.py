@@ -225,6 +225,11 @@ def check_traduction(lang):
         if appels != set(fr.notes) or set(tr.notes) != set(fr.notes):
             e(f"appels de note {sorted(appels)} ou notes {sorted(tr.notes)} différents du français "
               f"{sorted(fr.notes)}")
+        dates_fr = [m["date"] for m in fr.meta.get("modifications") or []]
+        dates_tr = [m["date"] for m in tr.meta.get("modifications") or []]
+        if dates_tr and dates_tr != dates_fr:
+            e(f"modifications : dates {dates_tr} différentes du journal français {dates_fr} "
+              "(même nombre d'entrées, même ordre)")
         if tr.meta["traduction"]["source_sha256"] != clausier.empreinte(source):
             warnings.append(f"{rel}: traduction périmée (la clause française a changé)")
 

@@ -283,6 +283,23 @@ class TestPasDeDoublon(unittest.TestCase):
                 self.assertIn('<p class="chapo" lang="fr">', h, p)
 
 
+class TestJournal(unittest.TestCase):
+    """Rubrique « Changes since V2 » des fiches anglaises."""
+
+    def test_journal_francais_marque_sur_page_anglaise(self):
+        # bac à sable : MAT-Q-04 n'a pas de traduction, son journal reste en français
+        src = (SITE / "en/clausier/clauses/MAT-Q-04/index.html").read_text(encoding="utf-8")
+        trace = re.search(r'<aside class="trace".*?</aside>', src, re.S).group(0)
+        self.assertIn('<li lang="fr">2026-12-08 : Niveau 1', trace)
+
+    def test_journal_non_traduit_marque_en_francais(self):
+        fr = [{"date": "2026-12-08", "description": "Niveau 1 corrigé."}]
+        self.assertIn('<li lang="fr">2026-12-08 : Niveau 1 corrigé.</li>', build_site.journal_html(fr, None, "en"))
+        self.assertEqual(build_site.journal_html(fr, None, "fr"), "<li>2026-12-08 : Niveau 1 corrigé.</li>")
+        en = [{"date": "2026-12-08", "description": "Level 1 corrected."}]
+        self.assertEqual(build_site.journal_html(fr, en, "en"), "<li>2026-12-08: Level 1 corrected.</li>")
+
+
 class TestCommun(unittest.TestCase):
     @unittest.skipUnless(BASE, "URL du site inconnue")
     def test_sitemap_deux_langues(self):
