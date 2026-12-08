@@ -510,6 +510,42 @@ class Site:
         self.write("versions/", f'<div class="texte contenu"><h1>{pg["versions"]}</h1>{self.bloc(e_chg, md(chg))}</div>',
                    pg["versions"], etat=e_chg)
 
+    def references(self):
+        """Liste commune des références citées (data/references-citees.yml), titres dans la langue."""
+        import references
+        pg = self.i18n["pages"]
+        donnees, cites = references.charger(), references.liens_cites()
+        pages = {"enjeux-et-objectifs": ("a-propos/", pg["a_propos"]), "approche": ("a-propos/", pg["a_propos"]),
+                 "sources-documentaires": ("sources/", pg["sources"]), "sources": ("sources/", pg["sources"]),
+                 "comment-lire": ("comment-lire/", pg["comment_lire"]), "lexique": ("lexique/", pg["lexique"])}
+        segs = {s["slug"]: s["libelle"] for s in self.segs["segments"]}
+
+        def lien(nom):
+            if re.fullmatch(r"[A-Z]+-[QE]-\d+", nom):
+                return f'<a href="../clausier/clauses/{nom}/">{nom}</a>'
+            if nom in segs:
+                return f'<a href="../clausier/segments/{nom}/">{esc(segs[nom])}</a>'
+            if nom in pages:
+                return f'<a href="../{pages[nom][0]}">{esc(pages[nom][1])}</a>'
+            return esc(pg["references_document_v2"])
+
+        cle = "titre_fr" if self.lang == "fr" else "titre_en"
+        blocs = []
+        for cat in donnees["categories"]:
+            items = []
+            for r in sorted((r for r in donnees["references"] if r["categorie"] == cat["id"]),
+                            key=lambda r: r[cle].lower()):
+                cits = references.citations(r, cites)
+                noms = sorted({n for _, n in cits}, key=lambda n: (not re.fullmatch(r"[A-Z]+-[QE]-\d+", n), n))
+                liens = ", ".join(dict.fromkeys(lien(n) for n in noms))
+                note = (f' ({esc(pg["references_note_en"])})'
+                        if self.lang == "fr" and not any(lg == "fr" for lg, _ in cits) else "")
+                items.append(f'<li><a href="{esc(r["url"])}">{esc(r[cle])}</a>'
+                             f'<br><span class="discret">{esc(pg["references_cite"])} {liens}{note}</span></li>')
+            blocs.append(f'<h2>{esc(cat[self.lang])}</h2><ul class="references">{"".join(items)}</ul>')
+        self.write("references/", f'<div class="texte contenu"><h1>{pg["references"]}</h1>'
+                   f'{pg["references_intro"]}{"".join(blocs)}</div>', pg["references"])
+
     def selection(self):
         body = "\n" + self.t("selection.corps", membres=self.meta["liens"]["espace_membre_classeur"]) + "\n"
         self.write("selection/", body, self.t("selection.titre"), actif="selection/")
@@ -593,6 +629,7 @@ class Site:
         for s in self.segs["segments"]:
             self.segment(s)
         self.pages()
+        self.references()
         self.selection()
         self.donnees()
         # la 404 est servie à n'importe quelle profondeur : liens absolus

@@ -56,7 +56,7 @@ gabarit:
     free to reuse and modify, with attribution. <a href="{r}credits/#reutiliser">How to cite</a></p>
     <p>Suggestions: <a href="mailto:{contact}">{contact}</a></p></div>
     <div><p><a href="{r}comment-lire/">How to read the clause book</a></p><p><a href="{r}lexique/">Glossary</a></p>
-    <p><a href="{r}sources/">Reference documents</a></p><p><a href="{r}methodologie/">Methodology</a></p>
+    <p><a href="{r}sources/">Reference documents</a></p><p><a href="{r}references/">Cited references</a></p><p><a href="{r}methodologie/">Methodology</a></p>
     <p><a href="{r}versions/">Version history</a></p></div>
     <div><p><a href="{r}credits/">Credits</a></p><p><a href="{r}mentions-legales/">Legal notice</a></p>
     <p><a href="{r}accessibilite/">Accessibility: not compliant</a></p>
@@ -163,6 +163,11 @@ pages:
   lexique: "Glossary"
   credits: "Credits"
   versions: "Version history"
+  references: "Cited references"
+  references_intro: "<p>Documents cited by the clause book, in its clauses, its pages and the adaptation notes of the English version. The same list appears on the French website, with the titles in French.</p>"
+  references_cite: "Cited in:"
+  references_note_en: "adaptation note of the English version"
+  references_document_v2: "V2 document"
   credits_corps: |-
     <h2>Sustainable IT Procurement Clause Book V2</h2>
     <p>Coordination: French Tech Corporate Community (FTCC) and Institut du Numérique Responsable (INR).</p>

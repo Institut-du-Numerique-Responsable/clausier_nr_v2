@@ -49,7 +49,7 @@ gabarit:
     réutilisation et modification libres, en citant la source. <a href="{r}credits/#reutiliser">Comment citer</a></p>
     <p>Propositions : <a href="mailto:{contact}">{contact}</a></p></div>
     <div><p><a href="{r}comment-lire/">Comment lire le clausier</a></p><p><a href="{r}lexique/">Lexique</a></p>
-    <p><a href="{r}sources/">Sources documentaires</a></p><p><a href="{r}methodologie/">Méthodologie</a></p>
+    <p><a href="{r}sources/">Sources documentaires</a></p><p><a href="{r}references/">Références citées</a></p><p><a href="{r}methodologie/">Méthodologie</a></p>
     <p><a href="{r}versions/">Historique des versions</a></p></div>
     <div><p><a href="{r}credits/">Crédits</a></p><p><a href="{r}mentions-legales/">Mentions légales</a></p>
     <p><a href="{r}accessibilite/">Accessibilité : non conforme</a></p>
@@ -157,6 +157,11 @@ pages:
   lexique: "Lexique"
   credits: "Crédits"
   versions: "Historique des versions"
+  references: "Références citées"
+  references_intro: "<p>Documents cités par le clausier, dans ses clauses, ses pages et les notes d'adaptation de la version anglaise. La même liste figure sur le site anglais, avec les titres en anglais.</p>"
+  references_cite: "Cité dans :"
+  references_note_en: "note d'adaptation de la version anglaise"
+  references_document_v2: "document V2"
   credits_corps: |-
     <h2>Clausier Numérique Responsable V2</h2>
     <p>Coordination : French Tech Corporate Community (FTCC) et Institut du Numérique Responsable (INR).</p>

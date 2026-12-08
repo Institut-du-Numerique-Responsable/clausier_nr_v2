@@ -27,6 +27,9 @@ Publication prévue à la fin de la traduction anglaise.
 - Balises `hreflang` entre les pages françaises et anglaises.
 - Signalement des pages du site à Bing par IndexNow.
 - Pages mentions légales, accessibilité et cookies ; mesure d'audience Matomo.
+- Page « Références citées » (`/references/`, `/en/references/`) : une liste commune des
+  50 documents cités par le clausier, titres en français et en anglais, avec les clauses et
+  les pages qui les citent. Un test vérifie que toute adresse citée y figure.
 
 ### Modifié
 

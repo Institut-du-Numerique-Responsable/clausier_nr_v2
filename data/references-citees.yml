@@ -1,0 +1,328 @@
+# Références citées par le clausier : liste commune aux sites français et anglais.
+# Titres en français et en anglais ; adresses telles qu'elles figurent dans le contenu.
+# Les citations (clauses, pages) sont calculées par scripts/references.py, par lien ou par
+# « motifs » (nom cité sans lien, expressions régulières) ; tests/test_references.py
+# vérifie que chaque adresse citée figure ici et que chaque référence est citée.
+
+categories:
+  - id: reglementation
+    fr: "Législation et réglementation"
+    en: "Legislation and regulation"
+  - id: normes
+    fr: "Normes et référentiels"
+    en: "Standards and frameworks"
+  - id: labels
+    fr: "Labels, certifications et méthodes"
+    en: "Labels, certifications and methods"
+  - id: guides
+    fr: "Guides et publications publiques"
+    en: "Guides and public publications"
+  - id: etudes
+    fr: "Études et données"
+    en: "Studies and data"
+  - id: organisations
+    fr: "Organisations"
+    en: "Organisations"
+
+references:
+  # Législation et réglementation
+  - id: directive-2014-24
+    categorie: reglementation
+    titre_fr: "Directive 2014/24/UE sur la passation des marchés publics"
+    titre_en: "Directive 2014/24/EU on public procurement"
+    url: "https://eur-lex.europa.eu/eli/dir/2014/24/2024-01-01/eng"
+    motifs: ['2014/24']
+  - id: directive-2016-2102
+    categorie: reglementation
+    titre_fr: "Directive (UE) 2016/2102 relative à l'accessibilité des sites internet et des applications mobiles des organismes du secteur public"
+    titre_en: "Directive (EU) 2016/2102 on the accessibility of the websites and mobile applications of public sector bodies"
+    url: "https://eur-lex.europa.eu/eli/dir/2016/2102"
+    motifs: ['2016/2102']
+  - id: eaa-2019-882
+    categorie: reglementation
+    titre_fr: "Directive (UE) 2019/882 relative aux exigences en matière d'accessibilité applicables aux produits et services (acte européen sur l'accessibilité)"
+    titre_en: "Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act)"
+    url: "https://eur-lex.europa.eu/eli/dir/2019/882/oj"
+    motifs: ['European Accessibility Act', '\bEAA\b']
+  - id: directive-2023-970
+    categorie: reglementation
+    titre_fr: "Directive (UE) 2023/970 sur la transparence des rémunérations"
+    titre_en: "Directive (EU) 2023/970 on pay transparency"
+    url: "https://eur-lex.europa.eu/eli/dir/2023/970/oj/eng"
+    motifs: ['2023/970']
+  - id: rgpd
+    categorie: reglementation
+    titre_fr: "Règlement (UE) 2016/679 sur la protection des données (RGPD)"
+    titre_en: "Regulation (EU) 2016/679 on data protection (GDPR)"
+    url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    motifs: ['\bRGPD\b', '\bGDPR\b']
+  - id: delegue-2023-1669
+    categorie: reglementation
+    titre_fr: "Règlement délégué (UE) 2023/1669 sur l'étiquetage énergétique des smartphones et tablettes"
+    titre_en: "Delegated Regulation (EU) 2023/1669 on the energy labelling of smartphones and tablets"
+    url: "https://eur-lex.europa.eu/eli/reg_del/2023/1669/oj"
+    motifs: ['2023/1669']
+  - id: espr-2024-1781
+    categorie: reglementation
+    titre_fr: "Règlement (UE) 2024/1781 établissant un cadre pour l'écoconception de produits durables (ESPR)"
+    titre_en: "Regulation (EU) 2024/1781 establishing a framework for the ecodesign of sustainable products (ESPR)"
+    url: "https://eur-lex.europa.eu/eli/reg/2024/1781"
+    motifs: ['2024/1781', '\bESPR\b']
+  - id: ai-act
+    categorie: reglementation
+    titre_fr: "Règlement (UE) 2024/1689 sur l'intelligence artificielle (AI Act)"
+    titre_en: "Regulation (EU) 2024/1689 on artificial intelligence (AI Act)"
+    url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+    motifs: ['AI Act', 'Art\. 53']
+  - id: cs3d
+    categorie: reglementation
+    titre_fr: "Devoir de vigilance des entreprises en matière de durabilité (CS3D), Commission européenne"
+    titre_en: "Corporate sustainability due diligence (CS3D), European Commission"
+    url: "https://commission.europa.eu/business-economy-euro/doing-business-eu/corporate-sustainability-due-diligence_en"
+    motifs: ['\bCS3D\b', '\bCSDDD\b']
+  - id: csrd-portail-rse
+    categorie: reglementation
+    titre_fr: "Rapport de durabilité, directive CSRD (Portail RSE du gouvernement français)"
+    titre_en: "Sustainability report, CSRD (French government CSR portal)"
+    url: "https://portail-rse.beta.gouv.fr/reglementations/rapport-durabilite-csrd"
+    motifs: ['\bCSRD\b']
+  - id: glossaire-eee
+    categorie: reglementation
+    titre_fr: "Glossaire EUR-Lex : Espace économique européen (EEE)"
+    titre_en: "EUR-Lex glossary: European Economic Area (EEA)"
+    url: "https://eur-lex.europa.eu/EN/legal-content/glossary/european-economic-area-eea.html"
+    motifs: ['\bEEE\b', '\bEEA\b']
+  - id: arrete-2025-06-26
+    categorie: reglementation
+    titre_fr: "Arrêté du 26 juin 2025, indice de réparabilité des smartphones (Légifrance)"
+    titre_en: "French order of 26 June 2025, repairability index of smartphones (Légifrance)"
+    url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051849718"
+    motifs: ['(?i)arrêté du 26 juin 2025', '(?i)order of 26 June 2025']
+  - id: ccag-tic-2021
+    categorie: reglementation
+    titre_fr: "Arrêté du 30 mars 2021 portant approbation du cahier des clauses administratives générales des marchés publics de techniques de l'information et de la communication (CCAG-TIC)"
+    titre_en: "French order of 30 March 2021 approving the general administrative terms for public ICT contracts (CCAG-TIC)"
+    url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000043310689"
+    motifs: ['\bCCAG\b']
+
+  # Normes et référentiels
+  - id: wcag21
+    categorie: normes
+    titre_fr: "Règles pour l'accessibilité des contenus web (WCAG) 2.1, W3C"
+    titre_en: "Web Content Accessibility Guidelines (WCAG) 2.1, W3C"
+    url: "https://www.w3.org/TR/WCAG21/"
+    motifs: ['\bWCAG\b']
+  - id: en-301-549
+    categorie: normes
+    titre_fr: "EN 301 549 V3.2.1, exigences d'accessibilité des produits et services TIC (ETSI)"
+    titre_en: "EN 301 549 V3.2.1, accessibility requirements for ICT products and services (ETSI)"
+    url: "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf"
+    motifs: ['EN 301 549']
+  - id: en-301-549-v4
+    categorie: normes
+    titre_fr: "Publication de la norme EN 301 549 V4.1.1 (National Disability Authority, Irlande)"
+    titre_en: "EN 301 549 V4.1.1 published (National Disability Authority, Ireland)"
+    url: "https://nda.ie/news/en301549-published"
+  - id: rgaa
+    categorie: normes
+    titre_fr: "RGAA, référentiel général d'amélioration de l'accessibilité"
+    titre_en: "RGAA, French general accessibility improvement framework"
+    url: "https://accessibilite.numerique.gouv.fr/"
+    motifs: ['\bRGAA\b']
+  - id: rgaa-declaration
+    categorie: normes
+    titre_fr: "Déclaration d'accessibilité : obligations (RGAA)"
+    titre_en: "Accessibility statement: obligations (RGAA)"
+    url: "https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/"
+  - id: rgesn
+    categorie: normes
+    titre_fr: "RGESN, référentiel général d'écoconception de services numériques (2024, Arcep et Arcom, version anglaise)"
+    titre_en: "RGESN, general policy framework for the ecodesign of digital services (2024, Arcep and Arcom)"
+    url: "https://www.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf"
+    motifs: ['\bRGESN\b']
+  - id: wsg
+    categorie: normes
+    titre_fr: "Web Sustainability Guidelines (WSG), W3C"
+    titre_en: "Web Sustainability Guidelines (WSG), W3C"
+    url: "https://www.w3.org/TR/web-sustainability-guidelines/"
+    motifs: ['Web Sustainability Guidelines', '\bWSG\b']
+  - id: gr491
+    categorie: normes
+    titre_fr: "GR491, guide de référence de conception responsable de services numériques (INR)"
+    titre_en: "GR491, reference guide for the responsible design of digital services (INR)"
+    url: "https://gr491.isit-europe.org/"
+    motifs: ['GR491']
+  - id: en-45554
+    categorie: normes
+    titre_fr: "EN 45554:2020, méthodes générales d'évaluation de l'aptitude à la réparation, au réemploi et à la mise à niveau des produits liés à l'énergie"
+    titre_en: "EN 45554:2020, general methods for the assessment of the ability to repair, reuse and upgrade energy-related products"
+    url: "https://knowledge.bsigroup.com/products/general-methods-for-the-assessment-of-the-ability-to-repair-reuse-and-upgrade-energy-related-products"
+    motifs: ['45554']
+  - id: ghg-protocol
+    categorie: normes
+    titre_fr: "GHG Protocol, norme de comptabilité et de déclaration des entreprises"
+    titre_en: "GHG Protocol Corporate Accounting and Reporting Standard"
+    url: "https://ghgprotocol.org/corporate-standard"
+    motifs: ['GHG Protocol']
+  - id: iso-14064-1
+    categorie: normes
+    titre_fr: "ISO 14064-1:2018, gaz à effet de serre : quantification et déclaration des émissions au niveau des organismes"
+    titre_en: "ISO 14064-1:2018, greenhouse gases: quantification and reporting of emissions at the organisation level"
+    url: "https://www.iso.org/standard/66453.html"
+    motifs: ['14064']
+  - id: iso-30415
+    categorie: normes
+    titre_fr: "ISO 30415:2021, management des ressources humaines : diversité et inclusion"
+    titre_en: "ISO 30415:2021, human resource management: diversity and inclusion"
+    url: "https://www.iso.org/standard/71164.html"
+    motifs: ['30415']
+  - id: iso-iec-42001
+    categorie: normes
+    titre_fr: "ISO/IEC 42001, système de management de l'intelligence artificielle"
+    titre_en: "ISO/IEC 42001, artificial intelligence management system"
+    url: "https://www.iso.org/standard/81230.html"
+    motifs: ['42001']
+  - id: iso-iec-21031
+    categorie: normes
+    titre_fr: "ISO/IEC 21031:2024, spécification de l'intensité carbone des logiciels (SCI)"
+    titre_en: "ISO/IEC 21031:2024, Software Carbon Intensity (SCI) specification"
+    url: "https://www.iso.org/standard/86612.html"
+    motifs: ['21031']
+  - id: afnor-spec-2314
+    categorie: normes
+    titre_fr: "AFNOR Spec 2314, IA frugale : mesurer et réduire l'impact environnemental de l'IA"
+    titre_en: "AFNOR Spec 2314, frugal AI: measuring and reducing the environmental impact of AI"
+    url: "https://www.afnor.org/en/news/referential-for-measuring-and-reducing-environmental-impact-of-ia"
+    motifs: ['AFNOR Spec']
+  - id: secnumcloud
+    categorie: normes
+    titre_fr: "SecNumCloud, qualification des fournisseurs de services cloud (ANSSI)"
+    titre_en: "SecNumCloud, qualification of cloud service providers (ANSSI, France)"
+    url: "https://cyber.gouv.fr/secnumcloud-pour-les-fournisseurs-de-services-cloud"
+    motifs: ['SecNumCloud']
+  - id: bsi-c5
+    categorie: normes
+    titre_fr: "Catalogue de critères C5 pour le cloud (BSI, Allemagne)"
+    titre_en: "C5 cloud criteria catalogue (BSI, Germany)"
+    url: "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Cloud-Computing/Kriterienkatalog-C5/kriterienkatalog-c5.html"
+    motifs: ['\bC5\b']
+
+  # Labels, certifications et méthodes
+  - id: energy-star
+    categorie: labels
+    titre_fr: "Energy Star : obtention du label pour un produit"
+    titre_en: "Energy Star: how a product earns the label"
+    url: "https://www.energystar.gov/products/how-product-earns-energy-star-label"
+    motifs: ['Energy Star', 'ENERGY STAR']
+  - id: epeat
+    categorie: labels
+    titre_fr: "EPEAT, registre d'écolabel des produits électroniques"
+    titre_en: "EPEAT, ecolabel registry for electronic products"
+    url: "https://www.epeat.net/"
+    motifs: ['\bEPEAT\b']
+  - id: tco-certified
+    categorie: labels
+    titre_fr: "TCO Certified, recherche de produits certifiés"
+    titre_en: "TCO Certified, product finder"
+    url: "https://tcocertified.com/product-finder/"
+    variantes: ["https://tcocertified.com/fr/product-finder/"]
+    motifs: ['\bTCO\b']
+  - id: blauer-engel
+    categorie: labels
+    titre_fr: "Ange bleu (Blauer Engel) : imprimantes et appareils multifonctions"
+    titre_en: "Blue Angel (Blauer Engel): printers and multifunction devices"
+    url: "https://www.blauer-engel.de/en/productworld/printers-and-multifunction-devices"
+    motifs: ['Blauer Engel', 'Ange [Bb]leu', 'Blue Angel']
+  - id: label-nr
+    categorie: labels
+    titre_fr: "Label Numérique Responsable (INR)"
+    titre_en: "Sustainable IT label (INR)"
+    url: "https://label-nr.fr/en/"
+    motifs: ['Label Numérique Responsable', 'Label NR\b']
+  - id: afnor-label-rse
+    categorie: labels
+    titre_fr: "Label Engagé RSE (AFNOR)"
+    titre_en: "Engagé RSE CSR label (AFNOR)"
+    url: "https://www.afnor.org/en/news/corporate-social-responsibility/csr-label/"
+  - id: certification-nr
+    categorie: labels
+    titre_fr: "Certification Numérique Responsable (INR, isit-europe.org)"
+    titre_en: "Sustainable IT certification (INR, isit-europe.org)"
+    url: "https://isit-europe.org/"
+    motifs: ['Certification Numérique Responsable', 'Certification NR\b']
+  - id: bilan-carbone
+    categorie: labels
+    titre_fr: "Méthode Bilan Carbone, Association pour la transition bas carbone (ABC)"
+    titre_en: "Bilan Carbone method, Association pour la transition Bas Carbone (ABC)"
+    url: "https://abc-transitionbascarbone.fr/"
+    motifs: ['Bilan Carbone']
+  - id: adri-irn
+    categorie: labels
+    titre_fr: "Indice de résilience numérique (IRN), association aDRI (projet prospectif)"
+    titre_en: "Digital resilience index (IRN), aDRI association (prospective project)"
+    url: "https://digitalresilienceinitiative.org/"
+    motifs: ['\bIRN\b']
+
+  # Guides et publications publiques
+  - id: guide-achats-numeriques-responsables-2021
+    categorie: guides
+    titre_fr: "Guide des achats numériques responsables (version bêta, avril 2021), gouvernement français"
+    titre_en: "Guide to sustainable IT procurement (beta version, April 2021), French government"
+    url: "https://ecoresponsable.numerique.gouv.fr/docs/2021/guide-achats-numeriques-responsables-version-beta-avril-2021.pdf"
+    variantes: ["https://ecoresponsable.numerique.gouv.fr/docs/2021/guide-achats-numeriques-responsables-"]
+  - id: cigref-cct-cloud-paas-2024
+    categorie: guides
+    titre_fr: "Cahier des clauses techniques : achat de services cloud public PaaS dans un environnement de confiance (CIGREF, mars 2024)"
+    titre_en: "Technical specifications booklet for purchasing public PaaS cloud services in a trusted environment (CIGREF, March 2024)"
+    url: "https://www.cigref.fr/technical-specifications-booklet-tsb-to-be-integrated-in-a-request-for-proposal-for-trusted-cloud-solutions"
+    variantes: ["https://www.cigref.fr/technical-specifications-booklet-tsb-to-be-integrated-in-a-request-for-"]
+  - id: fiche-achat-responsable-ia
+    categorie: guides
+    titre_fr: "Fiche achat responsable de solutions d'IA (Mission interministérielle numérique responsable)"
+    titre_en: "Sustainable procurement fact sheet for AI solutions (French Interministerial Mission for Sustainable IT)"
+    url: "https://ecoresponsable.numerique.gouv.fr/actualites/fiche-HA-IA/"
+  - id: anct-communs-numeriques-marche-public
+    categorie: guides
+    titre_fr: "Comment sécuriser le recours à des communs numériques dans le cadre d'un marché public ? (ANCT)"
+    titre_en: "How to secure the use of digital commons in a public contract (French National Agency for Territorial Cohesion, ANCT)"
+    url: "https://labo.societenumerique.gouv.fr/fr/articles/comment-s%C3%A9curiser-le-recours-%C3%A0-des-communs-num%C3%A9riques-dans-le-cadre-dun-march%C3%A9-public/#3-3-anticiper-la-gestion-des-connaissances-anterieures"
+    variantes: ["https://labo.societenumerique.gouv.fr/fr/articles/comment-sécuriser-le-recours-à-des-communs-numériques-dans-le-cadre-dun-marché-public/#3-3-anticiper-la-gestion-des-connaissances-anterieures"]
+  - id: guide-achat-public-informatique-pi
+    categorie: guides
+    titre_fr: "Guide de l'achat public : achats informatiques et propriété intellectuelle (ministère de l'Économie)"
+    titre_en: "Public procurement guide: IT purchasing and intellectual property (French Ministry of the Economy)"
+    url: "https://www.economie.gouv.fr/files/files/directions_services/dae/doc/Guide_PII_web.pdf"
+  - id: indice-reparabilite
+    categorie: guides
+    titre_fr: "Tout savoir sur l'indice de réparabilité (ministère de l'Économie)"
+    titre_en: "All about the repairability index (French Ministry of the Economy)"
+    url: "https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/tout-savoir-sur-lindice-de-reparabilite"
+    motifs: ['indice de réparabilité', 'repairability index']
+  - id: indice-durabilite
+    categorie: guides
+    titre_fr: "L'indice de durabilité (ministère de la Transition écologique)"
+    titre_en: "The durability index (French Ministry of Ecological Transition)"
+    url: "https://www.ecologie.gouv.fr/politiques-publiques/indice-durabilite"
+    motifs: ['indice de durabilité', 'durability index']
+
+  # Études et données
+  - id: arcep-empreinte
+    categorie: etudes
+    titre_fr: "L'empreinte environnementale du numérique (Arcep)"
+    titre_en: "The environmental footprint of digital technology (Arcep)"
+    url: "https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/lempreinte-environnementale-du-numerique.html#%3A~%3Atext%3DL%27impact%20des%20réseaux%20de%2Cempreinte%20carbone%20nationale%5B4%5D"
+  - id: shift-numerique-5g-2021
+    categorie: etudes
+    titre_fr: "Note d'analyse : numérique et 5G (The Shift Project, mars 2021)"
+    titre_en: "Analysis note: digital technology and 5G (The Shift Project, March 2021)"
+    url: "https://theshiftproject.org/wp-content/uploads/2021/03/Note-danalyse_Numerique-et-5G_30-mars-2021.pdf"
+  - id: iea-electricity-2024
+    categorie: etudes
+    titre_fr: "Electricity 2024, résumé (Agence internationale de l'énergie)"
+    titre_en: "Electricity 2024, executive summary (International Energy Agency)"
+    url: "https://www.iea.org/reports/electricity-2024/executive-summary"
+  - id: institut-nr
+    categorie: organisations
+    titre_fr: "Institut du Numérique Responsable (INR)"
+    titre_en: "Institut du Numérique Responsable (INR)"
+    url: "https://institutnr.org/"

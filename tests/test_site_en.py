@@ -297,6 +297,22 @@ class TestCommun(unittest.TestCase):
         self.assertIn("llms-full.txt", lire("en/llms.txt"))
         self.assertIn("### COM-E-01 — The CONTRACTOR must have a CSR approach", lire("en/llms-full.txt"))
 
+    def test_page_references_commune(self):
+        """Même liste sur /references/ et /en/references/ : titre dans la langue, adresse, citations."""
+        import html as h
+        import references
+        refs = references.charger()["references"]
+        fr, en = lire("references/index.html"), lire("en/references/index.html")
+        for r in refs:
+            self.assertIn(h.escape(r["url"]), fr, r["id"])
+            self.assertIn(h.escape(r["url"]), en, r["id"])
+            self.assertIn(h.escape(r["titre_fr"]), fr, r["id"])
+            self.assertIn(h.escape(r["titre_en"]), en, r["id"])
+        self.assertIn('href="../clausier/clauses/MAT-Q-01/"', fr)
+        self.assertIn('href="../clausier/clauses/MAT-Q-01/"', en)
+        self.assertIn('references/"', lire("index.html"))     # lien du pied de page
+        self.assertIn('references/"', lire("en/index.html"))
+
     def test_libelles_en_couvrent_fr(self):
         """Chaque libellé français a son équivalent anglais, avec les mêmes paramètres {…}."""
         fr = clausier.load_yaml("i18n/fr.yml")
