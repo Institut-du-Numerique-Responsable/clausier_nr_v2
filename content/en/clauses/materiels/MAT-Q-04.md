@@ -3,7 +3,7 @@ id: MAT-Q-04
 titre: "Product ecolabels/certification"
 adaptation: true
 traduction:
-  source_sha256: '4bca24ae87a949362d1bdfa12fcad9f3d6cc4aaaffa9c597dab4741cbaf46244'
+  source_sha256: '9b1d1b8ad923fd231b5bc93391351286e122a499ea3f20b5cd4bf378c4214899'
   date: '2026-12-08'
 ---
 
@@ -22,7 +22,9 @@ Smartphones / Tablets
 
 ## Level 1 (Must have)
 
-*EPEAT (base level) or repairability score > 7/10 (French repairability index) or equivalent, e.g. EU repairability class on the energy label*
+*EPEAT (base level) or EU energy label repairability class disclosed or equivalent*\*
+
+\* Since 20 June 2025, smartphones and tablets sold in the EU have shown a repairability class from A to E on the energy label (Delegated Regulation (EU) 2023/1669). The French repairability index, scored out of 10 (threshold of 7/10 in V2), was repealed for smartphones by the order of 26 June 2025.
 
 ## Level 2 (Nice to have)
 
@@ -32,4 +34,4 @@ Smartphones / Tablets
 
 ## Adaptation note
 
-The repairability score out of 10 is the French repairability index (indice de réparabilité); the French text already allows an equivalent. In France, an order of 26 June 2025 repealed the repairability index for smartphones (https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051849718), and smartphones no longer appear among the products that must display it (https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/tout-savoir-sur-lindice-de-reparabilite, August 2026). Since 20 June 2025, smartphones and slate tablets placed on the EU market show a repairability class from A to E on the energy label (Delegated Regulation (EU) 2023/1669, https://eur-lex.europa.eu/eli/reg_del/2023/1669/oj). No official correspondence exists between the French score and the EU classes: the equivalence is left to the Buyer.
+The French version was corrected on 8 December 2026: the V2 required a French repairability index score above 7/10, an index that no longer applies to smartphones in France (order of 26 June 2025, https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051849718). Both versions now refer to the EU repairability class (https://eur-lex.europa.eu/eli/reg_del/2023/1669/oj), without a threshold.

@@ -5,6 +5,13 @@ Ce fichier suit les versions du **contenu** du clausier. Format inspiré de
 
 ## Non publié
 
+### Corrigé
+
+- MAT-Q-04 (smartphones et tablettes), niveau 1 : la note de l'indice de réparabilité
+  français (> 7/10) laisse place à la classe de réparabilité de l'étiquette énergie UE,
+  avec une note marquée d'un astérisque. L'arrêté du 26 juin 2025 a abrogé l'indice
+  français pour les smartphones. Le PDF du V2 reste inchangé.
+
 ### Modifié
 
 - Le classeur Excel est réservé aux adhérents de l'INR : il se télécharge depuis l'espace

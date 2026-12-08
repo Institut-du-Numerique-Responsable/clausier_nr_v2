@@ -59,7 +59,9 @@ class TestContenu(unittest.TestCase):
             self.skipTest(str(exc))
         self.assertEqual(check_integrity.main(), 0)
         rapport = (ROOT / "docs/audit/rapport-integrite.md").read_text(encoding="utf-8")
-        self.assertIn("| Clauses identiques au V2, rubrique par rubrique | 102 |", rapport)
+        # MAT-Q-04 corrigée le 2026-12-08 (indice de réparabilité abrogé pour les smartphones)
+        self.assertIn("| Clauses identiques au V2, rubrique par rubrique | 101 |", rapport)
+        self.assertIn("| Clauses modifiées avec journal de modifications | 1 |", rapport)
 
 
 if __name__ == "__main__":
