@@ -5,7 +5,7 @@ Généré par `python scripts/traduction.py etat`. Ne pas modifier à la main.
 | Indicateur | Valeur |
 |---|---|
 | Clauses traduites | 0/102 |
-| Textes manquants (clauses, pages, données) | 125 |
+| Textes manquants (clauses, pages, données) | 121 |
 | Traductions périmées | 0 |
 | Clauses adaptées à l'international | 0 |
 
@@ -145,7 +145,3 @@ Aucune.
 - site/mentions-legales
 - site/methodologie
 - site/mode-emploi
-- data/lexique.yml
-- data/segments.yml
-- data/references.yml
-- data/metadata.yml

@@ -91,12 +91,26 @@ def _etat_traduction(meta, source):
     return "traduite" if sha == empreinte(source) else "perimee"
 
 
+def fusion(base, dessus):
+    """Fusion récursive des dictionnaires : dessus l'emporte ; listes et valeurs remplacées."""
+    if not isinstance(base, dict) or not isinstance(dessus, dict):
+        return dessus
+    out = dict(base)
+    for k, v in dessus.items():
+        out[k] = fusion(base.get(k), v) if k in base else v
+    return out
+
+
 def load_yaml(name, lang="fr"):
-    """data/<lang>/<name> s'il existe pour une langue traduite, sinon data/<name>."""
-    path = DATA / name
-    if lang != "fr" and (DATA / lang / name).exists():
-        path = DATA / lang / name
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+    """data/<name>, et pour une langue traduite data/<lang>/<name> fusionné par-dessus.
+
+    Le fichier traduit ne porte que les textes traduits (et sa clé « traduction ») ; la
+    configuration (adresses, identifiants, mesure d'audience…) reste celle du français."""
+    data = yaml.safe_load((DATA / name).read_text(encoding="utf-8"))
+    tr = DATA / lang / name
+    if lang != "fr" and tr.exists():
+        data = fusion(data, yaml.safe_load(tr.read_text(encoding="utf-8")))
+    return data
 
 
 def etat_yaml(name, lang="en"):

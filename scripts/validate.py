@@ -240,7 +240,41 @@ def check_traduction(lang):
         etat = clausier.etat_yaml(name, lang)
         if etat == "perimee":
             warnings.append(f"data/{lang}/{name}: traduction périmée ou sans empreinte")
+        if etat != "non_traduite":
+            try:
+                errors += [f"data/{lang}/{name}: {m}" for m in structure_yaml(name, lang)]
+            except Exception as exc:
+                errors.append(f"data/{lang}/{name}: illisible ou incomplet ({exc!r})")
     return traduites, errors, warnings
+
+
+def structure_yaml(name, lang):
+    """Écarts de structure entre un YAML traduit (fusionné) et le français : identifiants,
+    numéros, préfixes et adresses ne se traduisent pas."""
+    fr, tr = clausier.load_yaml(name), clausier.load_yaml(name, lang)
+    out = []
+    if name == "segments.yml":
+        if list(tr["phases"]) != list(fr["phases"]):
+            out.append(f"phases {list(tr['phases'])} différentes du français")
+        def squelette(segs):
+            return [(s["slug"], s["numero"],
+                     [(x["numero"], x["phase"], x["prefixe"]) for x in s["sections"]],
+                     [x["slug"] for x in s["sous_segments"]]) for s in segs["segments"]]
+        for a, b in zip(squelette(tr), squelette(fr)):
+            if a != b:
+                out.append(f"segment {a[0]} : slug, numero, sections (numero, phase, prefixe) ou "
+                           f"sous-segments différents du français ({a} au lieu de {b})")
+        if len(tr["segments"]) != len(fr["segments"]):
+            out.append("nombre de segments différent du français")
+    elif name == "references.yml":
+        a = [(r["id"], r["url"]) for r in tr["references"]]
+        b = [(r["id"], r["url"]) for r in fr["references"]]
+        if a != b:
+            out.append("identifiants ou url des références différents du français (adresses inchangées)")
+    elif name == "lexique.yml":
+        if len(tr["termes"]) != len(fr["termes"]):
+            out.append(f"{len(tr['termes'])} termes au lieu de {len(fr['termes'])}")
+    return out
 
 
 def couverture(lang):

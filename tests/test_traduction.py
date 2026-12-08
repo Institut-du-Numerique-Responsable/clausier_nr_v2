@@ -120,7 +120,9 @@ class TestChargeur(unittest.TestCase):
 
     def test_load_yaml_anglais_avec_repli(self):
         self.assertEqual(clausier.load_yaml("colonnes.yml", "en")["champs"]["livrables"], "Deliverables")
-        self.assertEqual(clausier.load_yaml("segments.yml", "en"), clausier.load_yaml("segments.yml"))
+        with BacASable():
+            (clausier.DATA / "en/segments.yml").unlink(missing_ok=True)
+            self.assertEqual(clausier.load_yaml("segments.yml", "en"), clausier.load_yaml("segments.yml"))
 
     def test_page_repli_et_etats(self):
         with BacASable():
@@ -139,6 +141,7 @@ class TestChargeur(unittest.TestCase):
 
     def test_etat_yaml(self):
         with BacASable():
+            (clausier.DATA / "en/lexique.yml").unlink(missing_ok=True)   # indépendant de l'avancement
             self.assertEqual(clausier.etat_yaml("lexique.yml"), "non_traduite")
             sha = clausier.empreinte(clausier.DATA / "lexique.yml")
             (clausier.DATA / "en").mkdir(exist_ok=True)
@@ -151,6 +154,61 @@ class TestChargeur(unittest.TestCase):
 
 def erreurs_en():
     return validate.check("en")[1]
+
+
+class TestYamlTraduit(unittest.TestCase):
+    """data/<lang>/x.yml ne porte que les textes traduits : il est fusionné sur le français."""
+
+    def ecrire(self, name, texte):
+        p = clausier.DATA / "en" / name
+        p.write_text(f"traduction:\n  source_sha256: '{clausier.empreinte(clausier.DATA / name)}'\n"
+                     f"  date: '2026-12-08'\n" + texte, encoding="utf-8")
+
+    def test_fusion_sur_le_francais(self):
+        with BacASable():
+            self.ecrire("metadata.yml", "titre: Sustainable IT Procurement Clause Book\n"
+                                        "licence_contenu:\n  mention: English notice.\n")
+            m = clausier.load_yaml("metadata.yml", "en")
+            fr = clausier.load_yaml("metadata.yml")
+            self.assertEqual(m["titre"], "Sustainable IT Procurement Clause Book")
+            self.assertEqual(m["licence_contenu"]["mention"], "English notice.")
+            self.assertEqual(m["licence_contenu"]["court"], fr["licence_contenu"]["court"])
+            self.assertEqual(m["matomo"], fr["matomo"])
+            self.assertEqual(clausier.load_yaml("metadata.yml")["titre"], fr["titre"])
+
+    def test_segments_structure_differente_refusee(self):
+        with BacASable():
+            import yaml
+            segs = clausier.load_yaml("segments.yml")
+            segs["segments"][0]["sections"][0]["prefixe"] = "XXX-Q"
+            self.ecrire("segments.yml", yaml.safe_dump({k: v for k, v in segs.items()}, allow_unicode=True))
+            _, erreurs, _ = validate.check("en")
+            self.assertTrue(any("segments.yml" in e and "prefixe" in e for e in erreurs), erreurs)
+
+    def test_references_adresse_modifiee_refusee(self):
+        with BacASable():
+            import yaml
+            refs = clausier.load_yaml("references.yml")
+            refs["references"][0]["url"] = "https://example.org/"
+            self.ecrire("references.yml", yaml.safe_dump(refs, allow_unicode=True))
+            _, erreurs, _ = validate.check("en")
+            self.assertTrue(any("references.yml" in e and "url" in e for e in erreurs), erreurs)
+
+    def test_lexique_nombre_de_termes_refuse(self):
+        with BacASable():
+            import yaml
+            lex = clausier.load_yaml("lexique.yml")
+            lex["termes"] = lex["termes"][1:]
+            self.ecrire("lexique.yml", yaml.safe_dump(lex, allow_unicode=True))
+            _, erreurs, _ = validate.check("en")
+            self.assertTrue(any("lexique.yml" in e for e in erreurs), erreurs)
+
+    def test_yaml_traduit_conforme_accepte(self):
+        with BacASable():
+            import yaml
+            self.ecrire("references.yml", yaml.safe_dump(clausier.load_yaml("references.yml"), allow_unicode=True))
+            _, erreurs, _ = validate.check("en")
+            self.assertEqual([e for e in erreurs if "references.yml" in e], [])
 
 
 class TestValidationEn(unittest.TestCase):
@@ -265,6 +323,7 @@ def _titres_en(fr):
 class TestOutilTraduction(unittest.TestCase):
     def test_etat_vide(self):
         with BacASable():
+            (clausier.DATA / "en/lexique.yml").unlink(missing_ok=True)   # indépendant de l'avancement
             e = traduction.etat()
             self.assertEqual(e["couverture"], "0/102")
             self.assertEqual(len([m for m in e["manquantes"] if "/" not in m]), 102)

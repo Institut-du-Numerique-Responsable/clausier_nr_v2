@@ -1,0 +1,257 @@
+# Glossaire de traduction français -> anglais (anglais britannique, usage des institutions
+# européennes). Fixé avant la traduction des clauses (tâches 8 à 13) : chaque clause suit
+# ces termes. Les choix de terminologie relèvent de l'INR ; les modifier ici, puis dans les
+# textes déjà traduits.
+#
+# termes      : équivalences de vocabulaire, sans adaptation de fond.
+# adaptations : références propres à la France. L'équivalent international entre dans le
+#               texte anglais ; la référence française reste citée en option pour la France ;
+#               la clause porte « adaptation: true » et une rubrique « ## Adaptation note ».
+#               « verifie » donne la date de vérification de la source officielle ;
+#               « a_verifier » signale un équivalent à contrôler avant d'entrer dans une clause.
+# Ce fichier n'est pas une donnée du site : aucune empreinte, aucun chargement.
+
+termes:
+  # entrées fixées par la spécification (section 4)
+  - {fr: "Titulaire", en: "Contractor"}
+  - {fr: "Soumissionnaire", en: "Bidder"}
+  - {fr: "Acheteur", en: "Buyer"}
+  - {fr: "CCAP", en: "contract terms (CCAP)",
+     note: "Cahier des clauses administratives particulières : sigle français conservé entre parenthèses."}
+  - {fr: "CCTP", en: "technical specifications (CCTP)",
+     note: "Cahier des clauses techniques particulières : sigle français conservé entre parenthèses."}
+  - {fr: "CCAP & CCTP", en: "contract terms & technical specifications (CCAP & CCTP)"}
+  - {fr: "Must have / Nice to have", en: "Must have / Nice to have", note: "Inchangés."}
+  - {fr: "Numérique Responsable (NR)", en: "Sustainable IT"}
+  - {fr: "RSE", en: "CSR (corporate social responsibility)"}
+  - {fr: "marché (public)", en: "(public) contract"}
+  - {fr: "livrable", en: "deliverable"}
+  # vocabulaire du clausier
+  - {fr: "Clausier Numérique Responsable", en: "Sustainable IT Procurement Clause Book"}
+  - {fr: "clausier", en: "clause book"}
+  - {fr: "clause", en: "clause"}
+  - {fr: "exigence", en: "requirement"}
+  - {fr: "Questionnaire type d'évaluation des soumissionnaires", en: "Standard bidder assessment questionnaire"}
+  - {fr: "cahier des charges", en: "specifications"}
+  - {fr: "phase d'exécution du marché", en: "contract performance phase"}
+  - {fr: "critère / critères", en: "criterion / criteria"}
+  - {fr: "Niveau 1 (Must have) / Niveau 2 (Nice to have)", en: "Level 1 (Must have) / Level 2 (Nice to have)"}
+  - {fr: "consultation", en: "tender / call for tenders"}
+  - {fr: "offre", en: "bid"}
+  - {fr: "pénalités", en: "penalties"}
+  - {fr: "pièce justificative / preuve", en: "supporting document / evidence"}
+  - {fr: "prestataire", en: "service provider"}
+  - {fr: "fournisseur", en: "supplier"}
+  - {fr: "sous-traitant", en: "subcontractor"}
+  # domaine
+  - {fr: "sobriété numérique", en: "digital sufficiency"}
+  - {fr: "écoconception", en: "ecodesign"}
+  - {fr: "réemploi", en: "reuse"}
+  - {fr: "reconditionnement / reconditionné", en: "refurbishment / refurbished"}
+  - {fr: "obsolescence programmée", en: "planned obsolescence"}
+  - {fr: "fin de vie", en: "end of life"}
+  - {fr: "durée de vie", en: "lifetime / service life"}
+  - {fr: "datacenter / centre de données", en: "data centre"}
+  - {fr: "matériels bureautiques", en: "office equipment"}
+  - {fr: "infogérance", en: "IT outsourcing (managed services)"}
+  - {fr: "TMA (tierce maintenance applicative)", en: "application maintenance (TMA)"}
+  - {fr: "MCO (maintien en conditions opérationnelles)", en: "operational maintenance (MCO)"}
+  - {fr: "ESN (entreprise de services du numérique)", en: "IT services company"}
+  - {fr: "mise en production (MEP)", en: "production release"}
+  - {fr: "PCA / PRA", en: "business continuity plan / disaster recovery plan (BCP / DRP)"}
+  - {fr: "IA / IAg", en: "AI / GenAI"}
+  - {fr: "SIA (système d'intelligence artificielle)", en: "AI system"}
+  - {fr: "IA Act / AI Act", en: "AI Act"}
+  - {fr: "modèles fondationnels", en: "foundation models"}
+  - {fr: "chabot (sic, V2)", en: "chatbot"}
+  - {fr: "bilan carbone", en: "carbon footprint (greenhouse gas inventory)"}
+  - {fr: "ACV (analyse de cycle de vie)", en: "LCA (life cycle assessment)"}
+  - {fr: "GES (gaz à effet de serre)", en: "GHG (greenhouse gases)"}
+  - {fr: "DEEE / D3E", en: "WEEE (waste electrical and electronic equipment)"}
+  - {fr: "EnR (énergies renouvelables)", en: "renewable energy"}
+  - {fr: "situation de handicap / personnes handicapées", en: "persons with disabilities"}
+  - {fr: "PMR (personnes à mobilité réduite)", en: "persons with reduced mobility"}
+  - {fr: "RGPD", en: "GDPR"}
+  - {fr: "CS3D / devoir de vigilance", en: "CSDDD (Corporate Sustainability Due Diligence Directive) / due diligence",
+     note: "Sigle anglais officiel : CSDDD. « plan de vigilance » : due diligence plan."}
+  - {fr: "EEE (Espace économique européen)", en: "EEA (European Economic Area)"}
+
+adaptations:
+  - reference_fr: "RGAA (Référentiel général d'amélioration de l'accessibilité)"
+    clauses: [CLD-Q-14, DEV-E-04, DEV-E-05, DEV-Q-01, LOG-E-04, LOG-Q-02]
+    equivalent: >-
+      EN 301 549 (harmonised European standard, which includes WCAG 2.1 level AA for web
+      content); European Accessibility Act, Directive (EU) 2019/882 (applicable since
+      28 June 2025); Web Accessibility Directive (EU) 2016/2102 for public sector bodies.
+      RGAA kept as the option for France.
+    sources:
+      - "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf"
+      - "https://eur-lex.europa.eu/eli/dir/2019/882/oj"
+      - "https://eur-lex.europa.eu/eli/dir/2016/2102"
+    verifie: "2026-12-08"
+    note: >-
+      Version d'EN 301 549 à confirmer clause par clause : V3.2.1 publiée ; une V4.1.x
+      (WCAG 2.2) est en préparation à l'ETSI. Ne citer une version que si la clause en dépend.
+
+  - reference_fr: "RGESN (Référentiel général d'écoconception de services numériques, Arcep / Arcom)"
+    clauses: [CLD-Q-11, COM-E-02, DEV-Q-02, LOG-Q-01]
+    equivalent: >-
+      RGESN cited under its official English title, "General policy framework for the
+      ecodesign of digital services" (Arcep / Arcom, 2024), with the W3C Web Sustainability
+      Guidelines (WSG) or GR491 as alternatives.
+    sources:
+      - "https://www.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf"
+      - "https://www.w3.org/TR/web-sustainability-guidelines/"
+    verifie: "2026-12-08"
+    note: >-
+      Pas d'équivalent normatif international. Les WSG sont un projet de note de groupe du
+      W3C, pas une recommandation : ne pas les présenter comme une norme.
+
+  - reference_fr: "Loi REEN (réduction de l'empreinte environnementale du numérique en France)"
+    clauses: []
+    equivalent: >-
+      No international equivalent. Cited as French law, for France only.
+    sources: []
+    verifie: "2026-12-08"
+    note: "Citée dans les pages et le lexique ; repérer les clauses concernées en tâches 8 à 13."
+
+  - reference_fr: "Méthode ADEME / Bilan Carbone ; plateforme ADEME"
+    clauses: [COM-Q-06, COM-Q-08, MAT-E-02]
+    equivalent: >-
+      GHG Protocol or ISO 14064-1 (both already cited by the French text); public disclosure
+      on CDP. The ADEME / Bilan Carbone method and ADEME platform kept as the option for
+      France. Title of MAT-E-02: "Carbon footprint (LCA)".
+    sources: []
+    a_verifier: "URL officielles GHG Protocol et ISO 14064-1 à vérifier avant usage (tâche 8)."
+
+  - reference_fr: "Indice de réparabilité / indice de durabilité (France)"
+    clauses: [IA-Q-09, MAT-E-04, MAT-Q-10]
+    equivalent: >-
+      EU repairability class (A to E) on the energy label for smartphones and slate tablets,
+      Delegated Regulation (EU) 2023/1669 (from 20 June 2025); Ecodesign for Sustainable
+      Products Regulation (ESPR), Regulation (EU) 2024/1781; EN 45554 (assessment of the
+      ability to repair, reuse and upgrade). French index kept as the option for France.
+    sources:
+      - "https://eur-lex.europa.eu/eli/reg_del/2023/1669/oj"
+      - "https://energy-efficient-products.ec.europa.eu/product-list/smartphones-and-tablets_en"
+      - "https://eur-lex.europa.eu/eli/reg/2024/1781"
+    verifie: "2026-12-08"
+    note: >-
+      La classe de réparabilité UE ne couvre que smartphones et tablettes : pour les autres
+      équipements, EN 45554 ou l'indice français.
+
+  - reference_fr: "Code de la commande publique ; marchés réservés (ESAT, EA, SIAE, ESS)"
+    clauses: [COM-E-01, COM-Q-01, INF-Q-05, DEV-E-03, MAT-Q-17, CLD-Q-05, MAT-E-05, MAT-E-07]
+    equivalent: >-
+      Directives 2014/24/EU and 2014/25/EU; reserved contracts under Article 20 of
+      Directive 2014/24/EU (sheltered workshops and economic operators whose main aim is the
+      social and professional integration of disabled or disadvantaged persons); social
+      economy enterprises. French schemes (ESAT, EA, SIAE, ESS) kept as the option for France.
+    sources:
+      - "https://eur-lex.europa.eu/eli/dir/2014/24/2024-01-01/eng"
+    verifie: "2026-12-08"
+    a_verifier: "URL de la directive 2014/25/UE à vérifier avant usage."
+
+  - reference_fr: "SecNumCloud (ANSSI)"
+    clauses: [COM-Q-13]
+    equivalent: >-
+      SecNumCloud or an equivalent European qualification (the French text already says so),
+      for example the German BSI C5 attestation. EUCS still a draft scheme: not cited as
+      available.
+    sources:
+      - "https://cyber.gouv.fr/secnumcloud-pour-les-fournisseurs-de-services-cloud"
+      - "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Cloud-Computing/Kriterienkatalog-C5/kriterienkatalog-c5.html"
+    verifie: "2026-12-08"
+
+  - reference_fr: "AFNOR Spec 2314 « IA frugale »"
+    clauses: [IA-Q-02, CLD-Q-11]
+    equivalent: >-
+      AFNOR Spec 2314, General framework for frugal AI (no international standard yet);
+      ISO/IEC 42001 already cited by IA-Q-02.
+    sources:
+      - "https://www.afnor.org/en/news/referential-for-measuring-and-reducing-environmental-impact-of-ia"
+    verifie: "2026-12-08"
+    note: "Document volontaire, pas une norme : le dire sans en changer la portée."
+
+  - reference_fr: "Label AFNOR Engagé RSE"
+    clauses: [COM-Q-01]
+    equivalent: >-
+      CSR assessment based on ISO 26000; AFNOR Engagé RSE kept as the option for France.
+    sources: []
+    a_verifier: "Équivalent et URL ISO 26000 à vérifier ; à défaut, la note dit qu'il n'y a pas d'équivalent."
+
+  - reference_fr: "Label Diversité (AFNOR) ; Charte de la diversité"
+    clauses: [COM-Q-03, COM-E-07]
+    equivalent: >-
+      ISO 30415:2021, Human resource management — Diversity and inclusion; French label and
+      charter kept as the option for France.
+    sources:
+      - "https://www.iso.org/standard/71164.html"
+    verifie: "2026-12-08"
+    a_verifier: "Plateforme européenne des chartes de la diversité : URL à vérifier si citée."
+
+  - reference_fr: "Index de l'égalité professionnelle femmes-hommes"
+    clauses: [COM-Q-03, COM-E-07]
+    equivalent: >-
+      Gender pay gap reporting under the EU Pay Transparency Directive, Directive (EU)
+      2023/970; French index kept as the option for France.
+    sources:
+      - "https://eur-lex.europa.eu/eli/dir/2023/970/oj/eng"
+    verifie: "2026-12-08"
+
+  - reference_fr: "Label Numérique Responsable, Charte Numérique Responsable, Certification NR (INR)"
+    clauses: [COM-Q-01, COM-Q-02, COM-E-02, DEV-Q-02]
+    equivalent: >-
+      Sustainable IT label (Label NR), Sustainable IT Charter and Sustainable IT
+      certification, under their official English names (INR / ISIT).
+    sources:
+      - "https://label-nr.fr/en/"
+      - "https://isit-europe.org/"
+    verifie: "2026-12-08"
+    note: "Pas une adaptation de fond : nom anglais officiel du même dispositif."
+
+  - reference_fr: "Devoir de vigilance (loi française de 2017) ; plan de vigilance"
+    clauses: [COM-Q-04]
+    equivalent: >-
+      Corporate Sustainability Due Diligence Directive (EU) 2024/1760 (CSDDD), as amended by
+      Omnibus I, Directive (EU) 2026/470; due diligence plan.
+    sources:
+      - "https://commission.europa.eu/business-economy-euro/doing-business-eu/corporate-sustainability-due-diligence_en"
+    verifie: "2026-12-08"
+    note: >-
+      Omnibus I relève les seuils (plus de 5 000 salariés et 1,5 Md€ de chiffre d'affaires) et
+      repousse l'application à 2029. Les chiffres de la page « Enjeux » (plus de 7 000
+      entreprises) suivent le français : traduire fidèlement et signaler l'écart au rapport.
+
+  - reference_fr: "Loi AGEC (anti-gaspillage pour une économie circulaire)"
+    clauses: []
+    equivalent: >-
+      WEEE Directive 2012/19/EU and the EU waste framework; AGEC kept as the option for France.
+    sources: []
+    a_verifier: "Clauses concernées et URL à vérifier en tâches 8 à 13."
+
+  - reference_fr: "PUE, CUE, WUE (indicateurs de datacenter)"
+    clauses: []
+    equivalent: >-
+      ISO/IEC 30134-2 (PUE), ISO/IEC 30134-8 (CUE), ISO/IEC 30134-9 (WUE). Not a French
+      reference: cite the standard only where the French text names a method.
+    sources:
+      - "https://www.iso.org/standard/77691.html"
+      - "https://committee.iso.org/standard/77692.html"
+    verifie: "2026-12-08"
+
+  - reference_fr: "Guide des achats numériques responsables ; CCAG-TIC ; ANCT ; CIGREF"
+    clauses: []
+    equivalent: >-
+      EU green public procurement (GPP) criteria for computers, monitors, tablets and
+      smartphones (SWD(2021) 57) as general reference; French documents kept with an English
+      gloss in square brackets.
+    sources:
+      - "https://green-forum.ec.europa.eu/green-business/green-public-procurement/gpp-criteria-and-requirements_en"
+    verifie: "2026-12-08"
+
+  - reference_fr: "Opquast, GEEIS-AI, EPEAT, TCO Certified, Energy Star, Blue Angel, ISO 14001 / 14024 / 14040-14044 / 14064 / 42001 / 50001, CSRD, RGPD"
+    clauses: []
+    equivalent: "Already international or European: translate, do not adapt."
+    sources: []
+    verifie: "2026-12-08"

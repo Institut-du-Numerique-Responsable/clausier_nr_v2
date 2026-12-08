@@ -1,0 +1,332 @@
+# English glossary of the clause book (translation of data/lexique.yml). Same terms, same
+# order, same number (checked by scripts/validate.py --lang en). French acronyms are kept
+# in square brackets where the clauses still use them.
+traduction:
+  source_sha256: '3fdafcee5c76806e5df1786f2701b668d4369fce8f5c3516035e7ad6f0e4fca5'
+  date: '2026-12-08'
+
+introduction: To make the Sustainable IT Procurement Clause Book easier to understand, here is a structured
+  glossary of the essential technical terms and acronyms. It gives Procurement, IT and CSR teams a common
+  basis for dialogue.
+termes:
+- terme: LCA (Life Cycle Assessment) [FR ACV]
+  definition: Study assessing the environmental impacts of a product or service, from the extraction of
+    raw materials to its end of life.
+  categorie: Environmental Performance Indicators
+- terme: CUE (Carbon Usage Effectiveness)
+  definition: Indicator measuring the carbon intensity of the energy consumed by a data centre.
+  categorie: Environmental Performance Indicators
+- terme: GWP (Global Warming Potential)
+  definition: Global warming potential, expressed in CO2e, measuring the impact of greenhouse gases.
+  categorie: Environmental Performance Indicators
+- terme: PCF (Product Carbon Footprint)
+  definition: Carbon footprint specific to an item of hardware or an IT service.
+  categorie: Environmental Performance Indicators
+- terme: PUE (Power Usage Effectiveness)
+  definition: Energy efficiency indicator measuring the ratio between the total energy consumed by a data
+    centre and the energy used by the IT equipment.
+  categorie: Environmental Performance Indicators
+- terme: WUE (Water Usage Effectiveness)
+  definition: Ratio measuring the efficiency of water consumption for cooling infrastructure.
+  categorie: Environmental Performance Indicators
+- terme: WEEE (Waste Electrical and Electronic Equipment) [FR DEEE / D3E]
+  definition: Waste from end-of-life digital equipment, subject to collection and recycling obligations.
+  categorie: Environmental Performance Indicators
+- terme: GHG (Greenhouse Gases) [FR GES]
+  definition: Gases responsible for global warming, whose emissions are expressed in CO2 equivalent
+    (CO2e).
+  categorie: Environmental Performance Indicators
+- terme: Scope 1, 2 and 3
+  definition: 'GHG emissions accounting boundaries: direct emissions (1), energy-related emissions (2) and
+    indirect emissions from the value chain (3).'
+  categorie: Environmental Performance Indicators
+- terme: TCO (Total Cost of Ownership)
+  definition: Total cost of owning an item of equipment, including purchase, operation, maintenance and
+    end of life.
+  categorie: Environmental Performance Indicators
+- terme: FLOPS (Floating Point Operations Per Second)
+  definition: Unit measuring the computing power of a processor or accelerator, used to size training
+    and inference infrastructure.
+  categorie: Environmental Performance Indicators
+- terme: TDP (Thermal Design Power)
+  definition: Maximum thermal power that a component dissipates under load, expressed in watts. Used as
+    an indicator of peak power consumption.
+  categorie: Environmental Performance Indicators
+- terme: SAR (Specific Absorption Rate) [FR DAS]
+  definition: Amount of radio-frequency energy absorbed by the body, expressed in W/kg and measured for
+    the head, the trunk and the limbs.
+  categorie: Environmental Performance Indicators
+- terme: WCF (Water Footprint)
+  definition: Water footprint of a service or an item of equipment, complementing the carbon footprint.
+  categorie: Environmental Performance Indicators
+- terme: Renewable energy [FR EnR]
+  definition: Renewable energy sources, whose share is measured on a location-based basis (actual local
+    mix) or a market-based basis (purchase contracts).
+  categorie: Environmental Performance Indicators
+- terme: GPAI (General Purpose AI)
+  definition: General-purpose artificial intelligence models, also called foundation models.
+  categorie: Artificial Intelligence (AI)
+- terme: Agentic AI
+  definition: System able to achieve complex goals with limited human supervision by coordinating several
+    agents.
+  categorie: Artificial Intelligence (AI)
+- terme: Generative AI (GenAI) [FR IAg]
+  definition: Form of AI that produces content (text, image, video) in response to a user request called
+    a prompt.
+  categorie: Artificial Intelligence (AI)
+- terme: Inference
+  definition: Operational phase in which the AI model responds to a user request, as opposed to the training
+    phase.
+  categorie: Artificial Intelligence (AI)
+- terme: LLM (Large Language Model)
+  definition: Large language models trained on huge volumes of data to understand and generate text.
+  categorie: Artificial Intelligence (AI)
+- terme: MLOps
+  definition: Set of practices aimed at automating the life cycle of machine learning models and making
+    it reliable.
+  categorie: Artificial Intelligence (AI)
+- terme: AI system [FR SIA]
+  definition: Term used by the AI Act to designate a system based on artificial intelligence.
+  categorie: Artificial Intelligence (AI)
+- terme: XAI (eXplainable AI)
+  definition: Explainable artificial intelligence, making it possible to understand the factors that led
+    to an algorithmic decision.
+  categorie: Artificial Intelligence (AI)
+- terme: FRIA (Fundamental Rights Impact Assessment)
+  definition: Assessment of the impact on fundamental rights, required by the AI Act for high-risk systems.
+  categorie: Artificial Intelligence (AI)
+- terme: GPU / TPU
+  definition: Graphics processing unit and processor dedicated to machine learning. They account for most
+    of the consumption of AI workloads.
+  categorie: Artificial Intelligence (AI)
+- terme: IaaS (Infrastructure as a Service)
+  definition: Provision of raw hardware resources (servers, storage, network) via the cloud.
+  categorie: Cloud Service Models
+- terme: PaaS (Platform as a Service)
+  definition: Provision of platforms including development and orchestration tools for applications.
+  categorie: Cloud Service Models
+- terme: SaaS (Software as a Service)
+  definition: Finished software available on demand through a browser or an API, with no infrastructure
+    management by the user.
+  categorie: Cloud Service Models
+- terme: AI Act
+  definition: European regulation governing the development and use of artificial intelligence.
+  categorie: Regulation, Health and Accessibility
+- terme: REACH / RoHS
+  definition: European directives restricting the use of hazardous substances in electrical and electronic
+    equipment.
+  categorie: Regulation, Health and Accessibility
+- terme: RGAA / WCAG
+  definition: Digital accessibility frameworks (French and international) ensuring that persons with disabilities
+    can use digital services. Outside France, EN 301 549 applies, which includes WCAG.
+  categorie: Regulation, Health and Accessibility
+- terme: RGESN (French general policy framework for the ecodesign of digital services)
+  definition: Reference framework for reducing the environmental footprint of software, published by
+    the French regulators Arcep and Arcom.
+  categorie: Regulation, Health and Accessibility
+- terme: CSRD (Corporate Sustainability Reporting Directive)
+  definition: European directive requiring companies to produce extended and standardised sustainability
+    reporting.
+  categorie: Regulation, Health and Accessibility
+- terme: CSR (Corporate Social Responsibility) [FR RSE]
+  definition: Voluntary integration of environmental and social issues into an organisation's activities.
+  categorie: Regulation, Health and Accessibility
+- terme: SBTi (Science Based Targets initiative)
+  definition: Initiative governing the setting of emission reduction targets aligned with climate science.
+  categorie: Regulation, Health and Accessibility
+- terme: ADEME (French Agency for Ecological Transition)
+  definition: French public agency and reference body for environmental methods and data.
+  categorie: Regulation, Health and Accessibility
+- terme: AGEC Law (France)
+  definition: French anti-waste law for a circular economy, covering in particular reuse and waste reduction.
+  categorie: Regulation, Health and Accessibility
+- terme: REEN Law (France)
+  definition: French law aimed at reducing the environmental footprint of digital technology in France.
+  categorie: Regulation, Health and Accessibility
+- terme: CSDDD (Corporate Sustainability Due Diligence Directive) [FR CS3D]
+  definition: European directive on corporate sustainability due diligence, adopted in 2024.
+  categorie: Regulation, Health and Accessibility
+- terme: EAA (European Accessibility Act)
+  definition: European accessibility directive, applicable since June 2025.
+  categorie: Regulation, Health and Accessibility
+- terme: GDPR [FR RGPD]
+  definition: General Data Protection Regulation.
+  categorie: Regulation, Health and Accessibility
+- terme: SVHC (Substances of Very High Concern)
+  definition: Substances of very high concern within the meaning of the REACH regulation.
+  categorie: Regulation, Health and Accessibility
+- terme: Persons with reduced mobility [FR PMR]
+  definition: Physical accessibility standards, applicable in particular to hardware interfaces.
+  categorie: Regulation, Health and Accessibility
+- terme: ANSSI
+  definition: French National Cybersecurity Agency.
+  categorie: Regulation, Health and Accessibility
+- terme: ANCT
+  definition: French National Agency for Territorial Cohesion.
+  categorie: Regulation, Health and Accessibility
+- terme: EA / ESAT (France)
+  definition: French adapted companies (entreprises adaptées) and sheltered work establishments (établissements
+    et services d'aide par le travail), mainly employing persons with disabilities. The EU equivalent is
+    sheltered workshops (Article 20 of Directive 2014/24/EU).
+  categorie: Circular and Social Economy
+- terme: Social and solidarity economy [FR ESS]
+  definition: Economic structures or organisations combining social utility and economic performance.
+  categorie: Circular and Social Economy
+- terme: Reuse
+  definition: Use of an item of equipment again for the same purpose without modification, extending its
+    lifetime.
+  categorie: Circular and Social Economy
+- terme: Refurbishment
+  definition: Restoring a used item of equipment for a second life, sold with a warranty.
+  categorie: Circular and Social Economy
+- terme: Planned obsolescence
+  definition: Deliberate reduction of a product's lifetime to speed up its replacement.
+  categorie: Circular and Social Economy
+- terme: IAE / SIAE (France)
+  definition: French work integration social enterprises (insertion par l'activité économique), approved
+    structures employing people far from employment.
+  categorie: Circular and Social Economy
+- terme: STPA (France)
+  definition: French sheltered and adapted work sector (secteur du travail protégé et adapté), made up
+    of adapted companies and ESATs employing workers with disabilities.
+  categorie: Circular and Social Economy
+- terme: DPP (Digital Product Passport)
+  definition: Digital product passport required by European regulation, detailing composition and repairability.
+  categorie: Circular and Social Economy
+- terme: Sustainable IT [FR NR, Numérique Responsable]
+  definition: Approach aimed at reducing the environmental, social and economic impacts of digital technology
+    over its whole life cycle.
+  categorie: Sustainable IT Concepts and Approaches
+- terme: Digital sufficiency
+  definition: Approach that limits digital uses and equipment to what is strictly necessary in order to
+    reduce their footprint.
+  categorie: Sustainable IT Concepts and Approaches
+- terme: Ecodesign
+  definition: Design of digital products or services that builds in the reduction of environmental impacts
+    from the outset.
+  categorie: Sustainable IT Concepts and Approaches
+- terme: Green IT / IT for Green
+  definition: Green IT reduces the footprint of digital technology itself; IT for Green uses digital technology
+    to reduce the footprint of other activities.
+  categorie: Sustainable IT Concepts and Approaches
+- terme: Infobesity
+  definition: Information overload caused by the excessive production and storage of digital data.
+  categorie: Sustainable IT Concepts and Approaches
+- terme: Digital sovereignty
+  definition: Ability of an organisation or a State to control its data, infrastructure and digital technologies.
+  categorie: Sustainable IT Concepts and Approaches
+- terme: GR491
+  definition: Reference guide for the responsible design of digital services, published by the Institut
+    du Numérique Responsable.
+  categorie: Sustainable IT Concepts and Approaches
+- terme: SCI (Software Carbon Intensity)
+  definition: Method for calculating the carbon intensity of software, standardised as ISO/IEC 21031:2024.
+  categorie: Sustainable IT Concepts and Approaches
+- terme: GHG Protocol (Greenhouse Gas Protocol)
+  definition: International framework for greenhouse gas emissions accounting, from which scopes 1, 2 and
+    3 originate.
+  categorie: Sustainable IT Concepts and Approaches
+- terme: RFI / RFP (Request For Information / Proposal)
+  definition: Requests for information, then for proposals, sent to suppliers during a tender.
+  categorie: Procurement and Organisation Acronyms
+- terme: CCTP (Cahier des Clauses Techniques Particulières)
+  definition: French technical specifications, the contract document setting out the technical requirements
+    of a contract.
+  categorie: Procurement and Organisation Acronyms
+- terme: CCAP (Cahier des Clauses Administratives Particulières)
+  definition: French contract terms, the contract document setting out the administrative clauses specific
+    to a contract.
+  categorie: Procurement and Organisation Acronyms
+- terme: CCAG (Cahier des Clauses Administratives Générales)
+  definition: French general administrative terms applicable to a category of contracts.
+  categorie: Procurement and Organisation Acronyms
+- terme: MCO (Maintien en Conditions Opérationnelles)
+  definition: Operational maintenance, all the actions ensuring the availability and proper operation of
+    a system over its lifetime.
+  categorie: Procurement and Organisation Acronyms
+- terme: ESN (Entreprise de Services du Numérique)
+  definition: IT services company, formerly called SSII in France.
+  categorie: Procurement and Organisation Acronyms
+- terme: INR (Institut du Numérique Responsable)
+  definition: Reference organisation promoting sustainable IT practices.
+  categorie: Procurement and Organisation Acronyms
+- terme: FTCC (French Tech Corporate Community)
+  definition: Community of large corporations committed within the French Tech.
+  categorie: Procurement and Organisation Acronyms
+- terme: CIGREF
+  definition: French association of large companies and public administrations dedicated to digital technology.
+  categorie: Procurement and Organisation Acronyms
+- terme: EcoVadis
+  definition: Platform assessing the CSR performance of suppliers.
+  categorie: Procurement and Organisation Acronyms
+- terme: TMA (Tierce Maintenance Applicative)
+  definition: Application maintenance, outsourcing of the corrective and evolutionary maintenance of an
+    application.
+  categorie: Procurement and Organisation Acronyms
+- terme: EEA (European Economic Area) [FR EEE]
+  definition: European Union extended to Iceland, Liechtenstein and Norway.
+  categorie: Procurement and Organisation Acronyms
+- terme: Production release [FR MEP]
+  definition: Deployment of an application version into the production environment.
+  categorie: Procurement and Organisation Acronyms
+- terme: BCP / DRP (Business Continuity Plan / Disaster Recovery Plan) [FR PCA / PRA]
+  definition: Arrangements ensuring that the service continues or is restored after a major incident.
+  categorie: Procurement and Organisation Acronyms
+- terme: AFNOR
+  definition: French standardisation association, which publishes NF standards and awards the Engagé RSE
+    and Diversité labels.
+  categorie: Procurement and Organisation Acronyms
+- terme: IEA (International Energy Agency)
+  definition: International Energy Agency.
+  categorie: Procurement and Organisation Acronyms
+- terme: EPEAT (Electronic Product Environmental Assessment Tool)
+  definition: North American ecolabel rating electronic equipment as Bronze, Silver or Gold according to
+    its environmental performance.
+  categorie: Labels, Certifications and Frameworks
+- terme: TCO Certified
+  definition: Swedish sustainability certification for IT products, not to be confused with the financial
+    TCO. It covers the environment, health and the social conditions of production.
+  categorie: Labels, Certifications and Frameworks
+- terme: Energy Star
+  definition: Certification programme for the energy efficiency of electronic equipment.
+  categorie: Labels, Certifications and Frameworks
+- terme: Blue Angel
+  definition: German ecolabel covering in particular printers and multifunction printers.
+  categorie: Labels, Certifications and Frameworks
+- terme: ASHRAE
+  definition: American association of heating and air-conditioning engineers. Its classes A1 to A4 define
+    the permissible temperature and humidity ranges in data centres.
+  categorie: Labels, Certifications and Frameworks
+- terme: GEEIS (Gender Equality European & International Standard)
+  definition: European label for gender equality at work. Its GEEIS-AI variant covers the non-discrimination
+    of AI systems.
+  categorie: Labels, Certifications and Frameworks
+- terme: RBA (Responsible Business Alliance)
+  definition: Industry coalition auditing the social and environmental conditions of electronics production
+    sites.
+  categorie: Labels, Certifications and Frameworks
+- terme: IAAP (International Association of Accessibility Professionals)
+  definition: Association awarding individual certifications in digital accessibility.
+  categorie: Labels, Certifications and Frameworks
+- terme: ISO / IEC
+  definition: International Organization for Standardization and International Electrotechnical Commission,
+    which publish the ISO and ISO/IEC standards cited in this clause book.
+  categorie: Labels, Certifications and Frameworks
+- terme: CPU (Central Processing Unit)
+  definition: General-purpose processor of an item of IT equipment.
+  categorie: Technical Terms
+- terme: RAM (Random Access Memory)
+  definition: Main memory of an item of equipment.
+  categorie: Technical Terms
+- terme: PSU (Power Supply Unit)
+  definition: Power supply of a server or workstation, whose efficiency is certified by the 80 PLUS programme.
+  categorie: Technical Terms
+- terme: OS (Operating System)
+  definition: Operating system.
+  categorie: Technical Terms
+- terme: IoT (Internet of Things)
+  definition: Internet of Things, referring to connected devices that collect or exchange data.
+  categorie: Technical Terms
+- terme: Screen readers (NVDA, JAWS, VoiceOver)
+  definition: Speech output software used by people with visual impairments.
+  categorie: Technical Terms

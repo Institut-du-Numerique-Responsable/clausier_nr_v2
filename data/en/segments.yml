@@ -1,0 +1,109 @@
+# English segments, sub-segments, sections and phases (translation of data/segments.yml).
+# Merged over the French file: slugs, numbers, phases and prefixes must stay identical
+# (checked by scripts/validate.py --lang en). Only the texts are translated.
+traduction:
+  source_sha256: '66770fc8fbdd70327081aa50e60683e4f8a4568b0eca637cce31c08bed193d5b'
+  date: '2026-12-08'
+
+phases:
+  questionnaire:
+    libelle: "Questionnaire (RFI/RFP)"
+    libelle_excel: "RFI/RFP"
+    description: >-
+      Standard bidder assessment questionnaire, used before the contract is awarded.
+  exigences:
+    libelle: "Requirements (CCAP & CCTP)"
+    libelle_excel: "CCAP & CCTP"
+    description: >-
+      Requirements to include in the specifications, monitored during the contract
+      performance phase.
+
+segments:
+  - slug: commun
+    numero: "1"
+    titre_source: "1. SUSTAINABLE IT REQUIREMENTS COMMON TO ALL IT CONTRACT SEGMENTS"
+    libelle: "Common requirements"
+    libelle_excel: "- Cross-cutting -"
+    sections:
+      - {numero: "1.1", phase: questionnaire, prefixe: COM-Q,
+         titre_source: "1.1 Standard bidder assessment questionnaire (RFI/RFP)"}
+      - {numero: "1.2", phase: exigences, prefixe: COM-E,
+         titre_source: "1.2 Requirements to include in the specifications – performance phase (CCAP & CCTP)"}
+    sous_segments: []
+
+  - slug: materiels
+    numero: "2"
+    titre_source: "2. PURCHASE OF OFFICE EQUIPMENT AND DATA CENTRE EQUIPMENT"
+    libelle: "Equipment"
+    libelle_excel: "Equipment"
+    sections:
+      - {numero: "2.1", phase: questionnaire, prefixe: MAT-Q,
+         titre_source: "2.1 Standard bidder assessment questionnaire"}
+      - {numero: "2.2", phase: exigences, prefixe: MAT-E,
+         titre_source: "2.2 Requirements included in the specifications and monitored during the contract performance phase"}
+    sous_segments:
+      - {slug: bureautique, libelle: "Office equipment", origine: excel-preparation}
+      - {slug: datacenter, libelle: "Data centres", origine: excel-preparation}
+      - {slug: materiels-transverse, libelle: "- Cross-cutting -", origine: excel-preparation}
+
+  - slug: cloud
+    numero: "3"
+    titre_source: "3. PURCHASE OF CLOUD SERVICES"
+    libelle: "Cloud services"
+    libelle_excel: "Cloud services"
+    sections:
+      - {numero: "3.2", phase: questionnaire, prefixe: CLD-Q,
+         titre_source: "3.2 Standard bidder assessment questionnaire"}
+      - {numero: "3.3", phase: exigences, prefixe: CLD-E,
+         titre_source: "3.3 Requirements included in the specifications and monitored during the contract performance phase"}
+    sous_segments: []
+
+  - slug: logiciels
+    numero: "4"
+    titre_source: "4. PURCHASE OF SOFTWARE"
+    libelle: "Software"
+    libelle_excel: "Software"
+    sections:
+      - {numero: "4.1", phase: questionnaire, prefixe: LOG-Q,
+         titre_source: "4.1 Standard bidder assessment questionnaire"}
+      - {numero: "4.2", phase: exigences, prefixe: LOG-E,
+         titre_source: "4.2 Requirements included in the specifications and monitored during the contract performance phase"}
+    sous_segments: []
+
+  - slug: prestations
+    numero: "5"
+    titre_source: "5. PURCHASE OF SERVICES"
+    libelle: "Services"
+    libelle_excel: "Services"
+    sections:
+      - {numero: "5.1.1", phase: questionnaire, prefixe: DEV-Q,
+         titre_source: "5.1.1 Standard bidder assessment questionnaire"}
+      - {numero: "5.1.2", phase: exigences, prefixe: DEV-E,
+         titre_source: "5.1.2 Requirements of the specifications for the contract performance phase"}
+      - {numero: "5.2.1", phase: questionnaire, prefixe: INF-Q,
+         titre_source: "5.2.1 Standard bidder assessment questionnaire"}
+    sous_segments:
+      - {slug: developpement-integration-tma, libelle: "Software development / integration / application maintenance (TMA)",
+         origine: odt, section: "5.1"}
+      - {slug: infogerance-bureautique, libelle: "Office IT outsourcing", origine: odt, section: "5.2"}
+
+  - slug: ia
+    numero: "6"
+    titre_source: "6. PURCHASE OF AI / GENAI"
+    libelle: "AI"
+    libelle_excel: "AI"
+    sections:
+      - {numero: "6.3", phase: questionnaire, prefixe: IA-Q,
+         titre_source: "6.3 Ready-to-use AI and GenAI (chatbot, automatic detection, etc.)"}
+      - {numero: "6.4", phase: questionnaire, prefixe: IA-Q,
+         titre_source: "6.4 Access to foundation models"}
+      - {numero: "6.5", phase: questionnaire, prefixe: IA-Q,
+         titre_source: "6.5 Infrastructure for development and deployment or for data storage"}
+    sous_segments:
+      - {slug: ia-pret-a-l-emploi, libelle: "Ready-to-use AI and GenAI (chatbot, automatic detection, etc.)",
+         origine: odt, section: "6.3"}
+      - {slug: ia-modeles-fondationnels, libelle: "AI / Access to foundation models",
+         origine: odt, section: "6.4"}
+      - {slug: ia-infrastructure,
+         libelle: "AI / Infrastructure for development and deployment or for data storage",
+         origine: odt, section: "6.5"}
