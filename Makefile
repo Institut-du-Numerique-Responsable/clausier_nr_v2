@@ -2,7 +2,7 @@
 # sont facultatifs (contrôle d'intégrité face au PDF, test de recalcul du classeur).
 PY ?= .venv/bin/python
 
-.PHONY: install validate integrity excel site build test serve visuels deploy-essai deploy indexnow clean
+.PHONY: install validate validate-en traduction integrity excel site build test serve visuels deploy-essai deploy indexnow clean
 
 install:            ## crée l'environnement Python et installe les dépendances
 	python3 -m venv .venv
@@ -10,6 +10,12 @@ install:            ## crée l'environnement Python et installe les dépendances
 
 validate:           ## vérifie les fichiers Markdown (schéma, identifiants, rubriques, notes)
 	$(PY) scripts/validate.py
+
+validate-en:        ## vérifie la traduction anglaise (content/en/, data/en/)
+	$(PY) scripts/validate.py --lang en
+
+traduction:         ## état de la traduction : écrit docs/audit/rapport-traduction.md
+	$(PY) scripts/traduction.py etat
 
 integrity:          ## compare le Markdown au document V2 et écrit docs/audit/rapport-integrite.md
 	$(PY) scripts/check_integrity.py

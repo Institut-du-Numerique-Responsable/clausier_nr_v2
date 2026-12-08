@@ -9,6 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import clausier  # noqa: E402
+import traduction  # noqa: E402
+import validate  # noqa: E402
 
 
 class BacASable:
@@ -145,6 +147,156 @@ class TestChargeur(unittest.TestCase):
             self.assertEqual(clausier.etat_yaml("lexique.yml"), "traduite")
             (clausier.DATA / "lexique.yml").write_text("termes: []\n", encoding="utf-8")
             self.assertEqual(clausier.etat_yaml("lexique.yml"), "perimee")
+
+
+def erreurs_en():
+    return validate.check("en")[1]
+
+
+class TestValidationEn(unittest.TestCase):
+    def test_non_traduite_pas_une_erreur(self):
+        with BacASable():
+            self.assertEqual(erreurs_en(), [])
+
+    def test_traduction_correcte_acceptee(self):
+        with BacASable() as b:
+            b.ecrire_en("COM-E-01")
+            b.ecrire_en("CLD-Q-01")
+            self.assertEqual(erreurs_en(), [])
+
+    def test_orphelin_refuse(self):
+        with BacASable() as b:
+            dest = b.ecrire_en("COM-E-01")
+            dest.rename(dest.with_name("COM-E-99.md"))
+            dest.with_name("COM-E-99.md").write_text(
+                dest.with_name("COM-E-99.md").read_text(encoding="utf-8").replace("id: COM-E-01", "id: COM-E-99"),
+                encoding="utf-8")
+            self.assertTrue(any("COM-E-99" in e and "sans clause française" in e for e in erreurs_en()))
+
+    def test_rubriques_desalignees_refusees(self):
+        with BacASable() as b:
+            b.ecrire_en("COM-E-01", corps="## Deliverables\n\nText.\n")
+            self.assertTrue(any("COM-E-01" in e and "rubriques" in e for e in erreurs_en()))
+
+    def test_rubrique_anglaise_inconnue_refusee(self):
+        with BacASable() as b:
+            dest = b.ecrire_en("COM-E-01")
+            dest.write_text(dest.read_text(encoding="utf-8").replace("## Deliverables", "## Livrables"),
+                            encoding="utf-8")
+            self.assertTrue(any("rubrique non autorisée" in e and "Livrables" in e for e in erreurs_en()))
+
+    def test_adaptation_sans_note_refusee(self):
+        with BacASable() as b:
+            b.ecrire_en("COM-E-01", entete_sup="adaptation: true\n")
+            self.assertTrue(any("Adaptation note" in e for e in erreurs_en()))
+
+    def test_note_sans_adaptation_refusee(self):
+        with BacASable() as b:
+            dest = b.ecrire_en("COM-E-01")
+            dest.write_text(dest.read_text(encoding="utf-8") + "\n## Adaptation note\n\nWhy.\n",
+                            encoding="utf-8")
+            self.assertTrue(any("adaptation: true" in e for e in erreurs_en()))
+
+    def test_adaptation_avec_note_acceptee(self):
+        with BacASable() as b:
+            dest = b.ecrire_en("COM-E-01", entete_sup="adaptation: true\n")
+            dest.write_text(dest.read_text(encoding="utf-8") + "\n## Adaptation note\n\nWhy.\n",
+                            encoding="utf-8")
+            self.assertEqual(erreurs_en(), [])
+
+    def test_notes_differentes_refusees(self):
+        with BacASable() as b:
+            avec_note = next(c for c in clausier.load_clauses() if c.notes)
+            b.ecrire_en(avec_note.id, corps="".join(
+                f"## {t}\n\nText.\n\n" for t in _titres_en(avec_note)))
+            self.assertTrue(any(avec_note.id in e and "note" in e for e in erreurs_en()))
+
+    def test_entete_sans_empreinte_refuse(self):
+        with BacASable() as b:
+            dest = b.ecrire_en("COM-E-01")
+            dest.write_text(dest.read_text(encoding="utf-8").replace("  source_sha256:", "  sha:"),
+                            encoding="utf-8")
+            self.assertTrue(any("COM-E-01" in e and "en-tête" in e for e in erreurs_en()))
+
+    def test_perimee_avertissement_pas_erreur(self):
+        with BacASable() as b:
+            b.ecrire_en("COM-E-01", empreinte_ok=False)
+            _, erreurs, avert = validate.check("en")
+            self.assertEqual(erreurs, [])
+            self.assertTrue(any("COM-E-01" in w and "périmée" in w for w in avert))
+
+    def test_page_anglaise_sans_source_refusee(self):
+        with BacASable():
+            dest = clausier.CONTENT / "en/pages/inexistante.md"
+            dest.parent.mkdir(parents=True)
+            dest.write_text("---\ntraduction:\n  source_sha256: 'x'\n  date: '2026-12-08'\n---\n\nText.\n",
+                            encoding="utf-8")
+            self.assertTrue(any("inexistante" in e for e in erreurs_en()))
+
+    def test_francais_toujours_valide(self):
+        self.assertEqual(validate.check()[1], [])
+
+
+def _titres_en(fr):
+    en_par_champ = {r["champ"]: r["titre"] for r in clausier.load_yaml("colonnes.yml", "en")["rubriques"]}
+    fr_champ = {r["titre"]: r["champ"] for r in clausier.load_yaml("colonnes.yml")["rubriques"]}
+    return [en_par_champ[fr_champ[t]] for t, _ in fr.rubriques]
+
+
+class TestOutilTraduction(unittest.TestCase):
+    def test_etat_vide(self):
+        with BacASable():
+            e = traduction.etat()
+            self.assertEqual(e["couverture"], "0/102")
+            self.assertEqual(len([m for m in e["manquantes"] if "/" not in m]), 102)
+            self.assertIn("pages/approche", e["manquantes"])
+            self.assertIn("data/lexique.yml", e["manquantes"])
+            self.assertFalse(traduction.complete())
+
+    def test_etat_liste_perimee_et_adaptee(self):
+        with BacASable() as b:
+            b.ecrire_en("COM-E-01", empreinte_ok=False)
+            dest = b.ecrire_en("CLD-Q-01", entete_sup="adaptation: true\n")
+            dest.write_text(dest.read_text(encoding="utf-8") + "\n## Adaptation note\n\nWhy.\n",
+                            encoding="utf-8")
+            e = traduction.etat()
+            self.assertEqual(e["perimees"], ["COM-E-01"])
+            self.assertEqual(e["adaptees"], ["CLD-Q-01"])
+            self.assertEqual(e["couverture"], "2/102")
+
+    def test_empreinte_remet_a_jour_clause(self):
+        with BacASable() as b:
+            b.ecrire_en("COM-E-01", empreinte_ok=False)
+            traduction.mettre_a_jour("COM-E-01")
+            self.assertEqual(traduction.etat()["perimees"], [])
+
+    def test_empreinte_remet_a_jour_page_et_yaml(self):
+        with BacASable():
+            page = clausier.CONTENT / "en/pages/approche.md"
+            page.parent.mkdir(parents=True)
+            page.write_text("---\ntraduction:\n  source_sha256: 'x'\n  date: '2026-12-08'\n---\n\nA.\n",
+                            encoding="utf-8")
+            (clausier.DATA / "en/lexique.yml").write_text(
+                "traduction:\n  source_sha256: 'x'\n  date: '2026-12-08'\ntermes: []\n", encoding="utf-8")
+            self.assertIn("pages/approche", traduction.etat()["perimees"])
+            traduction.mettre_a_jour("pages/approche")
+            traduction.mettre_a_jour("data/lexique.yml")
+            e = traduction.etat()
+            self.assertNotIn("pages/approche", e["perimees"])
+            self.assertNotIn("data/lexique.yml", e["perimees"])
+
+    def test_empreinte_cible_inconnue(self):
+        with BacASable():
+            with self.assertRaises(ValueError):
+                traduction.mettre_a_jour("COM-E-01")   # pas de fichier anglais
+
+    def test_rapport_ecrit(self):
+        with BacASable():
+            out = clausier.CONTENT.parent / "rapport.md"
+            traduction.ecrire_rapport(out)
+            texte = out.read_text(encoding="utf-8")
+            self.assertIn("0/102", texte)
+            self.assertIn("COM-E-01", texte)
 
 
 if __name__ == "__main__":

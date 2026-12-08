@@ -12,8 +12,11 @@ Contrôles :
 - liens internes des pages vers des clauses existantes ;
 - ordre unique au sein d'une section.
 
-Usage : python scripts/validate.py
+Avec --lang en, contrôle la traduction (content/en/, data/en/), voir check_traduction().
+
+Usage : python scripts/validate.py [--lang en]
 """
+import argparse
 import json
 import re
 import sys
@@ -28,7 +31,9 @@ import clausier  # noqa: E402
 ROOT = clausier.ROOT
 
 
-def check():
+def check(lang="fr"):
+    if lang != "fr":
+        return check_traduction(lang)
     errors, warnings = [], []
     schema = json.loads((ROOT / "schemas/clause.schema.json").read_text(encoding="utf-8"))
     validate_meta = fastjsonschema.compile(schema)
@@ -37,8 +42,8 @@ def check():
     rubriques = {r["titre"] for r in clausier.load_yaml("colonnes.yml")["rubriques"]}
 
     clauses = []
-    for path in sorted((ROOT / "content/clauses").rglob("*.md")):
-        rel = path.relative_to(ROOT)
+    for path in sorted((clausier.CONTENT / "clauses").rglob("*.md")):
+        rel = _rel(path)
         try:
             c = clausier.parse_clause(path)
         except Exception as exc:  # fichier illisible : on continue sur les autres
@@ -108,10 +113,10 @@ def check():
     # pages : liens vers des clauses et marqueurs de section
     known = set(ids)
     sections = {s["numero"] for seg in segs["segments"] for s in seg["sections"]}
-    for path in sorted((ROOT / "content").glob("*/*.md")):
-        if "clauses" in path.parts:
+    for path in sorted(clausier.CONTENT.glob("*/*.md")):
+        if path.parent.name == "clauses":
             continue
-        rel = path.relative_to(ROOT)
+        rel = _rel(path)
         try:
             _, body = clausier.load_page(path)
         except ValueError as exc:
@@ -128,15 +133,124 @@ def check():
     return clauses, errors, warnings
 
 
+def _rel(path):
+    """Chemin affiché dans les messages : relatif au dossier qui contient content/."""
+    try:
+        return path.relative_to(clausier.CONTENT.parent)
+    except ValueError:
+        return path
+
+
+TYPES_PAGES = ("pages", "segments", "site")
+YAML_TRADUITS = ("lexique.yml", "segments.yml", "references.yml", "metadata.yml")
+NOTE_ADAPTATION = "note_adaptation"
+
+
+def check_traduction(lang):
+    """Contrôle des fichiers traduits. Un texte non traduit n'est pas une erreur.
+
+    Erreurs : en-tête invalide, fichier sans source française, titre « # » différent du
+    champ titre, rubrique inconnue, vide ou en double, rubriques qui ne suivent pas celles
+    du français, note d'adaptation mal placée ou incohérente avec « adaptation »,
+    appels de note différents du français.
+    Avertissement : traduction périmée (le français a changé depuis).
+    """
+    errors, warnings = [], []
+    schema = json.loads((ROOT / f"schemas/clause-{lang}.schema.json").read_text(encoding="utf-8"))
+    validate_meta = fastjsonschema.compile(schema)
+    champ_en = {r["titre"]: r["champ"] for r in clausier.load_yaml("colonnes.yml", lang)["rubriques"]}
+    champ_fr = {r["titre"]: r["champ"] for r in clausier.load_yaml("colonnes.yml")["rubriques"]}
+    titre_note = next(t for t, ch in champ_en.items() if ch == NOTE_ADAPTATION)
+    base = clausier.CONTENT / lang
+
+    traduites = []
+    for path in sorted((base / "clauses").rglob("*.md")):
+        rel = _rel(path)
+        e = lambda msg: errors.append(f"{rel}: {msg}")  # noqa: E731
+        source = clausier.CONTENT / "clauses" / path.parent.name / path.name
+        if not source.exists():
+            e(f"traduction sans clause française ({path.stem} absent de content/clauses/{path.parent.name}/)")
+            continue
+        try:
+            tr = clausier.parse_clause(path)
+            validate_meta(tr.meta)
+        except fastjsonschema.JsonSchemaException as exc:
+            e(f"en-tête invalide : {exc.message}")
+            continue
+        except Exception as exc:  # fichier illisible : on continue sur les autres
+            e(str(exc))
+            continue
+        fr = clausier.parse_clause(source)
+        traduites.append(tr.meta["id"])
+        if tr.meta["id"] != path.stem:
+            e(f"l'identifiant de l'en-tête ({tr.meta['id']}) diffère du nom du fichier")
+        if tr.titre_corps != tr.meta["titre"]:
+            e(f"le titre « # » du corps diffère du champ titre : {tr.titre_corps!r}")
+        titres = [t for t, _ in tr.rubriques]
+        for t, n in Counter(titres).items():
+            if t not in champ_en:
+                e(f"rubrique non autorisée : « ## {t} » (voir data/{lang}/colonnes.yml)")
+            if n > 1:
+                e(f"rubrique en double : « ## {t} »")
+        for t, md in tr.rubriques:
+            if not md:
+                e(f"rubrique vide : « ## {t} »")
+        attendu = [champ_fr.get(t) for t, _ in fr.rubriques]
+        obtenu = [champ_en.get(t) for t in titres if t != titre_note]
+        if obtenu != attendu:
+            e(f"rubriques {obtenu} différentes de celles du français {attendu} (même nombre, même ordre)")
+        a_note = titre_note in titres
+        if a_note and titres[-1] != titre_note:
+            e(f"la rubrique « {titre_note} » doit venir en dernier")
+        if tr.meta.get("adaptation") and not a_note:
+            e(f"clause adaptée (adaptation: true) sans rubrique « ## {titre_note} »")
+        if a_note and not tr.meta.get("adaptation"):
+            e(f"rubrique « {titre_note} » présente : ajoutez « adaptation: true » à l'en-tête")
+        body = "\n".join(md for _, md in tr.rubriques)
+        appels = set(re.findall(r"\[\^([^\]]+)\]", body))
+        if appels != set(fr.notes) or set(tr.notes) != set(fr.notes):
+            e(f"appels de note {sorted(appels)} ou notes {sorted(tr.notes)} différents du français "
+              f"{sorted(fr.notes)}")
+        if tr.meta["traduction"]["source_sha256"] != clausier.empreinte(source):
+            warnings.append(f"{rel}: traduction périmée (la clause française a changé)")
+
+    for kind in TYPES_PAGES:
+        for path in sorted((base / kind).glob("*.md")):
+            rel = _rel(path)
+            source = clausier.CONTENT / kind / path.name
+            if not source.exists():
+                errors.append(f"{rel}: traduction sans page française (content/{kind}/{path.name})")
+                continue
+            meta, _ = clausier.load_page(path)
+            if not (meta.get("traduction") or {}).get("source_sha256"):
+                errors.append(f"{rel}: en-tête sans « traduction: source_sha256 »")
+            elif meta["traduction"]["source_sha256"] != clausier.empreinte(source):
+                warnings.append(f"{rel}: traduction périmée (la page française a changé)")
+
+    for name in YAML_TRADUITS:
+        etat = clausier.etat_yaml(name, lang)
+        if etat == "perimee":
+            warnings.append(f"data/{lang}/{name}: traduction périmée ou sans empreinte")
+    return traduites, errors, warnings
+
+
 def main():
-    clauses, errors, warnings = check()
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--lang", default="fr", choices=clausier.LANGUES)
+    args = parser.parse_args()
+    clauses, errors, warnings = check(args.lang)
     for w in warnings:
         print("AVERTISSEMENT", w)
     for e in errors:
         print("ERREUR", e)
-    statuts = Counter(c["statut"] for c in clauses)
-    print(f"{len(clauses)} clauses lues ({dict(statuts)}), "
-          f"{len(errors)} erreur(s), {len(warnings)} avertissement(s).")
+    if args.lang == "fr":
+        statuts = Counter(c["statut"] for c in clauses)
+        print(f"{len(clauses)} clauses lues ({dict(statuts)}), "
+              f"{len(errors)} erreur(s), {len(warnings)} avertissement(s).")
+    else:
+        total = len(clausier.published(clausier.load_clauses()))
+        print(f"{len(clauses)}/{total} clauses traduites ({args.lang}), "
+              f"{len(errors)} erreur(s), {len(warnings)} avertissement(s).")
     return 1 if errors else 0
 
 
