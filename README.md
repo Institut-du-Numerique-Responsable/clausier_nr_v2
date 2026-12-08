@@ -141,10 +141,10 @@ Le détail est dans [docs/modele-documentaire.md](docs/modele-documentaire.md).
 
 ## Publication
 
-La page du clausier sur institutnr.org renvoie vers le site, les PDF et ce dépôt. Le PDF
-français, le PDF anglais et l'archive du site sont publiés en Release GitHub sous des noms
-fixes. Les classeurs Excel, français et anglais, sont réservés aux adhérents de l'INR et
-se téléchargent depuis l'espace membre : voir
+La page du clausier sur institutnr.org renvoie vers le site, les PDF et ce dépôt. Chaque
+Release GitHub joint le PDF français, le PDF anglais et l'archive du site sous des noms
+fixes. Les adhérents de l'INR téléchargent les classeurs Excel, français et anglais, depuis
+l'espace membre : voir
 [docs/publication.md](docs/publication.md).
 
 ## Contribuer

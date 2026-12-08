@@ -2,7 +2,7 @@
 
 Le clausier existe en anglais depuis la version 2.1.0 (8 décembre 2026), sous le nom
 **Sustainable IT Procurement Clause Book**. Il s'adresse aux groupes internationaux et aux
-lecteurs non francophones, en Belgique et en Suisse notamment. **La version française fait
+lecteurs non francophones, en Belgique et en Suisse par exemple. **La version française fait
 foi** : chaque texte anglais en dérive et le dit.
 
 | Livrable anglais | Où |
@@ -172,8 +172,8 @@ cité sans lien, par ses `motifs` (expressions régulières cherchées dans le t
 en-tête).
 
 `tests/test_references.py` échoue si une adresse citée manque à la liste ou si une
-référence n'est citée nulle part. Une nouvelle source dans une clause ou une note
-d'adaptation demande donc une entrée dans la liste :
+référence ne sert à aucune clause ni aucune page. Si vous citez une nouvelle source dans une
+clause ou une note d'adaptation, ajoutez-la à la liste :
 
 ```yaml
   - id: en-45554
@@ -187,6 +187,7 @@ d'adaptation demande donc une entrée dans la liste :
 
 ## Relecture
 
-Chaque segment a été relu par un relecteur distinct de l'auteur de la traduction, puis
-l'ensemble a été relu avant publication (code et cohérence du contenu). Les décisions de
+Pour chaque segment, un relecteur distinct de l'auteur de la traduction a relu le texte.
+Deux relecteurs ont ensuite repris l'ensemble avant publication, l'un pour le code, l'autre
+pour la cohérence du contenu. Les décisions de
 l'INR et les choix de traduction figurent dans le glossaire et dans le CHANGELOG.

@@ -8,7 +8,7 @@ make install          # .venv + requirements.txt
 
 Outils facultatifs : `pdftotext` (paquet poppler) pour `make integrity`, LibreOffice pour le
 test de recalcul du classeur, Pango pour le PDF anglais, Node.js pour le test du script du
-site. Les tests concernés sont ignorés s'ils manquent ; la CI les lance tous.
+site. Sans eux, les tests concernés s'arrêtent sans échouer ; la CI les lance tous.
 
 ## Cycle courant
 
