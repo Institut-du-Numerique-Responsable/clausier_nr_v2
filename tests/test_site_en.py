@@ -165,7 +165,7 @@ class TestPagesEn(unittest.TestCase):
     def test_bandeau_traduction_et_lien_fr(self):
         for p in (SITE / "en").rglob("*.html"):
             h = p.read_text(encoding="utf-8")
-            self.assertIn("English translation and international adaptation of version 2.0. "
+            self.assertIn("English translation and international adaptation of version 2.1. "
                           "The French version prevails.", h, p)
         page = Page(SITE / "en/clausier/clauses/COM-E-01/index.html")
         fr = [a for t, a in page.liens if t == "a" and a.get("hreflang") == "fr" and "bascule" not in a.get("class", "")]

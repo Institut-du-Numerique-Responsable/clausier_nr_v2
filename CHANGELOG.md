@@ -7,9 +7,7 @@ Ce fichier suit les versions du **contenu** du clausier. Format inspiré de
 
 Rien pour l'instant.
 
-## 2.1.0 (en préparation)
-
-Publication prévue à la fin de la traduction anglaise.
+## 2.1.0 (8 décembre 2026)
 
 ### Ajouté
 

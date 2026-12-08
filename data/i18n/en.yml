@@ -178,7 +178,7 @@ pages:
     workbook of the Clausier Numérique Responsable V2. The workbook and the site reuse his column
     model, his classification by segment, sub-segment and phase, and his categorised glossary.</p>
     <h2>English version</h2>
-    <p>This English version is a translation and international adaptation of version 2.0 of the
+    <p>This English version is a translation and international adaptation of version 2.1 of the
     Clausier Numérique Responsable. Where a clause refers to French law or a French standard, an
     “Adaptation note” names the international equivalent. The French version prevails.</p>
     <h2 id="reutiliser">Reusing the clause book</h2>
@@ -232,7 +232,7 @@ llms:
   robots_entete: "# Clausier Numérique Responsable: content under the CC BY 4.0 licence, to be credited."
   robots_index: "# Index for generative engines, English: /en/llms.txt"
   robots_complet: "# Full text of the clause book, English: /en/llms-full.txt"
-  presentation: "Library of ready-made clauses: each organisation takes what it needs and adapts it to its context (tender, RFI, RFP, specifications, contract). Each clause offers two levels: Level 1 (Must have) and Level 2 (Nice to have). English translation and international adaptation of version 2.0; the French version prevails."
+  presentation: "Library of ready-made clauses: each organisation takes what it needs and adapts it to its context (tender, RFI, RFP, specifications, contract). Each clause offers two levels: Level 1 (Must have) and Level 2 (Nice to have). English translation and international adaptation of version 2.1; the French version prevails."
   licence: "Licence: {nom}. Cite as: {attribution}"
   documents: "## Documents"
   texte_integral: "Full text of all clauses (Markdown)"
@@ -324,7 +324,7 @@ excel:
       - "This model clause book helps specifiers and buyers draft tender documents and assess bids rigorously and objectively."
       - "For each segment, it offers two parts: criteria expected before contract award, written as a questionnaire (RFI/RFP) to select and assess bidders; and requirements the contractor must meet over the life of the contract, to include in the contract documents (contract terms and technical specifications)."
       - "Where possible, each criterion has two levels: a baseline “Must have” level (Level 1) and a more ambitious “Nice to have” level (Level 2)."
-      - "English translation and international adaptation of version 2.0 of the Clausier Numérique Responsable. Where a clause refers to French law or a French standard, the “Adaptation note” column names the international equivalent. The French version prevails."
+      - "English translation and international adaptation of version 2.1 of the Clausier Numérique Responsable. Where a clause refers to French law or a French standard, the “Adaptation note” column names the international equivalent. The French version prevails."
     h_mode: "How to use the workbook"
     mode:
       - "1. “{catalogue}” sheet: all clauses, with their full text. Use the filter arrows in the headers (Segment, Sub-segment, Part…) to view a scope."
@@ -360,7 +360,7 @@ excel:
     citer: "Cite as: {attribution}"
   pied: "&A — page &P / &N"
   proprietes:
-    description: "Generated from the Markdown repository of the clause book. English translation and international adaptation of version 2.0; the French version prevails. Workbook based on the structuring work of Paul Saulnier."
+    description: "Generated from the Markdown repository of the clause book. English translation and international adaptation of version 2.1; the French version prevails. Workbook based on the structuring work of Paul Saulnier."
     mots_cles: "sustainable IT; procurement; clause book; RFI; RFP; tender specifications"
 
 # PDF (scripts/build_pdf.py, English only).

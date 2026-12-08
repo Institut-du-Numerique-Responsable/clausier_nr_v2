@@ -1,7 +1,7 @@
 # English metadata (translation of data/metadata.yml). Merged over the French file: only
 # the keys below change; configuration (links, repository, analytics, keys) stays French.
 traduction:
-  source_sha256: 'b7c40783af9d4a963693d7dae94cfd7953c46f28e067119aaeefb869d7b80a87'
+  source_sha256: '7f6ffe4edf2c9360bee17479f8e6c07d41b56ea96010a7a8db6dcd69199ff401'
   date: '2026-12-08'
 
 titre: "Sustainable IT Procurement Clause Book"

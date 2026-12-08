@@ -1,4 +1,4 @@
-# Clausier Numérique Responsable V2.0
+# Clausier Numérique Responsable V2.1
 
 > Clausier Numérique Responsable de l'INR et de la FTCC : 102 clauses types pour intégrer le numérique responsable dans les achats IT (RFI/RFP, CCAP/CCTP, contrats). Licence CC BY 4.0.
 
