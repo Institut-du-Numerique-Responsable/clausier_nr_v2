@@ -84,7 +84,8 @@ adaptations:
       EN 301 549 (harmonised European standard, which includes WCAG 2.1 level AA for web
       content); European Accessibility Act, Directive (EU) 2019/882 (applicable since
       28 June 2025); Web Accessibility Directive (EU) 2016/2102 for public sector bodies.
-      RGAA kept as the option for France.
+      RGAA kept as the option for France. WCAG cited first in the English text, RGAA
+      second as the option for France (INR decision, 2026-12-08).
     sources:
       - "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf"
       - "https://eur-lex.europa.eu/eli/dir/2019/882/oj"

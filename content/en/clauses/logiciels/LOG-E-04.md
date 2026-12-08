@@ -11,7 +11,7 @@ traduction:
 
 ## Deliverables
 
-**Statement of compliance, audit reports (RGAA/WCAG) and third-party certifications.**
+**Statement of compliance, audit reports (WCAG/RGAA) and third-party certifications.**
 
 ## Level 1 (Must have)
 

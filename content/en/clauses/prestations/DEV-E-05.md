@@ -11,7 +11,7 @@ traduction:
 
 ## Comments
 
-**Compliance and Accessibility by default:** the Contractor undertakes to deliver a digital SOLUTION (software, website, application) strictly compliant with the applicable accessibility standards (RGAA 4.1 at level AA in France, or WCAG 2.1). This "by design" accessibility requirement applies to the standard interface and to any specific development or graphic adaptation made on behalf of the COMPANY. The SOLUTION must guarantee full interoperability with assistive technologies (screen readers, Braille displays, alternative navigation devices) and allow display customisation (font size, contrast) without loss of information.
+**Compliance and Accessibility by default:** the Contractor undertakes to deliver a digital SOLUTION (software, website, application) strictly compliant with the applicable accessibility standards (WCAG 2.1, or RGAA 4.1 at level AA in France). This "by design" accessibility requirement applies to the standard interface and to any specific development or graphic adaptation made on behalf of the COMPANY. The SOLUTION must guarantee full interoperability with assistive technologies (screen readers, Braille displays, alternative navigation devices) and allow display customisation (font size, contrast) without loss of information.
 
 ## Deliverables
 
@@ -24,7 +24,7 @@ To validate the solution technically, the service provider must provide:
 
 ## Level 1 (Must have)
 
-- RGAA/WCAG technical compliance: achieve a compliance rate of at least 50% (level AA) from the initial delivery.
+- WCAG/RGAA technical compliance: achieve a compliance rate of at least 50% (level AA) from the initial delivery.
 - Full keyboard navigation: all features must be usable without a mouse.
 - Correction of critical blockers: no so-called "blocking" error (e.g. missing focus, unlabelled forms, insufficient contrast) may remain at production release.
 - Verified support for the main screen readers (NVDA, JAWS, VoiceOver).

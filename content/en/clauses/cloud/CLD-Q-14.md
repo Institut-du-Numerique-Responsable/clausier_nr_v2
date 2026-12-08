@@ -12,7 +12,7 @@ traduction:
 ## Requirement
 
 - Applicable only to SAAS services or software with user interfaces
-- If the Contractor's company is based in France, reference is made to the RGAA, which is the national standard. If the Contractor's company is not in France, reference is made to the international WCAG standard (in Europe, as incorporated in EN 301 549)
+- If the Contractor's company is not in France, reference is made to the international WCAG standard (in Europe, as incorporated in EN 301 549). If the Contractor's company is based in France, reference is made to the RGAA, which is the national standard
 
 ## Questions
 
@@ -24,7 +24,7 @@ traduction:
 
 ## Level 2 (Nice to have)
 
-Full compliance with WCAG AA (internationally; in Europe, as incorporated in EN 301 549) or RGAA (in France)
+Full compliance with WCAG AA (internationally; in Europe, as incorporated in EN 301 549), or RGAA (in France)
 
 ## Adaptation note
 

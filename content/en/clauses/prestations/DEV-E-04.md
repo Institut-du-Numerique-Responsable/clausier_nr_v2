@@ -11,7 +11,7 @@ traduction:
 
 ## Comments
 
-**Digital Accessibility Skills**: the Contractor undertakes that the staff assigned to the design, development and testing of the digital services have proven expertise in digital accessibility. This skill must be kept up to date with changes to the **RGAA** (French general accessibility improvement framework, in France) and the international **WCAG** standards. The Contractor must demonstrate a continuous training plan for its teams, whose progress will be monitored at each contract committee.
+**Digital Accessibility Skills**: the Contractor undertakes that the staff assigned to the design, development and testing of the digital services have proven expertise in digital accessibility. This skill must be kept up to date with changes to the international **WCAG** standards and, in France, to the **RGAA** (French general accessibility improvement framework). The Contractor must demonstrate a continuous training plan for its teams, whose progress will be monitored at each contract committee.
 
 ## Deliverables
 
@@ -21,7 +21,7 @@ traduction:
 
 ## Level 1 (Must have)
 
-- Mandatory accessibility training: 100% of technical profiles (developers, UX/UI designers) must have attended operational training on the RGAA, the French national framework (in France), or, outside France, on WCAG (in Europe, as incorporated in EN 301 549).
+- Mandatory accessibility training: 100% of technical profiles (developers, UX/UI designers) must have attended operational training on WCAG (in Europe, as incorporated in EN 301 549), or, in France, on the RGAA, the French national framework.
 - Evidence that the teams are aware of the new obligations of the European Accessibility Act (EAA), applicable from June 2025.
 - Evidence of attendance: systematic provision of completion certificates or certificates of attendance.
 

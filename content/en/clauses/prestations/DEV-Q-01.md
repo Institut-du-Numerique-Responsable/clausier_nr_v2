@@ -12,7 +12,7 @@ traduction:
 ## Comments
 
 **Training level of the employees** working on the service
-[If the Contractor's company is based in France, reference is made to the RGAA, which is the national standard. If the Contractor's company is not in France, reference is made to the international WCAG standard (in Europe, as incorporated in EN 301 549)] / Must comply with the WCAG standard
+[If the Contractor's company is not in France, reference is made to the international WCAG standard (in Europe, as incorporated in EN 301 549). If the Contractor's company is based in France, reference is made to the RGAA, which is the national standard] / Must comply with the WCAG standard
 
 ## Questions
 

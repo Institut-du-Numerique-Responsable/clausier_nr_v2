@@ -15,7 +15,7 @@ traduction:
 
 ## Level 1 (Must have)
 
-Publication of a compliant accessibility statement (RGAA in France, or WCAG 2.1 AA, as incorporated in EN 301 549 in Europe).
+Publication of a compliant accessibility statement (WCAG 2.1 AA, as incorporated in EN 301 549 in Europe, or RGAA in France).
 
 ## Level 2 (Nice to have)
 
