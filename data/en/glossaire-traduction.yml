@@ -91,8 +91,11 @@ adaptations:
       - "https://eur-lex.europa.eu/eli/dir/2016/2102"
     verifie: "2026-12-08"
     note: >-
-      Version d'EN 301 549 à confirmer clause par clause : V3.2.1 publiée ; une V4.1.x
-      (WCAG 2.2) est en préparation à l'ETSI. Ne citer une version que si la clause en dépend.
+      EN 301 549 V3.2.1 (WCAG 2.1) harmonisée au titre de la directive 2016/2102 ; V4.1.1
+      (WCAG 2.2), écrite pour l'EAA, publiée le 2 septembre 2026, citation au JO attendue le
+      16 décembre 2026 (https://nda.ie/news/en301549-published, vérifié le 2026-12-08).
+      Ne citer une version que si la clause en dépend ; EN 301 549 couvre plus que WCAG :
+      la citer « as incorporated in EN 301 549 » pour ne pas ajouter d'obligation.
 
   - reference_fr: "RGESN (Référentiel général d'écoconception de services numériques, Arcep / Arcom)"
     clauses: [CLD-Q-11, COM-E-02, DEV-Q-02, LOG-Q-01]
@@ -172,7 +175,7 @@ adaptations:
   - reference_fr: "AFNOR Spec 2314 « IA frugale »"
     clauses: [IA-Q-02, CLD-Q-11]
     equivalent: >-
-      AFNOR Spec 2314, General framework for frugal AI (no international standard yet);
+      AFNOR Spec 2314 on frugal AI (no international standard yet);
       ISO/IEC 42001 already cited by IA-Q-02.
     sources:
       - "https://www.afnor.org/en/news/referential-for-measuring-and-reducing-environmental-impact-of-ia"
@@ -303,3 +306,10 @@ signalements:
   - "MAT-Q-01 à MAT-Q-07 : casse « Energy star » du V2 harmonisée en « Energy Star », comme en MAT-E-03."
   - "MAT-Q-13 : « RoHS-3 anticipé » traduit fidèlement (« Early RoHS-3 compliance ») ; la directive déléguée (UE) 2015/863, dite RoHS 3, s'applique depuis le 22 juillet 2019."
   - "Indice de réparabilité (vérifié le 2026-12-08, economie.gouv.fr du 18/08/2026, ecologie.gouv.fr) : obligatoire pour ordinateurs portables, tondeuses, lave-vaisselle, aspirateurs, nettoyeurs haute pression ; remplacé depuis 2025 par l'indice de durabilité pour téléviseurs et lave-linge ; abrogé pour les smartphones (arrêté du 26 juin 2025). MAT-Q-04 (smartphones) cite donc un indice qui ne s'applique plus en France : traduit fidèlement, signalé dans la note."
+  - "Segment cloud, note 20 : coquille « Carbon Usage Effectivenes » corrigée en « Effectiveness »."
+  - "CLD-Q-04 : « Hébergement en Europe (ou France) » : la France devient « le pays de l'Entreprise (France dans la version française) », comme COM-Q-14 ; note d'adaptation."
+  - "CLD-E-01, CLD-Q-11 : gras et italiques imbriqués du V2 simplifiés (artefacts de conversion), sans changer les mots mis en valeur."
+  - "Segment cloud : « l'entreprise » (acheteur) traduit « the Company » (règle de la tâche 8) ; « le Client » traduit « the Customer » ; « SOLUTION » en capitales gardé."
+  - "CLD-Q-08 : coquille « équivalant » traduite « equivalent »."
+  - "CLD-Q-11 : le V2 demande « les 78 critères prioritaires du RGESN » ; la version 2024 compte 78 critères dont 30 « Top priority ». Traduit fidèlement, signalé dans la note."
+  - "Termes GHG Protocol : « location-based » / « market-based » en minuscules avec trait d'union."
