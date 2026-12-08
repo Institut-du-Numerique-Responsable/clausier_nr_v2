@@ -4,10 +4,10 @@ Généré par `python scripts/traduction.py etat`. Ne pas modifier à la main.
 
 | Indicateur | Valeur |
 |---|---|
-| Clauses traduites | 27/102 |
-| Textes manquants (clauses, pages, données) | 93 |
+| Clauses traduites | 51/102 |
+| Textes manquants (clauses, pages, données) | 68 |
 | Traductions périmées | 0 |
-| Clauses adaptées à l'international | 9 |
+| Clauses adaptées à l'international | 17 |
 
 ## Traductions périmées
 
@@ -29,33 +29,17 @@ Aucune.
 - COM-Q-14
 - COM-E-02
 - COM-E-05
+- MAT-Q-04
+- MAT-Q-10
+- MAT-Q-16
+- MAT-Q-17
+- MAT-E-02
+- MAT-E-04
+- MAT-E-05
+- MAT-E-07
 
 ## Textes manquants
 
-- MAT-Q-01
-- MAT-Q-02
-- MAT-Q-03
-- MAT-Q-04
-- MAT-Q-05
-- MAT-Q-06
-- MAT-Q-07
-- MAT-Q-08
-- MAT-Q-09
-- MAT-Q-10
-- MAT-Q-11
-- MAT-Q-12
-- MAT-Q-13
-- MAT-Q-14
-- MAT-Q-15
-- MAT-Q-16
-- MAT-Q-17
-- MAT-E-01
-- MAT-E-02
-- MAT-E-03
-- MAT-E-04
-- MAT-E-05
-- MAT-E-06
-- MAT-E-07
 - CLD-Q-01
 - CLD-Q-02
 - CLD-Q-03
@@ -117,7 +101,6 @@ Aucune.
 - segments/cloud
 - segments/ia
 - segments/logiciels
-- segments/materiels
 - segments/prestations
 - site/accessibilite
 - site/contribuer

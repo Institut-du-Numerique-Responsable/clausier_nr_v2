@@ -128,7 +128,7 @@ adaptations:
     verifie: "2026-12-08"
 
   - reference_fr: "Indice de réparabilité / indice de durabilité (France)"
-    clauses: [IA-Q-09, MAT-E-04, MAT-Q-10]
+    clauses: [IA-Q-09, MAT-E-04, MAT-Q-04, MAT-Q-10]
     equivalent: >-
       EU repairability class (A to E) on the energy label for smartphones and slate tablets,
       Delegated Regulation (EU) 2023/1669 (from 20 June 2025); Ecodesign for Sustainable
@@ -262,10 +262,20 @@ adaptations:
     sources: []
     verifie: "2026-12-08"
 
+  - reference_fr: "Normes PMR (accessibilité des personnes à mobilité réduite)"
+    clauses: [MAT-Q-16]
+    equivalent: >-
+      EN 301 549 (harmonised European standard on ICT accessibility, hardware included),
+      cited as an example; French PMR standards kept as the option for France.
+    sources:
+      - "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf"
+    verifie: "2026-12-08"
+
   - reference_fr: "IRN (Indice de Résilience Numérique, association aDRI)"
     clauses: [COM-E-05]
     equivalent: >-
-      No international equivalent. Kept as IRN, spelt out in the adaptation note.
+      No international equivalent. Kept as IRN, spelt out in the adaptation note. Framework
+      still being consolidated and prospective (INR, 2026-12-08): the note says so.
     sources:
       - "https://digitalresilienceinitiative.org/"
       - "https://digitalresilienceinitiative.org/faq"
@@ -281,3 +291,12 @@ signalements:
   - "COM-Q-03 : « politiques de diversité et d'inclusion santé et sécurité » ambigu, gardé sans virgule."
   - "COM-Q-07 : coquille « Science Based Target Initiative » corrigée en nom officiel « Science Based Targets initiative »."
   - "COM-E-05 : sigle IRN non défini dans le V2 : Indice de Résilience Numérique (aDRI), explicité dans la note d'adaptation. Fiche à créer dans le wiki NR (brouillon dans wiki-nr, branche content/indice-resilience-numerique)."
+  - "MAT-Q-06, MAT-Q-07 : coquille « PLATINIUM » corrigée en nom officiel de la certification 80 PLUS « PLATINUM »."
+  - "MAT-Q-12 : « vide sanitaire » (sens : espace vide dans l'emballage) traduit « void space »."
+  - "MAT-E-05 : gras partiel « **Ra**pport » du V2 non reproduit (artefact de mise en forme)."
+  - "MAT-Q-16 : commentaire « (hauteur, clavier en braille. ?) » gardé tel quel, ponctuation comprise."
+  - "MAT-Q-01 : note 2 vers la page française du TCO Product Finder remplacée par la page anglaise (https://tcocertified.com/product-finder/)."
+  - "MAT-E-04, MAT-Q-04, MAT-Q-10 : aucune correspondance officielle entre la note française sur 10 et les classes de réparabilité UE (A à E) ; l'équivalence est laissée à l'acheteur (note d'adaptation)."
+  - "MAT-Q-01 à MAT-Q-07 : casse « Energy star » du V2 harmonisée en « Energy Star », comme en MAT-E-03."
+  - "MAT-Q-13 : « RoHS-3 anticipé » traduit fidèlement (« Early RoHS-3 compliance ») ; la directive déléguée (UE) 2015/863, dite RoHS 3, s'applique depuis le 22 juillet 2019."
+  - "MAT-Q-04 : à vérifier sur Légifrance : l'étiquette énergie UE aurait remplacé l'indice de réparabilité français pour les smartphones et tablettes (arrêté du 26 juin 2025 cité par la relecture, non lu). Non écrit dans les notes tant que non vérifié."
