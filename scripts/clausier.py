@@ -3,7 +3,14 @@
 
 Module partagé par validate.py, check_integrity.py, build_excel.py et build_site.py.
 Il ne dépend que de PyYAML.
+
+Langues : le français est la source (content/, data/). Une traduction vit dans
+content/<lang>/ et data/<lang>/, avec la même arborescence. Chaque fichier traduit porte
+l'empreinte (SHA-256) du fichier français qu'il traduit : si le français change,
+la traduction est « périmée ». Un texte absent de la traduction est servi en français
+(état « non_traduite »).
 """
+import hashlib
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -13,6 +20,9 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 DATA = ROOT / "data"
+
+LANGUES = ("fr", "en")
+ETATS = ("fr", "traduite", "perimee", "non_traduite")
 
 FRONT_RE = re.compile(r"\A---\n(.*?)\n---\n(.*)\Z", re.S)
 NOTE_DEF_RE = re.compile(r"^\[\^([^\]]+)\]:\s*(.*)$", re.M)
@@ -25,6 +35,10 @@ class Clause:
     titre_corps: str            # titre « # » du corps
     rubriques: list             # [(titre de rubrique, markdown)]
     notes: dict = field(default_factory=dict)  # appel -> texte
+    lang: str = "fr"            # langue du texte servi
+    etat: str = "fr"            # voir ETATS
+    par_champ: dict = field(default_factory=dict)  # champ de colonnes.yml -> markdown
+    source_fr: Path = None      # fichier français traduit (clause anglaise seulement)
 
     @property
     def id(self):
@@ -66,8 +80,31 @@ def parse_clause(path):
     return Clause(path, meta, titre, rubriques, notes)
 
 
-def load_yaml(name):
-    return yaml.safe_load((DATA / name).read_text(encoding="utf-8"))
+def empreinte(path):
+    """SHA-256 d'un fichier texte, fins de ligne normalisées en « \\n »."""
+    texte = Path(path).read_bytes().decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    return hashlib.sha256(texte.encode("utf-8")).hexdigest()
+
+
+def _etat_traduction(meta, source):
+    sha = ((meta or {}).get("traduction") or {}).get("source_sha256")
+    return "traduite" if sha == empreinte(source) else "perimee"
+
+
+def load_yaml(name, lang="fr"):
+    """data/<lang>/<name> s'il existe pour une langue traduite, sinon data/<name>."""
+    path = DATA / name
+    if lang != "fr" and (DATA / lang / name).exists():
+        path = DATA / lang / name
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def etat_yaml(name, lang="en"):
+    """État de la traduction de data/<lang>/<name> face à data/<name>."""
+    path = DATA / lang / name
+    if not path.exists():
+        return "non_traduite"
+    return _etat_traduction(yaml.safe_load(path.read_text(encoding="utf-8")), DATA / name)
 
 
 def segments():
@@ -82,8 +119,32 @@ def section_order():
     return {num: i for i, num in enumerate(order)}
 
 
-def load_clauses(include_archived=True):
+def _par_champ(clause):
+    champ_of = {r["titre"]: r["champ"] for r in load_yaml("colonnes.yml", clause.lang)["rubriques"]}
+    return {champ_of[t]: md for t, md in clause.rubriques if t in champ_of}
+
+
+def _traduire(fr, lang):
+    """Clause servie dans la langue demandée : traduction si elle existe, sinon le français."""
+    path = CONTENT / lang / "clauses" / fr.path.parent.name / fr.path.name
+    if not path.exists():
+        return Clause(fr.path, fr.meta, fr.titre_corps, fr.rubriques, fr.notes,
+                      lang="fr", etat="non_traduite")
+    tr = parse_clause(path)
+    meta = dict(fr.meta)
+    meta["titre"] = tr.meta.get("titre")
+    meta["adaptation"] = bool(tr.meta.get("adaptation", False))
+    meta["traduction"] = tr.meta.get("traduction")
+    return Clause(path, meta, tr.titre_corps, tr.rubriques, tr.notes, lang=lang,
+                  etat=_etat_traduction(tr.meta, fr.path), source_fr=fr.path)
+
+
+def load_clauses(include_archived=True, lang="fr"):
     clauses = [parse_clause(p) for p in sorted((CONTENT / "clauses").rglob("*.md"))]
+    if lang != "fr":
+        clauses = [_traduire(c, lang) for c in clauses]
+    for c in clauses:
+        c.par_champ = _par_champ(c)
     order = section_order()
     clauses.sort(key=lambda c: (order.get(c["section"], 999), c["ordre"] or 0, c.id or ""))
     if not include_archived:
@@ -94,6 +155,21 @@ def load_clauses(include_archived=True):
 def load_page(path):
     meta, body = split_front(path.read_text(encoding="utf-8"))
     return meta, body.strip()
+
+
+def load_page_lang(kind, name, lang="fr"):
+    """Page content/<kind>/<name>.md dans la langue demandée : (meta, corps, état).
+
+    kind : « pages », « segments » ou « site ».
+    """
+    fr = CONTENT / kind / f"{name}.md"
+    if lang == "fr":
+        return (*load_page(fr), "fr")
+    tr = CONTENT / lang / kind / f"{name}.md"
+    if not tr.exists():
+        return (*load_page(fr), "non_traduite")
+    meta, body = load_page(tr)
+    return meta, body, _etat_traduction(meta, fr)
 
 
 def published(clauses):

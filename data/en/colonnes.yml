@@ -1,0 +1,28 @@
+# Titres anglais des rubriques d'une clause (titres « ## » des fichiers content/en/clauses/).
+#
+# Même structure que data/colonnes.yml : chaque titre renvoie au même « champ ».
+# « Adaptation note » est propre à la version anglaise : elle explique comment une
+# référence propre à la France a été adaptée à l'international. Elle ne contient
+# aucune obligation et vient toujours en dernier.
+
+rubriques:
+  - {titre: "Comments", champ: commentaire}
+  - {titre: "Requirement", champ: exigences}
+  - {titre: "Requirements", champ: exigences}
+  - {titre: "Description / Requirement specifications", champ: exigences}
+  - {titre: "Questions", champ: questions}
+  - {titre: "Deliverables", champ: livrables}
+  - {titre: "Level 1 (Must have)", champ: niveau_1}
+  - {titre: "Level 2 (Nice to have)", champ: niveau_2}
+  - {titre: "Adaptation note", champ: note_adaptation}
+
+premiere_colonne: ["Criteria", "Criterion", "Requirements"]
+
+champs:
+  commentaire: "Comments"
+  exigences: "Requirements"
+  livrables: "Deliverables"
+  questions: "Questions"
+  niveau_1: "Level 1 (Must have)"
+  niveau_2: "Level 2 (Nice to have)"
+  note_adaptation: "Adaptation note"
