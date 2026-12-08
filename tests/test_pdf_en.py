@@ -207,6 +207,8 @@ class TestRelease(unittest.TestCase):
     def test_release_joint_le_pdf_anglais(self):
         """La Release jointe au tag porte le PDF anglais sous son nom fixe, lien de la page INR."""
         wf = (ROOT / ".github/workflows/publication.yml").read_text(encoding="utf-8")
+        import yaml
+        yaml.safe_load(wf)   # un workflow invalide ne se déclenche pas : aucune Release
         self.assertIn("libpango-1.0-0", wf)
         # une traduction périmée ne doit pas empêcher la Release française (PDF V2, site)
         etape = wf.split("build_pdf.py")[0].rsplit("- name:", 1)[1]

@@ -51,13 +51,23 @@ Copiez une clause de la même section, changez l'identifiant (numéro libre suiv
 celui d'une clause archivée), mettez `statut: brouillon`, donnez un `ordre` libre dans la
 section, supprimez les blocs `source` et `excel_preparation`. Le comité de pilotage décide de sa validation.
 
+### Version anglaise
+
+La version anglaise (`content/en/`) traduit le français, qui fait foi. Une correction de
+fond se propose sur le français ; la traduction suit. Pour corriger l'anglais seul (faute,
+terme), modifiez le fichier sous `content/en/clauses/<segment>/<ID>.md` sans toucher au bloc
+`traduction` de l'en-tête. Règles et glossaire : [docs/traduction.md](docs/traduction.md).
+
+*English speakers: report an issue in English if you prefer. The French text prevails;
+corrections to the substance of a clause go through the French version first.*
+
 ## 3. Travailler en local
 
 ```sh
 git clone <adresse du dépôt>
 cd clausier_nr_v2
 make install
-make validate test
+make validate validate-en test
 make build serve    # site sur http://127.0.0.1:8000/
 ```
 
