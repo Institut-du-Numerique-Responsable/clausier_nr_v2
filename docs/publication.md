@@ -95,8 +95,8 @@ make indexnow       # envoie les URL du sitemap ; la clé est dans data/metadata
 7. Mettre à jour la page WordPress si un lien change.
 
 Un workflow invalide ne se déclenche pas : GitHub affiche un échec en 0 seconde et ne crée
-aucune Release. `tests/test_pdf_en.py` lit donc `publication.yml` comme YAML. Si un tag a
-été poussé sur un workflow cassé, corrigez le workflow sur `main`, puis déplacez le tag :
+aucune Release. `tests/test_pdf_en.py` lit donc `publication.yml` comme YAML. Si vous avez
+poussé un tag sur un workflow cassé, corrigez le workflow sur `main`, puis déplacez le tag :
 `git tag -d vX.Y.Z && git push origin :refs/tags/vX.Y.Z`, puis recréez-le sur le nouveau
 commit.
 
