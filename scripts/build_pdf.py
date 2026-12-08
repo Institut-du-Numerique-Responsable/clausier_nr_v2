@@ -16,6 +16,7 @@ import argparse
 import html
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -29,6 +30,12 @@ SORTIE = ROOT / "dist/pdf/sustainable-it-procurement-clause-book-v2.pdf"
 LANG = "en"
 
 esc = html.escape
+
+
+def sans_p(rendu):
+    """HTML d'un paragraphe unique sans sa balise <p> (définitions, notes)."""
+    m = re.fullmatch(r"<p>(.*)</p>", rendu.strip(), re.S)
+    return m.group(1) if m else rendu
 
 
 def mdc(texte):
@@ -46,7 +53,8 @@ class Document:
         self.champ_de = {r["titre"]: r["champ"] for lg in ("fr", LANG)
                          for r in clausier.load_yaml("colonnes.yml", lg)["rubriques"]}
         self.noms = clausier.load_yaml("colonnes.yml", LANG)["champs"]
-        self.toc = []   # (ancre, titre, niveau)
+        self.toc = []       # (ancre, titre)
+        self.rendues = []   # identifiants des clauses placées dans les chapitres
 
     # ------------------------------------------------------------ outils
     @staticmethod
@@ -74,7 +82,7 @@ class Document:
 <p class="sous-titre">{esc(self.p["sous_titre"])}</p>
 <ul class="segments-couv">{segments}</ul>
 <p class="version">{esc(self.p["version"].format(version=self.meta["version"]))}</p>
-<p class="licence-couv">CC BY 4.0</p>
+<p class="licence-couv">{esc(self.meta["licence_contenu"]["court"])}</p>
 </section>"""
 
     def credits(self):
@@ -104,7 +112,7 @@ class Document:
             if champ in ("niveau_1", "niveau_2"):
                 continue
             if champ == "note_adaptation":
-                adapt = (f'<aside class="adaptation" aria-label="{esc(t)}"><p class="titre-note">{esc(t)}</p>'
+                adapt = (f'<aside class="adaptation"><p class="titre-note">{esc(t)}</p>'
                          f'{mdc(m)}</aside>')
                 continue
             lignes.append(f'<tr><th scope="row">{esc(t)}</th><td>{mdc(m)}</td></tr>')
@@ -113,14 +121,16 @@ class Document:
         if niv:   # Must have et Nice to have côte à côte, comme dans le V2
             heads = "".join(f'<th scope="col">{esc(t)}</th>' for t, _ in niv)
             cells = "".join(f"<td>{mdc(m)}</td>" for _, m in niv)
-            niveaux = self.bloc(c.etat, f"<thead><tr>{heads}</tr></thead><tbody><tr>{cells}</tr></tbody>",
+            legende = f'<caption class="discrete">{c.id} : {esc(" / ".join(t for t, _ in niv))}</caption>'
+            niveaux = self.bloc(c.etat, f"{legende}<thead><tr>{heads}</tr></thead><tbody><tr>{cells}</tr></tbody>",
                                 "table", f' class="niveaux n{len(niv)}"')
         notes = ""
         if c.notes:
-            notes = '<ol class="notes">' + "".join(
-                f'<li id="n-{c.id}-{n}">[{esc(n)}] {md(t)[3:-4]}</li>' for n, t in c.notes.items()) + "</ol>"
+            notes = self.bloc(c.etat, "".join(f'<li id="n-{c.id}-{esc(n)}">[{esc(n)}] {sans_p(md(t))}</li>'
+                                              for n, t in c.notes.items()), "ol", ' class="notes"')
         titre = self.bloc(c.etat, esc(c["titre"]), "span", ' class="titre-clause"')
         corps = self.bloc(c.etat, "".join(lignes), "tbody")
+        self.rendues.append(c.id)
         return (f'<article class="clause" id="{c.id}"><table class="clause">'
                 f'<caption><span class="ident">{c.id}</span> {titre}</caption>{corps}</table>'
                 f'{niveaux}{adapt}{notes}</article>')
@@ -147,7 +157,7 @@ class Document:
         cats = list(dict.fromkeys(t["categorie"] for t in lex["termes"]))
         out = [f"<p>{esc(lex['introduction'])}</p>"]
         for cat in cats:
-            items = "".join(f"<dt>{esc(t['terme'] or '')}</dt><dd>{md(t['definition'])[3:-4]}</dd>"
+            items = "".join(f"<dt>{esc(t['terme'] or '')}</dt><dd>{sans_p(md(t['definition']))}</dd>"
                             for t in lex["termes"] if t["categorie"] == cat)
             out.append(f"<h2>{esc(cat)}</h2><dl>{items}</dl>")
         return self.chapitre("lexique", self.p["lexique"], "".join(out), etat=etat)
@@ -160,6 +170,13 @@ class Document:
             rendu, etat = self.page_md("pages", name)
             corps.append(self.chapitre(ancre, self.p[cle], rendu, "intro", etat))
         corps += [self.segment(s) for s in self.segs["segments"]]
+        # chaque clause publiée une fois et une seule (un marqueur de section perdu ou répété
+        # dans une introduction de segment traduite ne doit pas passer inaperçu)
+        attendu, vu = Counter(c.id for c in self.clauses), Counter(self.rendues)
+        if vu != attendu:
+            ecarts = sorted((attendu - vu).keys()) + sorted((vu - attendu).keys())
+            raise ValueError("clauses absentes ou en double dans le PDF (marqueur "
+                             f"<!-- clauses section --> d'une introduction de segment) : {', '.join(ecarts)}")
         corps.append(self.lexique())
         rendu, etat = self.page_md("pages", "sources-documentaires")
         corps.append(self.chapitre("sources", self.p["sources"], rendu, etat=etat))

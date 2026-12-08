@@ -72,6 +72,8 @@ aside.adaptation { margin-top: 2mm; padding: 2mm 3mm; background: var(--surface)
 aside.adaptation .titre-note { font-weight: 700; color: var(--gris); margin-bottom: 1mm; }
 ol.notes { font-size: 8.5pt; color: var(--gris); list-style: none; padding: 0; margin-top: 1.5mm; }
 sup { font-size: 7pt; line-height: 0; }
+/* légende lue par les technologies d'assistance, invisible à l'impression */
+caption.discrete { height: 0; overflow: hidden; font-size: 0; line-height: 0; padding: 0; }
 
 /* Lexique */
 dl { margin: 0 0 4mm; }

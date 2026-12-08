@@ -5,6 +5,7 @@ Construit une fois, dans un bac à sable (deux clauses traduites, force=True). I
 WeasyPrint ou poppler (pdftotext, pdfinfo, pdffonts) manquent.
 """
 import importlib.util
+import os
 import re
 import shutil
 import subprocess
@@ -41,6 +42,8 @@ TEXTE = ""
 def setUpModule():
     global TEXTE
     if not OUTILS:
+        if os.environ.get("CI"):   # en CI, un outil manquant est une erreur, pas un test ignoré
+            raise RuntimeError("WeasyPrint (Pango) ou poppler absent du runner CI")
         return
     import build_pdf
     BAC.__enter__()
@@ -101,6 +104,20 @@ class TestPdfEn(unittest.TestCase):
         self.assertRegex(info, r"Title:\s+Sustainable IT Procurement Clause Book")
         self.assertTrue(re.search(rb"/Lang\s*\(en\)", objets_pdf()), "langue du document absente")
 
+    def test_signets_et_pdf_ua(self):
+        objets = objets_pdf()
+        self.assertIn(b"/Outlines", objets)
+        self.assertRegex(objets, rb"pdfuaid:part[^0-9]{0,4}1")
+        nb_chapitres = 3 + len(clausier.load_yaml("segments.yml", "en")["segments"]) + 3
+        titres = re.findall(rb"/Title\s*\(", objets)
+        self.assertGreaterEqual(len(titres), nb_chapitres)
+
+    def test_tables_de_niveaux_legendees(self):
+        import build_pdf
+        html = build_pdf.document(force=True)
+        self.assertEqual(len(re.findall(r'<table class="niveaux[^"]*"[^>]*><caption', html)),
+                         len(re.findall(r'<table class="niveaux', html)))
+
     def test_polices_libres_embarquees(self):
         polices = subprocess.run(["pdffonts", str(PDF)], capture_output=True, text=True, check=True).stdout
         lignes = polices.splitlines()[2:]
@@ -149,6 +166,21 @@ class TestPdfEn(unittest.TestCase):
 
 @unittest.skipUnless(OUTILS, "WeasyPrint ou poppler absent")
 class TestGardePdf(unittest.TestCase):
+    def test_clause_sans_marqueur_refusee(self):
+        """Un segment traduit qui perd un marqueur de section ne fait pas disparaître de clauses."""
+        import build_pdf
+        dest = clausier.CONTENT / "en/segments/cloud.md"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        fr = (clausier.CONTENT / "segments/cloud.md").read_text(encoding="utf-8")
+        corps = re.sub(r'<!-- clauses section="3\.3" -->', "", fr.split("---", 2)[2])
+        dest.write_text("---\ntraduction:\n  source_sha256: '" + "0" * 64 + "'\n  date: '2026-12-08'\n---"
+                        + corps, encoding="utf-8")
+        try:
+            with self.assertRaisesRegex(ValueError, "CLD-E-01"):
+                build_pdf.document(force=True)
+        finally:
+            dest.unlink()
+
     def test_refuse_traduction_incomplete(self):
         import build_excel
         import build_pdf
