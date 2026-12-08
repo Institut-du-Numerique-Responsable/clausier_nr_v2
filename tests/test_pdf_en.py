@@ -201,3 +201,11 @@ class TestGardePdf(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRelease(unittest.TestCase):
+    def test_release_joint_le_pdf_anglais(self):
+        """La Release jointe au tag porte le PDF anglais sous son nom fixe, lien de la page INR."""
+        wf = (ROOT / ".github/workflows/publication.yml").read_text(encoding="utf-8")
+        self.assertIn("libpango-1.0-0", wf)
+        self.assertIn("python scripts/build_pdf.py --out dist/release/sustainable-it-procurement-clause-book-v2.pdf", wf)
