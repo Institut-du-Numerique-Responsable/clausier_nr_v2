@@ -23,9 +23,13 @@ descriptions:
   "mode-emploi/": "Mode d'emploi du clausier : trouvez les clauses utiles à votre achat IT, sélectionnez-les, puis exportez-les pour votre consultation ou votre contrat."
   "methodologie/": "Méthodologie du clausier : d'où viennent les textes, comment l'INR les contrôle face au document V2 et les tient à jour, version anglaise comprise."
   "contribuer/": "Contribuer au clausier numérique responsable : signalez une erreur, proposez une modification ou une nouvelle clause, avec ou sans compte GitHub."
+  "faq/": "Questions fréquentes sur le clausier numérique responsable : usage dans un appel d'offres ou un marché public, licence, niveaux, version anglaise."
   "accessibilite/": "Déclaration d'accessibilité du site du clausier numérique responsable : état de conformité au RGAA 4.1, contenus non accessibles et contact."
 titre_site: "Clausier Numérique Responsable"
 separateur_titre: " — "
+mise_a_jour: "Mis à jour le {date}"
+mois: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+format_date: "{j} {mois} {a}"
 
 # Lien de bascule vers l'autre langue (en-tête de chaque page).
 bascule:
@@ -66,7 +70,7 @@ gabarit:
     <p>Propositions : <a href="mailto:{contact}">{contact}</a></p></div>
     <div><p><a href="{r}comment-lire/">Comment lire le clausier</a></p><p><a href="{r}lexique/">Lexique</a></p>
     <p><a href="{r}sources/">Sources documentaires</a></p><p><a href="{r}references/">Références citées</a></p><p><a href="{r}methodologie/">Méthodologie</a></p>
-    <p><a href="{r}versions/">Historique des versions</a></p></div>
+    <p><a href="{r}versions/">Historique des versions</a></p><p><a href="{r}faq/">Questions fréquentes</a></p></div>
     <div><p><a href="{r}credits/">Crédits</a></p><p><a href="{r}mentions-legales/">Mentions légales</a></p>
     <p><a href="{r}accessibilite/">Accessibilité : non conforme</a></p>
     <p><a href="{r}cookies/">Cookies et données personnelles</a></p>
@@ -165,6 +169,7 @@ pages:
   mentions_legales: "Mentions légales"
   accessibilite: "Déclaration d'accessibilité"
   cookies: "Cookies et données personnelles"
+  faq: "Questions fréquentes"
   note_source: '<p class="discret">Texte du Clausier Numérique Responsable V2.</p>'
   comment_lire: "Comment lire le clausier"
   sources: "Sources documentaires"

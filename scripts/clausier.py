@@ -10,8 +10,10 @@ l'empreinte (SHA-256) du fichier français qu'il traduit : si le français chang
 la traduction est « périmée ». Un texte absent de la traduction est servi en français
 (état « non_traduite »).
 """
+import functools
 import hashlib
 import re
+import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -84,6 +86,39 @@ def empreinte(path):
     """SHA-256 d'un fichier texte, fins de ligne normalisées en « \\n »."""
     texte = Path(path).read_bytes().decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
     return hashlib.sha256(texte.encode("utf-8")).hexdigest()
+
+
+@functools.lru_cache(maxsize=1)
+def _dates_git():
+    """Chemin relatif au dépôt -> date ISO du dernier commit qui l'a modifié (un seul appel git)."""
+    try:
+        out = subprocess.run(["git", "log", "--format=@%cs", "--name-only", "--", "content", "data"],
+                             cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    dates, courante = {}, None
+    for ligne in out.splitlines():
+        if ligne.startswith("@"):
+            courante = ligne[1:]
+        elif ligne and courante:
+            dates.setdefault(ligne, courante)   # git log va du plus récent au plus ancien
+    return dates
+
+
+def date_maj(*chemins):
+    """Date ISO de la dernière modification versionnée d'un ou plusieurs fichiers ; sans
+    chemin, de tout le contenu (content/, data/). None hors d'un dépôt Git."""
+    dates = _dates_git()
+    if not chemins:
+        return max(dates.values(), default=None)
+    rels = []
+    for c in map(Path, chemins):
+        try:
+            rels.append(str(c.resolve().relative_to(ROOT)) if c.is_absolute() else str(c))
+        except ValueError:   # fichier hors du dépôt (bac à sable des tests) : pas de date
+            continue
+    trouvees = [dates[r] for r in rels if r in dates]
+    return max(trouvees, default=None)
 
 
 def _etat_traduction(meta, source):

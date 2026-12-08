@@ -338,13 +338,16 @@ class TestNonRegressionFrancais(unittest.TestCase):
     DOSSIER = ROOT / "tests/donnees/reference-fr-pages"
 
     def test_pages_de_reference_identiques(self):
-        """Pages entières du site français, empreinte des ressources neutralisée.
+        """Pages entières du site français, empreinte des ressources et dates neutralisées.
 
         Un changement voulu du site français se constate ici : régénérer la référence avec
         CLAUSIER_MAJ_REFERENCE=1 python -m unittest tests.test_livrables, puis relire le diff."""
         maj = os.environ.get("CLAUSIER_MAJ_REFERENCE") == "1"
         for src, nom in self.PAGES.items():
             texte = re.sub(r"\?v=[0-9a-f]{10}", "?v=X", (TMP / "site" / src).read_text(encoding="utf-8"))
+            # dates de mise à jour : elles suivent l'historique Git, pas le rendu
+            texte = re.sub(r'<time datetime="[^"]*">[^<]*</time>', "<time>DATE</time>", texte)
+            texte = re.sub(r'"dateModified":"[^"]*"', '"dateModified":"DATE"', texte)
             ref = self.DOSSIER / nom
             if maj:
                 ref.parent.mkdir(parents=True, exist_ok=True)
