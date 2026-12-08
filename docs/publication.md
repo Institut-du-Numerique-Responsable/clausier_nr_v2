@@ -32,8 +32,15 @@ Depuis le 7 décembre 2026, le classeur Excel ne se télécharge que depuis l'es
 (page « Ressources INR » de members.isit-europe.org). Ni le site ni les Releases ne le
 publient ; un test vérifie que `dist/site/` ne contient aucun `.xlsx`.
 
-- Le mu-plugin `inr-member-clausier-download.php` (dépôt du site membres) sert le fichier
-  aux adhérents connectés, après contrôle du nonce.
+- Le mu-plugin `inr-member-clausier-download.php` (site membres, cluster128) sert les
+  fichiers aux adhérents connectés. Adresses stables, utilisables dans une page :
+  `/wp-admin/admin-post.php?action=inr_clausier_download` pour le classeur français,
+  la même avec `&lang=en` pour le classeur anglais. Le paramètre choisit dans une liste
+  fermée de deux fichiers ; il ne compose jamais un chemin.
+- La page « Clausier Numérique Responsable » de l'espace membre (ID 34434, champs ACF
+  `responsable_projet` et `presentation_realisation`) propose les deux langues : site,
+  PDF et classeur. La page institutnr.org (ID 9260, champ `responsable_projet`) propose
+  les deux PDF et le lien vers le site anglais.
 - Le fichier se trouve hors de la racine web de l'espace membre, dans le dossier privé des
   téléchargements adhérents (sous-dossier `clausier-numerique-responsable`).
 - Pour une nouvelle version : `make excel excel-en`, puis remplacer les fichiers dans ce
