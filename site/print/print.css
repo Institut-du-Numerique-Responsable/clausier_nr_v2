@@ -1,0 +1,79 @@
+/* PDF anglais du clausier (scripts/build_pdf.py, WeasyPrint). A4, police libre Carlito (OFL).
+   Couleurs de la charte INR, comme le site : voir site/assets/style.css. */
+@font-face { font-family: "Carlito"; src: url("polices/Carlito-Regular.ttf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Carlito"; src: url("polices/Carlito-Bold.ttf"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Carlito"; src: url("polices/Carlito-Italic.ttf"); font-weight: 400; font-style: italic; }
+
+:root { --bleu: #194f6e; --encre: #173b4f; --sarcelle: #147d78; --gris: #55707e; --surface: #f4f8f8; --filet: #d8e3e6; }
+
+@page {
+  size: A4;
+  margin: 22mm 18mm 20mm 20mm;
+  @top-left { content: string(doc); font: 8pt "Carlito"; color: #55707e; }
+  @top-right { content: string(chapitre); font: 8pt "Carlito"; color: #55707e; }
+  @bottom-right { content: counter(page); font: 9pt "Carlito"; color: #173b4f; }
+}
+@page couverture { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; } }
+@page :blank { @top-left { content: none; } @top-right { content: none; } }
+
+html { font-family: "Carlito", sans-serif; font-size: 10pt; line-height: 1.4; color: var(--encre); }
+body { string-set: doc attr(data-titre); margin: 0; }
+a { color: var(--bleu); text-decoration: none; }
+p { margin: 0 0 2.5mm; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 5mm; }
+h1, h2, h3, h4 { color: var(--bleu); line-height: 1.2; break-after: avoid; }
+h2, h3, h4 { bookmark-level: none; }
+
+/* Couverture : un bandeau bleu, le titre, les six segments */
+.couverture { page: couverture; height: 297mm; padding: 38mm 22mm 24mm 34mm; border-left: 14mm solid var(--bleu);
+  break-after: page; bookmark-level: none; position: relative; box-sizing: border-box; }
+.couverture .editeurs { font-size: 10pt; color: var(--gris); margin-bottom: 30mm; }
+.couverture .titre-doc { font-size: 34pt; font-weight: 700; margin: 0 0 6mm; max-width: 140mm; bookmark-level: none; }
+.couverture .sous-titre { font-size: 15pt; color: var(--encre); max-width: 130mm; margin-bottom: 18mm; }
+.segments-couv { list-style: none; padding: 0; border-top: 1px solid var(--filet); max-width: 120mm; }
+.segments-couv li { padding: 2mm 0; border-bottom: 1px solid var(--filet); color: var(--sarcelle); font-weight: 700; }
+.couverture .version { position: absolute; bottom: 30mm; left: 34mm; font-size: 10pt; width: 130mm; margin: 0; }
+.couverture .licence-couv { position: absolute; bottom: 22mm; left: 34mm; font-size: 9pt; color: var(--gris); margin: 0; }
+
+/* Crédits et sommaire */
+.credits { break-after: page; padding-top: 70mm; }
+.credits h2 { font-size: 14pt; bookmark-level: 1; }
+.credits .citer { font-weight: 700; }
+.sommaire { break-after: page; }
+.sommaire h2 { font-size: 20pt; margin: 0 0 8mm; bookmark-level: 1; }
+.sommaire ol { list-style: none; padding: 0; }
+.sommaire li { padding: 1.4mm 0; border-bottom: 1px solid var(--filet); }
+.sommaire a { color: var(--encre); }
+.sommaire a::after { content: leader(".") " " target-counter(attr(href), page); color: var(--gris); }
+
+/* Chapitres */
+.chapitre-bloc { break-before: page; }
+h1.chapitre { font-size: 20pt; margin: 0 0 6mm; padding-bottom: 3mm; border-bottom: 3px solid var(--sarcelle);
+  string-set: chapitre content(); bookmark-level: 1; }
+.segment-bloc h2 { font-size: 12pt; margin: 7mm 0 3mm; bookmark-level: 2; bookmark-label: content(); }
+.repli { color: var(--gris); font-style: italic; }
+
+/* Clauses : une table par clause, niveaux côte à côte, note d'adaptation sous la table */
+article.clause { margin: 0 0 7mm; }
+table { border-collapse: collapse; width: 100%; }
+table.clause caption { caption-side: top; text-align: left; font-weight: 700; color: var(--bleu); font-size: 11pt;
+  padding: 0 0 1.5mm; break-after: avoid; }
+table.clause .ident { color: var(--sarcelle); margin-right: 2mm; }
+table.clause th, table.clause td { border-top: 1px solid var(--filet); padding: 1.6mm 2mm; vertical-align: top; text-align: left; }
+table.clause th { width: 30%; background: var(--surface); font-weight: 700; color: var(--encre); }
+table.clause td p:last-child, table.niveaux td p:last-child { margin-bottom: 0; }
+tr { break-inside: avoid; }
+table.niveaux { table-layout: fixed; margin-top: 0; }
+table.niveaux th { padding: 1.6mm 2mm 1mm; text-align: left; border-top: 3px solid var(--bleu); color: var(--bleu); }
+table.niveaux.n2 th + th { border-top-color: var(--sarcelle); color: var(--sarcelle); }
+table.niveaux td { padding: 0 2mm 1.6mm; vertical-align: top; border-bottom: 1px solid var(--filet); }
+table.niveaux.n2 td { width: 50%; }
+aside.adaptation { margin-top: 2mm; padding: 2mm 3mm; background: var(--surface); border-left: 3px solid var(--gris); break-inside: avoid; }
+aside.adaptation .titre-note { font-weight: 700; color: var(--gris); margin-bottom: 1mm; }
+ol.notes { font-size: 8.5pt; color: var(--gris); list-style: none; padding: 0; margin-top: 1.5mm; }
+sup { font-size: 7pt; line-height: 0; }
+
+/* Lexique */
+dl { margin: 0 0 4mm; }
+dt { font-weight: 700; margin-top: 2mm; break-after: avoid; }
+dd { margin: 0 0 1mm 0; }

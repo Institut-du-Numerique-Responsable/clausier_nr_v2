@@ -1,8 +1,8 @@
-# Commandes du projet. Prérequis : Python 3.10+ ; poppler (pdftotext) et LibreOffice
+# Commandes du projet. Prérequis : Python 3.10+, Pango (PDF anglais : brew install pango) ; poppler (pdftotext) et LibreOffice
 # sont facultatifs (contrôle d'intégrité face au PDF, test de recalcul du classeur).
 PY ?= .venv/bin/python
 
-.PHONY: install validate validate-en traduction integrity excel excel-en site build test serve visuels deploy-essai deploy indexnow clean
+.PHONY: install validate validate-en traduction integrity excel excel-en pdf-en site build test serve visuels deploy-essai deploy indexnow clean
 
 install:            ## crée l'environnement Python et installe les dépendances
 	python3 -m venv .venv
@@ -25,6 +25,9 @@ excel:              ## génère dist/excel/Clausier-Numerique-Responsable-V2.xls
 
 excel-en:           ## génère le classeur anglais (refusé tant que la traduction est incomplète)
 	$(PY) scripts/build_excel.py --lang en
+
+pdf-en:             ## génère le PDF anglais (refusé tant que la traduction est incomplète)
+	$(PY) scripts/build_pdf.py
 
 site: excel         ## génère le site dans dist/site/
 	$(PY) scripts/build_site.py

@@ -357,3 +357,28 @@ excel:
   proprietes:
     description: "Generated from the Markdown repository of the clause book. English translation and international adaptation of version 2.0; the French version prevails. Workbook based on the structuring work of Paul Saulnier."
     mots_cles: "sustainable IT; procurement; clause book; RFI; RFP; tender specifications"
+
+# PDF (scripts/build_pdf.py, English only).
+pdf:
+  sous_titre: "Model clauses to embed sustainable IT in IT procurement"
+  version: "Version {version}. English translation and international adaptation of the Clausier Numérique Responsable."
+  editeurs: "French Tech Corporate Community (FTCC)<br>Institut du Numérique Responsable (INR)"
+  h_credits: "Credits and licence"
+  traduction: "This document is the English translation and international adaptation of version {version} of the Clausier Numérique Responsable, published in French by the FTCC and the INR. Where a clause refers to French law or a French standard, an “Adaptation note” under the clause names the international equivalent. The French version prevails."
+  licence: "Licence {licence_court}: you may copy, adapt and share the clauses, including for commercial purposes, provided you credit the source, link to the licence and state your changes."
+  citer: "Cite as: {attribution}"
+  liens: "Online version: {site}<br>Original document, in French: {pdf}"
+  contact: "Suggestions for updates: {contact}"
+  sommaire: "Contents"
+  introduction: "Introduction"
+  enjeux: "Issues and objectives"
+  approche: "The approach"
+  comment_lire: "How to read the clause book"
+  lexique: "Glossary"
+  sources: "Reference documents"
+  remerciements: "Acknowledgements"
+  terme: "Term"
+  definition: "Definition"
+  notes: "Notes"
+  page: "Page"
+  francais_seulement: "Not yet translated: French text."

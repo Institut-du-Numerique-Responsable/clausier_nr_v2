@@ -81,6 +81,18 @@ def cles_manquantes(ref, autre, pre=""):
     return out
 
 
+def exiger_traduction(lang):
+    """Lève TraductionIncomplete si un texte de la langue manque ou est périmé.
+
+    Commun au classeur et au PDF : fichiers figés qui circulent hors du site."""
+    import traduction
+    if not traduction.complete(lang):
+        e = traduction.etat(lang)
+        raise TraductionIncomplete(
+            f"traduction {lang} incomplète : {len(e['manquantes'])} texte(s) manquant(s), "
+            f"{len(e['perimees'])} périmé(s) ; voir docs/audit/rapport-traduction.md")
+
+
 def sortie(lang="fr"):
     """Chemin par défaut du classeur d'une langue."""
     return DIST / clausier.load_yaml(f"i18n/{lang}.yml")["excel"]["fichier"]
@@ -368,12 +380,7 @@ def build(out=None, preselect=(), lang="fr", force=False):
             raise TraductionIncomplete(f"libellés {lang} du classeur manquants (data/i18n/{lang}.yml, "
                                        f"clé excel) : {', '.join(manque)}")
     if lang != "fr" and not force:
-        import traduction
-        if not traduction.complete(lang):
-            e = traduction.etat(lang)
-            raise TraductionIncomplete(
-                f"traduction {lang} incomplète : {len(e['manquantes'])} texte(s) manquant(s), "
-                f"{len(e['perimees'])} périmé(s) ; voir docs/audit/rapport-traduction.md")
+        exiger_traduction(lang)
     out = Path(out) if out else sortie(lang)
     cl = Classeur(lang)
     meta = clausier.load_yaml("metadata.yml", lang)
