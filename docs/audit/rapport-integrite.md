@@ -16,6 +16,7 @@ Référence : **le PDF V2 fait foi** (`sources/originaux/clausier-numerique-resp
 | Clauses sans équivalent dans le V2 | 0 |
 | Paragraphes hors tableaux du V2 | 144 |
 | Paragraphes ou titres introuvables dans content/ | 0 |
+| Paragraphes hors tableaux modifiés avec journal | 1 |
 | Clauses dont un mot manque dans le texte du PDF | 2 |
 | Segments de 20 lettres comparés au PDF | 2680 |
 | … retrouvés tels quels | 2622 |
@@ -26,6 +27,10 @@ Référence : **le PDF V2 fait foi** (`sources/originaux/clausier-numerique-resp
 
 - MAT-Q-04 : Niveau 1 (Must have)
 - DEV-Q-02 : Niveau 1 (Must have)
+
+## Textes hors tableaux modifiés (journal « modifications »)
+
+- Cadre légal : Ces solutions doivent répondre à la définition de l'AI Act européen : « un s
 
 ## Segments à relire dans le PDF
 

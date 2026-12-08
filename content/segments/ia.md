@@ -2,6 +2,10 @@
 titre_source: 6. ACHATS IA/IAG
 source:
   document: clausier-numerique-responsable-v2.odt
+modifications:
+- date: '2026-12-08'
+  description: "6.2.1 : la définition attribuée à l'AI Act était une paraphrase ; remplacée par le texte officiel de l'article 3, point 1, du règlement (UE) 2024/1689 (EUR-Lex, JO L du 12.7.2024)."
+  texte_v2: "Cadre légal : Ces solutions doivent répondre à la définition de l'AI Act européen : « un système automatisé qui, grâce à des données et à l’adaptation autonome, génère des prédictions, recommandations ou décisions impactant les environnements physiques et virtuels. »"
 ---
 
 ## 6.1 Définition
@@ -41,7 +45,7 @@ Afin d'appliquer les clauses de responsabilité adéquates, il est essentiel de 
 
 Ce segment concerne les outils directement intégrables aux processus métiers (ex : chatbots de relation client, outils de détection d'anomalies, assistants de rédaction).
 
-- Cadre légal : Ces solutions doivent répondre à la définition de l'AI Act européen : « un système automatisé qui, grâce à des données et à l’adaptation autonome, génère des prédictions, recommandations ou décisions impactant les environnements physiques et virtuels. »
+- Cadre légal : Ces solutions doivent répondre à la définition du système d'IA de l'AI Act européen (règlement (UE) 2024/1689, article 3, point 1) : « un système automatisé qui est conçu pour fonctionner à différents niveaux d’autonomie et peut faire preuve d’une capacité d’adaptation après son déploiement, et qui, pour des objectifs explicites ou implicites, déduit, à partir des entrées qu’il reçoit, la manière de générer des sorties telles que des prédictions, du contenu, des recommandations ou des décisions qui peuvent influencer les environnements physiques ou virtuels ».
 - Point d'attention : L'acheteur doit ici se focaliser sur l'éthique algorithmique et la sobriété des usages.
 
 ### 6.2.2 Accès aux Modèles de Fondation (GPAI)

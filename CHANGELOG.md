@@ -44,6 +44,10 @@ Publication prévue à la fin de la traduction anglaise.
   leur journal.
 - DEV-Q-02, niveau 1 : « le standard interministériel en France » devient « publié par
   l'Arcep et l'Arcom », les deux autorités qui gèrent le RGESN.
+- Segment 6 (IA), 6.2.1 : la définition attribuée à l'AI Act était une paraphrase. Le site
+  cite le texte officiel de l'article 3, point 1, du règlement (UE) 2024/1689, en français
+  et en anglais. Le contrôle d'intégrité accepte désormais un journal « modifications » dans
+  les pages et les segments.
 
 ## 2.0.0 (19 octobre 2026)
 
