@@ -21,9 +21,13 @@ descriptions:
   "mode-emploi/": "How to use the clause book: find the clauses that fit your IT purchase, select them, then export them for your call for tenders or contract."
   "methodologie/": "Methodology: where the texts come from, how INR checks them against the V2 document and keeps them up to date, English version included."
   "contribuer/": "Contribute to the Sustainable IT Procurement Clause Book: report an error, propose a change or a new clause, with or without a GitHub account."
+  "faq/": "Frequently asked questions about the Sustainable IT Procurement Clause Book: use in tenders and public procurement, licence, levels, French version."
   "accessibilite/": "Accessibility statement of the Sustainable IT Procurement Clause Book website: RGAA 4.1 compliance status, non-accessible content, contact."
 titre_site: "Sustainable IT Procurement Clause Book"
 separateur_titre: " — "
+mise_a_jour: "Updated on {date}"
+mois: [January, February, March, April, May, June, July, August, September, October, November, December]
+format_date: "{j} {mois} {a}"
 
 bascule:
   libelle: "Français"
@@ -72,7 +76,7 @@ gabarit:
     <p>Suggestions: <a href="mailto:{contact}">{contact}</a></p></div>
     <div><p><a href="{r}comment-lire/">How to read the clause book</a></p><p><a href="{r}lexique/">Glossary</a></p>
     <p><a href="{r}sources/">Reference documents</a></p><p><a href="{r}references/">Cited references</a></p><p><a href="{r}methodologie/">Methodology</a></p>
-    <p><a href="{r}versions/">Version history</a></p></div>
+    <p><a href="{r}versions/">Version history</a></p><p><a href="{r}faq/">Frequently asked questions</a></p></div>
     <div><p><a href="{r}credits/">Credits</a></p><p><a href="{r}mentions-legales/">Legal notice</a></p>
     <p><a href="{r}accessibilite/">Accessibility: not compliant</a></p>
     <p><a href="{r}cookies/">Cookies and personal data</a></p>
@@ -170,6 +174,7 @@ pages:
   mentions_legales: "Legal notice"
   accessibilite: "Accessibility statement"
   cookies: "Cookies and personal data"
+  faq: "Frequently asked questions"
   note_source: '<p class="discret">Text of the Sustainable IT Procurement Clause Book V2.</p>'
   comment_lire: "How to read the clause book"
   sources: "Reference documents"

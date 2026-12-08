@@ -58,7 +58,11 @@ scripts, dans les deux langues. Il ne dépend que de PyYAML.
   `data/i18n/<langue>.yml` ; début du texte pour une fiche), image de partage
   `assets/og-<langue>.png` (1200 × 630), JSON-LD `Dataset`, `CreativeWork` et
   `BreadcrumbList`, sitemap, `robots.txt`, `llms.txt` et `llms-full.txt` pour les moteurs
-  génératifs. `tests/test_seo.py` contrôle les balises.
+  génératifs, page FAQ balisée `FAQPage`. `tests/test_seo.py` contrôle les balises.
+- Date de mise à jour : `clausier.date_maj()` lit l'historique Git (un seul `git log`) ;
+  une page prend la date de ses sources (clause française et traduction, page Markdown),
+  les autres pages la date du dernier commit sur `content/` ou `data/`. Hors d'un dépôt
+  Git, le site se génère sans date.
 - Page `references/` (et `en/references/`) : documents cités, générée depuis
   `data/references-citees.yml`.
 - Un seul fichier CSS (~10 Ko) et un seul script (~11 Ko), aucune police téléchargée,

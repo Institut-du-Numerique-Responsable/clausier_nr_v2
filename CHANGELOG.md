@@ -11,6 +11,11 @@ Ce fichier suit les versions du **contenu** du clausier. Format inspiré de
   début de la clause. Chaque page porte aussi une image de partage (Open Graph, français
   ou anglais), et chaque fiche un fil d'Ariane en JSON-LD (`BreadcrumbList`).
   `tests/test_seo.py` contrôle ces balises.
+- Page « Questions fréquentes » (`/faq/`, `/en/faq/`), avec le balisage `FAQPage` : onze
+  questions sur l'usage du clausier, les marchés publics, la licence, la gratuité et la
+  version anglaise.
+- Date de mise à jour sur chaque page, tirée de l'historique Git des fichiers sources
+  (clause, traduction, page) ; `dateModified` sur les fiches et `lastmod` dans le sitemap.
 
 ### Corrigé
 

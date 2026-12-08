@@ -86,6 +86,7 @@ class Site:
         # hors sitemap, sans hreflang). noindex : ses chemins ; sans_equivalent : chemins
         # dont la page de l'autre langue est noindex (rempli par build_all).
         self.noindex, self.sans_equivalent = set(), set()
+        self.dates = {}   # chemin relatif -> date ISO de mise à jour (sitemap)
         self.meta = clausier.load_yaml("metadata.yml", lang)
         self.segs = clausier.load_yaml("segments.yml", lang)
         self.seg_by = {s["slug"]: s for s in self.segs["segments"]}
@@ -205,7 +206,11 @@ class Site:
             lignes.append(f'<p class="etat-page">{b[etat]}</p>')
         return f'<div class="bandeau-trad" role="note">{"".join(lignes)}</div>\n'
 
-    def write(self, rel, body, titre, desc="", actif="", jsonld=None, etat=None):
+    def date_lisible(self, iso):
+        a, m, j = iso.split("-")
+        return self.t("format_date", j=int(j), mois=self.i18n["mois"][int(m) - 1], a=a)
+
+    def write(self, rel, body, titre, desc="", actif="", jsonld=None, etat=None, sources=()):
         """Écrit une page. rel : chemin relatif à la racine de la langue.
 
         etat : état de traduction du texte de la page (voir clausier.ETATS), pour le bandeau."""
@@ -215,6 +220,13 @@ class Site:
         ra = "/" if rel == "404.html" else "../" * depth   # racine des ressources partagées
         r = ra + self.prefixe                                # racine de la langue
         desc = (self.i18n.get("descriptions") or {}).get(rel) or desc or self.t("description")
+        # date de mise à jour : sources de la page, à défaut tout le contenu (Git)
+        date = clausier.date_maj(*sources) if sources else None
+        date = date or clausier.date_maj()
+        if date:
+            self.dates[rel] = date
+            body += (f'\n<p class="maj discret">{self.t("mise_a_jour", date=f"<time datetime=\"{date}\">"
+                     + self.date_lisible(date) + "</time>")}</p>')
         g = self.i18n["gabarit"]
         nav = [("", g["nav"]["accueil"]), ("clausier/", g["nav"]["clausier"]),
                ("mode-emploi/", g["nav"]["mode_emploi"]), ("a-propos/", g["nav"]["a_propos"]),
@@ -475,8 +487,11 @@ class Site:
             blocs.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": i, "name": nom, "item": url}
                 for i, (nom, url) in enumerate(fil, 1)]})
+        sources = [p for p in (c.path, c.source_fr) if p]
+        if clausier.date_maj(*sources):
+            ld["dateModified"] = clausier.date_maj(*sources)
         self.write(f"clausier/clauses/{c.id}/", body, f"{c.id} {c['titre']}", desc, actif="clausier/",
-                   jsonld=blocs, etat=c.etat)
+                   jsonld=blocs, etat=c.etat, sources=sources)
 
     def segment(self, s):
         r = "../../../"
@@ -496,12 +511,32 @@ class Site:
 """
         n = sum(1 for c in self.clauses if c["segment"] == s["slug"])
         desc = self.t("segment.description", libelle=s["libelle"], n=n)
-        self.write(f"clausier/segments/{s['slug']}/", page, s["libelle"], desc, actif="clausier/", etat=etat)
+        self.write(f"clausier/segments/{s['slug']}/", page, s["libelle"], desc, actif="clausier/", etat=etat,
+                   sources=self.sources_page("segments", s["slug"]))
 
-    def page_md(self, rel, kind, name, titre, intro="", actif=""):
+    def sources_page(self, kind, name):
+        """Fichiers français et traduit d'une page : leur dernière modification date la page."""
+        return [p for p in (clausier.CONTENT / kind / f"{name}.md",
+                            clausier.CONTENT / self.lang / kind / f"{name}.md") if p.exists()]
+
+    def page_md(self, rel, kind, name, titre, intro="", actif="", jsonld=None):
         meta, body, etat = clausier.load_page_lang(kind, name, self.lang)
         self.write(rel, f'<div class="texte contenu"><h1>{esc(titre)}</h1>{intro}{self.bloc(etat, md(body))}</div>',
-                   titre, meta.get("description", ""), actif, etat=etat)
+                   titre, meta.get("description", ""), actif, etat=etat, jsonld=jsonld,
+                   sources=self.sources_page(kind, name))
+
+    def faq(self):
+        """Questions fréquentes : chaque titre « ## » est une question, le texte qui suit sa réponse."""
+        _, body, _ = clausier.load_page_lang("site", "faq", self.lang)
+        questions = []
+        for bloc in re.split(r"^## ", body, flags=re.M)[1:]:
+            question, _, reponse = bloc.partition("\n")
+            texte = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", md(reponse))).strip()
+            questions.append({"@type": "Question", "name": question.strip(),
+                              "acceptedAnswer": {"@type": "Answer", "text": html.unescape(texte)}})
+        ld = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": self.t("lang"),
+              "mainEntity": questions}
+        self.page_md("faq/", "site", "faq", self.i18n["pages"]["faq"], jsonld=ld)
 
     def pages(self):
         pg = self.i18n["pages"]
@@ -669,6 +704,7 @@ class Site:
         for s in self.segs["segments"]:
             self.segment(s)
         self.pages()
+        self.faq()
         self.references()
         self.selection()
         self.donnees()
@@ -690,7 +726,11 @@ def robots_et_sitemap(out, sites):
         robots += [s.i18n["llms"]["robots_index"], s.i18n["llms"]["robots_complet"]]
     if base:
         robots += ["", f"Sitemap: {base}sitemap.xml"]
-        urls = "".join(f"<url><loc>{base}{p}</loc></url>" for p in pages)
+        dates = {PREFIXES[s.lang] + rel: d for s in sites for rel, d in s.dates.items()}
+        defaut = clausier.date_maj()
+        urls = "".join(f"<url><loc>{base}{p}</loc>"
+                       + (f"<lastmod>{dates.get(p) or defaut}</lastmod>" if dates.get(p) or defaut else "")
+                       + "</url>" for p in pages)
         (out / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n',

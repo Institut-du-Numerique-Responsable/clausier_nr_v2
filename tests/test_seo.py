@@ -84,5 +84,61 @@ class TestFilAriane(unittest.TestCase):
             self.assertTrue(all(i["item"].startswith(BASE) for i in fil["itemListElement"]))
 
 
+def jsonld(t):
+    return [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S)]
+
+
+class TestFaq(unittest.TestCase):
+    def test_faq_balisee_dans_les_deux_langues(self):
+        for rel in ("faq/index.html", "en/faq/index.html"):
+            t = (SITE / rel).read_text(encoding="utf-8")
+            faq = next(b for b in jsonld(t) if b.get("@type") == "FAQPage")
+            questions = faq["mainEntity"]
+            self.assertGreaterEqual(len(questions), 8, rel)
+            self.assertEqual(len(questions), len(re.findall(r"<h2\b", t)), rel)
+            for q in questions:
+                self.assertTrue(q["name"].endswith("?"), q["name"])
+                self.assertGreater(len(q["acceptedAnswer"]["text"]), 60, q["name"])
+                self.assertNotIn("<", q["acceptedAnswer"]["text"])
+
+    def test_faq_liee_depuis_chaque_page(self):
+        for rel, t in pages():
+            self.assertRegex(t, r'href="[^"]*faq/"', rel)
+
+    def test_faq_anglaise_traduite(self):
+        self.assertEqual(clausier.load_page_lang("site", "faq", "en")[2], "traduite")
+
+
+def date_git(*chemins):
+    import subprocess
+    out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *chemins], cwd=ROOT,
+                         capture_output=True, text=True).stdout.strip()
+    return out
+
+
+class TestDateDeMiseAJour(unittest.TestCase):
+    def test_sitemap_porte_lastmod(self):
+        xml = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+        urls = re.findall(r"<url>(.*?)</url>", xml)
+        self.assertTrue(urls)
+        self.assertTrue(all(re.search(r"<lastmod>\d{4}-\d{2}-\d{2}</lastmod>", u) for u in urls))
+
+    def test_fiche_date_de_la_clause(self):
+        attendu = date_git("content/clauses/cloud/CLD-Q-01.md")
+        t = (SITE / "clausier/clauses/CLD-Q-01/index.html").read_text(encoding="utf-8")
+        ld = next(b for b in jsonld(t) if b.get("@type") == "CreativeWork")
+        self.assertEqual(ld["dateModified"], attendu)
+        self.assertIn(f'<time datetime="{attendu}">', t)
+        self.assertIn("Mis à jour le", t)
+        en = (SITE / "en/clausier/clauses/CLD-Q-01/index.html").read_text(encoding="utf-8")
+        self.assertIn("Updated on", en)
+        attendu_en = max(attendu, date_git("content/en/clauses/cloud/CLD-Q-01.md"))
+        self.assertIn(f'<time datetime="{attendu_en}">', en)
+
+    def test_date_affichee_sur_chaque_page(self):
+        sans = [rel for rel, t in pages() if '<time datetime="' not in t]
+        self.assertEqual(sans, [])
+
+
 if __name__ == "__main__":
     unittest.main()
