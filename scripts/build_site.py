@@ -87,6 +87,7 @@ class Site:
         # dont la page de l'autre langue est noindex (rempli par build_all).
         self.noindex, self.sans_equivalent = set(), set()
         self.dates = {}   # chemin relatif -> date ISO de mise à jour (sitemap)
+        self.titres = {}  # chemin relatif -> titre de la page (plan du site)
         self.meta = clausier.load_yaml("metadata.yml", lang)
         self.segs = clausier.load_yaml("segments.yml", lang)
         self.seg_by = {s["slug"]: s for s in self.segs["segments"]}
@@ -223,6 +224,7 @@ class Site:
         # date de mise à jour : sources de la page, à défaut tout le contenu (Git)
         date = clausier.date_maj(*sources) if sources else None
         date = date or clausier.date_maj()
+        self.titres[rel] = titre
         if date:
             self.dates[rel] = date
             body += (f'\n<p class="maj discret">{self.t("mise_a_jour", date=f"<time datetime=\"{date}\">"
@@ -710,7 +712,35 @@ class Site:
         self.donnees()
         # la 404 est servie à n'importe quelle profondeur : liens absolus
         self.write("404.html", self.t("page_404.corps", r="/" + self.prefixe), self.t("page_404.titre"))
+        self.plan()
         self.llms()
+
+    def plan(self):
+        """Plan du site : chaque page indexable, avec sa date de mise à jour.
+
+        Version lisible de sitemap.xml : Chrome n'applique plus de feuille XSL aux fichiers XML."""
+        p = self.i18n["plan"]
+        groupes = {"pages": [], "segments": [], "clauses": []}
+        for rel, titre in self.titres.items():
+            if rel in ("404.html", "selection/") or rel in self.noindex:
+                continue
+            cle = ("clauses" if rel.startswith("clausier/clauses/")
+                   else "segments" if rel.startswith("clausier/segments/") else "pages")
+            groupes[cle].append((rel, titre))
+        groupes["pages"].sort(key=lambda x: (x[0] != "", x[1].casefold()))
+        groupes["segments"].sort(key=lambda x: x[1].casefold())
+        groupes["clauses"].sort()
+
+        def item(rel, titre):
+            d = self.dates.get(rel)
+            date = f' <span class="discret">({self.date_lisible(d)})</span>' if d else ""
+            if d:
+                date = date.replace(self.date_lisible(d), f'<time datetime="{d}">{self.date_lisible(d)}</time>')
+            return f'<li><a href="../{rel}">{esc(titre)}</a>{date}</li>'
+
+        corps = "".join(f'<h2>{p[cle]}</h2><ul>{"".join(item(*x) for x in groupes[cle])}</ul>'
+                        for cle in groupes if groupes[cle])
+        self.write("plan-du-site/", f'<div class="texte contenu"><h1>{p["titre"]}</h1>{corps}</div>', p["titre"])
 
 
 def robots_et_sitemap(out, sites):

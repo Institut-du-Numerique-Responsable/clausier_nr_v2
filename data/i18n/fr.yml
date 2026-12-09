@@ -24,6 +24,7 @@ descriptions:
   "methodologie/": "Méthodologie du clausier : d'où viennent les textes, comment l'INR les contrôle face au document V2 et les tient à jour, version anglaise comprise."
   "contribuer/": "Contribuer au clausier numérique responsable : signalez une erreur, proposez une modification ou une nouvelle clause, avec ou sans compte GitHub."
   "faq/": "Questions fréquentes sur le clausier numérique responsable : usage dans un appel d'offres ou un marché public, licence, niveaux, version anglaise."
+  "plan-du-site/": "Plan du site du clausier numérique responsable : toutes les pages, les six segments d'achat et les 102 clauses, avec leur date de mise à jour."
   "accessibilite/": "Déclaration d'accessibilité du site du clausier numérique responsable : état de conformité au RGAA 4.1, contenus non accessibles et contact."
 titre_site: "Clausier Numérique Responsable"
 separateur_titre: " — "
@@ -70,7 +71,7 @@ gabarit:
     <p>Propositions : <a href="mailto:{contact}">{contact}</a></p></div>
     <div><p><a href="{r}comment-lire/">Comment lire le clausier</a></p><p><a href="{r}lexique/">Lexique</a></p>
     <p><a href="{r}sources/">Sources documentaires</a></p><p><a href="{r}references/">Références citées</a></p><p><a href="{r}methodologie/">Méthodologie</a></p>
-    <p><a href="{r}versions/">Historique des versions</a></p><p><a href="{r}faq/">Questions fréquentes</a></p></div>
+    <p><a href="{r}versions/">Historique des versions</a></p><p><a href="{r}faq/">Questions fréquentes</a></p><p><a href="{r}plan-du-site/">Plan du site</a></p></div>
     <div><p><a href="{r}credits/">Crédits</a></p><p><a href="{r}mentions-legales/">Mentions légales</a></p>
     <p><a href="{r}accessibilite/">Accessibilité : non conforme</a></p>
     <p><a href="{r}cookies/">Cookies et données personnelles</a></p>
@@ -373,3 +374,9 @@ excel:
   proprietes:
     description: "Généré à partir du dépôt Markdown du clausier. Classeur fondé sur le travail de structuration de Paul Saulnier."
     mots_cles: "numérique responsable; achats; clausier; RFI; RFP; CCAP; CCTP"
+
+plan:
+  titre: "Plan du site"
+  pages: "Pages"
+  segments: "Segments d'achat"
+  clauses: "Clauses"

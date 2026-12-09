@@ -142,3 +142,39 @@ class TestDateDeMiseAJour(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPlanDuSite(unittest.TestCase):
+    """Plan du site HTML : version lisible du sitemap, que Chrome n'affiche plus mis en forme."""
+
+    def urls_sitemap(self, prefixe):
+        xml = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+        locs = re.findall(r"<loc>(.*?)</loc>", xml)
+        en = [u for u in locs if u.startswith(BASE + "en/")]
+        return en if prefixe == "en/" else [u for u in locs if u not in en]
+
+    def test_plan_couvre_le_sitemap_de_sa_langue(self):
+        for prefixe, fichier in (("", "plan-du-site/index.html"), ("en/", "en/plan-du-site/index.html")):
+            with self.subTest(langue=prefixe or "fr"):
+                t = (SITE / fichier).read_text(encoding="utf-8")
+                liens = {BASE + prefixe + h for h in re.findall(r'<a href="\.\./([^"#]*)"', t)}
+                manquants = [u for u in self.urls_sitemap(prefixe)
+                             if u not in liens and u != BASE + prefixe + "plan-du-site/"]
+                self.assertEqual(manquants, [])
+
+    def test_plan_donne_les_dates(self):
+        t = (SITE / "plan-du-site/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../clausier/clauses/CLD-Q-01/"', t)
+        self.assertGreater(t.count("<time datetime="), 100)
+        self.assertIn("<h1>Plan du site</h1>", t)
+        en = (SITE / "en/plan-du-site/index.html").read_text(encoding="utf-8")
+        self.assertIn("<h1>Site map</h1>", en)
+
+    def test_plan_dans_le_pied_de_page_et_le_sitemap(self):
+        accueil = (SITE / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="plan-du-site/">Plan du site</a>', accueil)
+        en = (SITE / "en/index.html").read_text(encoding="utf-8")
+        self.assertIn('href="../en/plan-du-site/">Site map</a>', en)
+        xml = (SITE / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn(f"<loc>{BASE}plan-du-site/</loc>", xml)
+        self.assertIn(f"<loc>{BASE}en/plan-du-site/</loc>", xml)
