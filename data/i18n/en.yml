@@ -22,6 +22,7 @@ descriptions:
   "methodologie/": "Methodology: where the texts come from, how INR checks them against the V2 document and keeps them up to date, English version included."
   "contribuer/": "Contribute to the Sustainable IT Procurement Clause Book: report an error, propose a change or a new clause, with or without a GitHub account."
   "faq/": "Frequently asked questions about the Sustainable IT Procurement Clause Book: use in tenders and public procurement, licence, levels, French version."
+  "plan-du-site/": "Site map of the Sustainable IT Procurement Clause Book: every page, the six procurement segments and the 102 clauses, with their update date."
   "accessibilite/": "Accessibility statement of the Sustainable IT Procurement Clause Book website: RGAA 4.1 compliance status, non-accessible content, contact."
 titre_site: "Sustainable IT Procurement Clause Book"
 separateur_titre: " — "
@@ -76,7 +77,7 @@ gabarit:
     <p>Suggestions: <a href="mailto:{contact}">{contact}</a></p></div>
     <div><p><a href="{r}comment-lire/">How to read the clause book</a></p><p><a href="{r}lexique/">Glossary</a></p>
     <p><a href="{r}sources/">Reference documents</a></p><p><a href="{r}references/">Cited references</a></p><p><a href="{r}methodologie/">Methodology</a></p>
-    <p><a href="{r}versions/">Version history</a></p><p><a href="{r}faq/">Frequently asked questions</a></p></div>
+    <p><a href="{r}versions/">Version history</a></p><p><a href="{r}faq/">Frequently asked questions</a></p><p><a href="{r}plan-du-site/">Site map</a></p></div>
     <div><p><a href="{r}credits/">Credits</a></p><p><a href="{r}mentions-legales/">Legal notice</a></p>
     <p><a href="{r}accessibilite/">Accessibility: not compliant</a></p>
     <p><a href="{r}cookies/">Cookies and personal data</a></p>
@@ -404,3 +405,9 @@ pdf:
   sources: "Reference documents"
   remerciements: "Acknowledgements"
   francais_seulement: "Not yet translated: French text."
+
+plan:
+  titre: "Site map"
+  pages: "Pages"
+  segments: "Procurement segments"
+  clauses: "Clauses"

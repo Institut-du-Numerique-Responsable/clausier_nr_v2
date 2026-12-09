@@ -7,6 +7,9 @@ Ce fichier suit les versions du **contenu** du clausier. Format inspiré de
 
 ### Ajouté
 
+- Page « Plan du site » (`/plan-du-site/`, `/en/plan-du-site/`), liée depuis le pied de
+  page : elle liste les pages, les segments et les clauses avec leur date de mise à jour.
+  Chrome n'applique plus de feuille XSL, donc `sitemap.xml` reste réservé aux moteurs.
 - Référencement : chaque page porte sa propre description. Celle d'une fiche reprend le
   début de la clause. Chaque page porte aussi une image de partage (Open Graph, français
   ou anglais), et chaque fiche un fil d'Ariane en JSON-LD (`BreadcrumbList`).
