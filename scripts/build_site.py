@@ -359,7 +359,8 @@ class Site:
         if base:
             dataset["url"] = base + self.prefixe
         if self.meta["depot"]["url"]:
-            dataset["sameAs"] = [self.meta["depot"]["url"], self.meta["liens"]["page_inr"]]
+            dataset["sameAs"] = [self.meta["depot"]["url"], self.meta["liens"]["page_inr"],
+                                 self.meta["liens"]["data_gouv"]]
         self.write("", body, self.t("titre_site"), actif="", jsonld=dataset)
 
     def catalogue(self):
