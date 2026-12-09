@@ -2,7 +2,7 @@
 titre: "Frequently asked questions"
 description: "Frequently asked questions about the Sustainable IT Procurement Clause Book."
 traduction:
-  source_sha256: 'c57ff7ffa47cf22d1e044d00cb50fac2c819ce6b138e0fa7ba8ff889f7230e4c'
+  source_sha256: 'a2b507c55e1d3f9a88f2fb8a8e07e1470826f1a8c385c926b6ce2a37c6159255'
   date: '2026-12-09'
 ---
 
@@ -59,6 +59,13 @@ use.
 Yes. The website, the export of your selections and the PDF are free and need no account.
 The Excel workbook, which offers the same workflow offline, is reserved for INR members and
 can be downloaded from their member area.
+
+## Where can I download the clause book data?
+
+The "Clausier Numérique Responsable" dataset is published as open data on
+[data.gouv.fr](https://www.data.gouv.fr/datasets/clausier-numerique-responsable-clauses-types-pour-les-achats-it),
+the French government open data portal: the 102 clauses in JSON, the full text in Markdown
+and the PDF, in French and English. The files follow each new version of the site.
 
 ## Is there a French version?
 

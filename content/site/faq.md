@@ -59,6 +59,13 @@ Oui. Le site de consultation, l'export de vos sélections et le PDF sont gratuit
 accessibles sans compte. Le classeur Excel, qui propose le même parcours hors ligne, est
 réservé aux adhérents de l'INR et se télécharge depuis leur espace membre.
 
+## Où télécharger les données du clausier ?
+
+Le jeu de données « Clausier Numérique Responsable » est publié en données ouvertes sur
+[data.gouv.fr](https://www.data.gouv.fr/datasets/clausier-numerique-responsable-clauses-types-pour-les-achats-it) :
+les 102 clauses en JSON, le texte intégral en Markdown et le PDF, en français et en
+anglais. Les fichiers suivent chaque nouvelle version du site.
+
 ## Existe-t-il une version anglaise ?
 
 Oui. Le *Sustainable IT Procurement Clause Book* traduit les 102 clauses en anglais, avec

@@ -178,3 +178,24 @@ class TestPlanDuSite(unittest.TestCase):
         xml = (SITE / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn(f"<loc>{BASE}plan-du-site/</loc>", xml)
         self.assertIn(f"<loc>{BASE}en/plan-du-site/</loc>", xml)
+
+
+class TestDataGouv(unittest.TestCase):
+    """Jeu de données publié sur data.gouv.fr : lié depuis l'accueil (JSON-LD) et la FAQ."""
+
+    URL = clausier.load_yaml("metadata.yml")["liens"]["data_gouv"]
+
+    def test_url_data_gouv(self):
+        self.assertTrue(self.URL.startswith("https://www.data.gouv.fr/datasets/"))
+
+    def test_dataset_same_as(self):
+        for page in ("index.html", "en/index.html"):
+            with self.subTest(page=page):
+                t = (SITE / page).read_text(encoding="utf-8")
+                ld = next(b for b in jsonld(t) if b.get("@type") == "Dataset")
+                self.assertIn(self.URL, ld["sameAs"])
+
+    def test_faq_lien(self):
+        for page in ("faq/index.html", "en/faq/index.html"):
+            with self.subTest(page=page):
+                self.assertIn(f'href="{self.URL}"', (SITE / page).read_text(encoding="utf-8"))

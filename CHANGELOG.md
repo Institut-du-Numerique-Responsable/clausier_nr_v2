@@ -7,6 +7,9 @@ Ce fichier suit les versions du **contenu** du clausier. Format inspiré de
 
 ### Ajouté
 
+- Jeu de données ouvert sur data.gouv.fr, publié par l'organisation INR : clauses en JSON,
+  texte intégral en Markdown et PDF, en français et en anglais. La FAQ (« Où télécharger
+  les données du clausier ? ») et le JSON-LD `Dataset` de l'accueil (`sameAs`) y renvoient.
 - Page « Plan du site » (`/plan-du-site/`, `/en/plan-du-site/`), liée depuis le pied de
   page : elle liste les pages, les segments et les clauses avec leur date de mise à jour.
   Chrome n'applique plus de feuille XSL, donc `sitemap.xml` reste réservé aux moteurs.

@@ -45,6 +45,8 @@ liens:
   site: "https://clausier.institutnr.org/"   # sous-domaine dédié (INR, 19/10/2026)
   # Classeur Excel : réservé aux adhérents, téléchargement authentifié dans l'espace membre
   # (décision INR du 07/12/2026). Ni le site ni les Releases GitHub ne le publient.
+  # Jeu de données ouvert (JSON, Markdown, PDF) publié par l'organisation INR le 09/12/2026
+  data_gouv: "https://www.data.gouv.fr/datasets/clausier-numerique-responsable-clauses-types-pour-les-achats-it"
   espace_membre_classeur: "https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes"
   hebergement: "OVH mutualisé, cluster127 (alias SSH ovh-cluster127), dossier dédié au sous-domaine"
 
