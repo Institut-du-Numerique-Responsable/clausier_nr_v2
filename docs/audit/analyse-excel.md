@@ -38,7 +38,7 @@ Segment, Sous segment, Phase.**
 
 ## Qualité du texte
 
-Comparaison automatique cellule par cellule avec l'ODT (`scripts/audit_compare.py`) :
+Comparaison automatique cellule par cellule avec l'ODT (`audit_compare.py`, octobre 2026, retiré depuis) :
 
 | Résultat | Cellules |
 |---|---|

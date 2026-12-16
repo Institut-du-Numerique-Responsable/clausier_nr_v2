@@ -27,6 +27,7 @@ import difflib
 import re
 import subprocess
 import sys
+import unicodedata
 from collections import Counter
 from datetime import date
 from pathlib import Path
@@ -34,12 +35,27 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import clausier  # noqa: E402
 import odt_extract  # noqa: E402
-from audit_compare import letters, md_to_text  # noqa: E402
 
 ROOT = clausier.ROOT
 ODT = ROOT / "sources/originaux/clausier-numerique-responsable-v2.odt"
 PDF = ROOT / "sources/originaux/clausier-numerique-responsable-v2.pdf"
 REPORT = ROOT / "docs/audit/rapport-integrite.md"
+
+
+def md_to_text(s):
+    """Texte brut d'un fragment Markdown : sans notes, liens, gras ni puces."""
+    s = re.sub(r"\[\^\d+\]", "", s)
+    s = re.sub(r"</?sup>", "", s)
+    s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)
+    s = s.replace("**", "").replace("*", "")
+    s = re.sub(r"^\s*- ", "", s, flags=re.M)
+    return odt_extract.plain(s)
+
+
+def letters(s):
+    """Empreinte insensible à la mise en forme : lettres et chiffres seulement."""
+    s = unicodedata.normalize("NFKD", s.lower())
+    return "".join(ch for ch in s if ch.isalnum())
 
 
 def header_label(h):

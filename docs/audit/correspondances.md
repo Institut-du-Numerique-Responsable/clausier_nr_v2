@@ -1,9 +1,8 @@
 # Correspondances entre le V2 et le classeur de préparation
 
-Méthode : `scripts/audit_compare.py` aligne les 102 lignes de tableaux de l'ODT et les
-101 lignes du classeur, puis compare chaque cellule. Le détail ligne par ligne est dans
-`build/audit/comparaison.json` (régénérable) et dans l'en-tête de chaque clause
-(`excel_preparation`).
+Méthode (audit d'octobre 2026, script `audit_compare.py` retiré depuis, voir l'historique Git) : le script alignait les 102 lignes de tableaux de l'ODT et les
+101 lignes du classeur, puis comparait chaque cellule. Le détail ligne par ligne reste dans l'en-tête de chaque
+clause (`excel_preparation`).
 
 ## Matrice par élément
 

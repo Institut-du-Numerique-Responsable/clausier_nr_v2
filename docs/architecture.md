@@ -6,7 +6,7 @@ Le Markdown est la seule source éditoriale. Les scripts génèrent les livrable
 ne les modifie à la main, et deux générations du même contenu donnent les mêmes fichiers.
 
 ```
-sources/originaux/  ──(migration unique : scripts/migrate.py)──►  content/ + data/
+sources/originaux/  ──(migration unique, octobre 2026)──────────►  content/ + data/
                                                                        │
                        scripts/validate.py  ◄──────────────────────────┤
                        scripts/check_integrity.py (face au V2) ◄───────┤
@@ -29,7 +29,7 @@ scripts, dans les deux langues. Il ne dépend que de PyYAML.
 | `build_site.py` | Site statique bilingue |
 | `build_pdf.py` | PDF anglais balisé (WeasyPrint, PDF/UA-1) |
 | `deploy_ovh.sh`, `indexnow.py` | Déploiement sur OVH, signalement aux moteurs IndexNow |
-| `migrate.py`, `odt_extract.py`, `audit_compare.py` | Migration initiale depuis l'ODT V2, outils d'audit |
+| `odt_extract.py` | Lecture de l'ODT V2 pour le contrôle d'intégrité |
 
 ## Décisions
 
