@@ -1,10 +1,6 @@
 # Sources de référence du clausier. Fichiers à ne jamais modifier.
 # Les empreintes sont contrôlées par tests/test_contenu.py.
 fichiers:
-  - chemin: originaux/clausier-nr-v2-prepa-excel-paul-saulnier.xlsx
-    description: "Classeur de préparation réalisé par Paul Saulnier (30 septembre 2026)"
-    nom_d_origine: "prepa excell/Clausier NR V2.xlsx"
-    sha256: 28912b4acfb3e72b92e4b4b015748da8a9eafca8f93f618c6adf22904d02394f
   - chemin: originaux/clausier-numerique-responsable-v2.odt
     description: "Document maître V2 (août 2026), dont le PDF est le rendu ; sert à extraire la structure"
     nom_d_origine: "odt/clausier-numerique-responsable-v2.odt"

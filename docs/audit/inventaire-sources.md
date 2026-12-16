@@ -22,7 +22,8 @@ du fichier et « Writer » comme créateur.
 
 ## Copies dans le projet
 
-Les trois sources de référence sont copiées, à l'identique, dans `sources/originaux/`.
+Les sources de référence sont copiées, à l'identique, dans `sources/originaux/`. Le
+classeur de préparation en a été retiré en décembre 2026 (historique Git).
 Aucun fichier du répertoire de travail n'a été modifié.
 
 | Copie | SHA-256 |

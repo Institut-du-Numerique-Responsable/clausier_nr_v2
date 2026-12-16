@@ -111,7 +111,7 @@ ses Releases restent téléchargeables. Avant d'archiver :
 - ne pas y verser les commentaires de relecture nominatifs (`old/sources/*.docx`,
   `docs/commentaires-relecture.json` du répertoire de travail) sans l'accord des relecteurs.
 
-Les documents d'origine utiles (ODT, PDF, classeur de préparation) sont déjà dans
+Les documents d'origine utiles (ODT, PDF) sont déjà dans
 `sources/originaux/` avec leurs empreintes ; les fichiers de travail du répertoire local
 (`old/`, `outils/`, notes de refonte) peuvent être ajoutés dans un dossier `archives/` si
 l'INR souhaite les conserver dans le dépôt.

@@ -7,7 +7,7 @@ Ce module ne modifie jamais le fichier source. Il renvoie :
   et ses lignes. Chaque cellule est convertie en Markdown (gras, italique, listes,
   liens, appels de note).
 
-Utilisé par scripts/migrate.py (migration initiale) et par les tests d'intégrité,
+Utilisé par scripts/check_integrity.py et les tests d'intégrité,
 qui comparent le texte des fichiers Markdown au texte de l'ODT.
 """
 import re

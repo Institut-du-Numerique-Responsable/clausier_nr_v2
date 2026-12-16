@@ -40,10 +40,10 @@ make build serve      # vérifier le rendu en local
 
 ## Migration initiale
 
-`scripts/migrate.py` a produit `content/` à partir de l'ODT V2. **Ne le relancez pas** sur un
-dépôt où des clauses ont été modifiées : il refuse d'écrire si des clauses existent, sauf
-`--force`, qui écraserait tout. `scripts/audit_compare.py` et `scripts/odt_extract.py`
-restent utiles au contrôle d'intégrité.
+La migration ODT → Markdown a eu lieu une seule fois, en octobre 2026. Ses scripts
+(`migrate.py`, `audit_compare.py`) ont été retirés en décembre 2026 et restent dans
+l'historique Git. `content/` est désormais la seule source ; `scripts/odt_extract.py` sert
+au contrôle d'intégrité.
 
 ## Contrôle d'intégrité
 

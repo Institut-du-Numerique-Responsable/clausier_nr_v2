@@ -28,7 +28,7 @@ confirmer** (voir `docs/audit/divergences.md`, D-01).
 
 ## Documents d'origine
 
-`sources/originaux/` contient le PDF et l'ODT du V2 et le classeur de préparation, à
+`sources/originaux/` contient le PDF et l'ODT du V2, à
 l'identique. Ils portent encore la mention d'origine « CC BY-NC-ND 4.0 ». Ces fichiers
 historiques ne sont pas modifiés ; une version 2.0.1 du PDF, générée depuis ce dépôt,
 portera la nouvelle mention.

@@ -19,8 +19,8 @@ Excel du Clausier Numérique Responsable V2.
 
 Ce travail fonde le classeur généré par ce dépôt : modèle de sept colonnes unifiées,
 classement par segment, sous-segment et phase, sous-segments du segment Matériels, filtrage
-par segment et phase, lexique catégorisé. Le classeur d'origine est conservé tel quel dans
-`sources/originaux/clausier-nr-v2-prepa-excel-paul-saulnier.xlsx`.
+par segment et phase, lexique catégorisé. Le classeur d'origine, retiré du dépôt en
+décembre 2026, reste dans l'historique Git.
 
 ## Ce dépôt
 
