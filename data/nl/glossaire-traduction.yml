@@ -426,8 +426,10 @@ adaptations:
     verifie: "2026-12-20"
     sans_equivalent: false
     note: >-
-      COM-Q-01 cite le CIGREF comme exemple de groupe sectoriel : le garder, aucun équivalent
-      belge vérifié. Gids voor Duurzame Aankopen (gidsvoorduurzameaankopen.be) : le site
+      COM-Q-01 figure dans « clauses » pour le CIGREF seulement : il le cite comme exemple de
+      groupe sectoriel ; le garder, aucun équivalent belge vérifié. La MVOO-criteriatool et les
+      critères GPP sont cités sur la page des sources documentaires (content/nl/pages/
+      sources-documentaires.md), après la glose du Guide des achats, pas dans COM-Q-01. Gids voor Duurzame Aankopen (gidsvoorduurzameaankopen.be) : le site
       refuse les requêtes automatiques ; existence confirmée par des résultats de recherche
       seulement, adresse non citée en source. CCAG-TIC : voir l'AR du 14 janvier 2013
       (entrée « Code de la commande publique »).
@@ -489,7 +491,9 @@ signalements:
   - "COM-E-02 : « intervenants » traduit « ingezette medewerkers » (personnel affecté au marché), comme en COM-Q-09."
   - "COM-E-05 : sigle IRN non défini dans le V2 ; le néerlandais donne le nom français et une glose entre crochets dans le corps, comme le glossaire (adaptations, IRN)."
   - "COM-Q-01 : « charte IA Responsable de l'INR » sans nom néerlandais officiel : nom français gardé avec une glose entre crochets ; « Label NR », « Charte NR » sous leur nom français (adaptations, Label Numérique Responsable)."
-  - "COM-Q-01 : le français ne cite pas le Guide des achats numériques responsables ; la note cite quand même la MVOO-criteriatool et les critères GPP, rattachés à COM-Q-01 par le bloc adaptations, comme références belges et européennes, sans obligation. À confirmer par la relecture."
+  - "COM-Q-01 : le français ne cite pas le Guide des achats numériques responsables ; la note ne cite donc ni la MVOO-criteriatool ni les critères GPP (cités sur la page des sources documentaires, après la glose du Guide)."
+  - "COM-Q-01 : « of gelijkwaardig » ajouté après AFNOR Engagé RSE (niveau 2), comme le prescrit le bloc adaptations (entrée « Label AFNOR Engagé RSE ») ; la note d'adaptation le dit."
+  - "COM-Q-03 : « Signature d'une Charte de la Diversité » traduit « ondertekening van de Charte de la Diversité (in België: Diversity Charter Belgium) » : le charter nommé, pas n'importe quel charter."
   - "COM-Q-02 : Label NR et Charte NR cités sous leur nom français, sans adaptation (même dispositif)."
   - "COM-Q-03 : « politiques de diversité et d'inclusion santé et sécurité » ambigu ; traduit selon le sens évident (« diversiteit en inclusie, gezondheid en veiligheid »), avec une virgule."
   - "COM-Q-03 : l'Index de l'égalité professionnelle et son seuil 75/100 restent dans le corps (texte français bepalend) ; l'analyseverslag belge, sans score, suit « in België » ; la loi du 22 avril 2012 figure dans la note seulement, pour ne pas ajouter de chiffres au corps."

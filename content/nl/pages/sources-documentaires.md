@@ -9,6 +9,8 @@ Le guide des achats numériques responsable [Gids voor duurzame digitale aankope
 
 [https://ecoresponsable.numerique.gouv.fr/docs/2021/guide-achats-numeriques-responsables-](https://ecoresponsable.numerique.gouv.fr/docs/2021/guide-achats-numeriques-responsables-version-beta-avril-2021.pdf) [version-beta-avril-2021.pdf](https://ecoresponsable.numerique.gouv.fr/docs/2021/guide-achats-numeriques-responsables-version-beta-avril-2021.pdf)
 
+[Belgische en Europese tegenhangers, ter informatie: de MVOO-criteriatool van de Vlaamse overheid, productgroep ICT-hardware (https://www.vlaanderen.be/het-facilitair-bedrijf-overheidsopdrachten-en-raamovereenkomsten/duurzame-en-innovatieve-overheidsopdrachten/productgroepen-duurzame-overheidsopdrachten), en de EU-criteria voor groene overheidsopdrachten (GPP) (https://green-forum.ec.europa.eu/green-business/green-public-procurement/gpp-criteria-and-requirements_en).]
+
 Cahier des clauses techniques – Achat de services cloud public PAAS dans un environnement de confiance [Bestek – Aankoop van publieke PaaS-clouddiensten in een vertrouwde omgeving, gepubliceerd door CIGREF in maart 2024]:
 
 [https://www.cigref.fr/technical-specifications-booklet-tsb-to-be-integrated-in-a-request-for-](https://www.cigref.fr/technical-specifications-booklet-tsb-to-be-integrated-in-a-request-for-proposal-for-trusted-cloud-solutions) [proposal-for-trusted-cloud-solutions](https://www.cigref.fr/technical-specifications-booklet-tsb-to-be-integrated-in-a-request-for-proposal-for-trusted-cloud-solutions)

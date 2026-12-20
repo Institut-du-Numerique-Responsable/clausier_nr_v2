@@ -23,7 +23,7 @@ De dienstverlener garandeert een inclusieve werkcultuur en verbindt zich ertoe g
 ## Niveau 1 (Must have)
 
 - **Wettelijke indicatoren**: verstrekking van de Franse **Index de l'égalité professionnelle** [index voor beroepsgelijkheid tussen vrouwen en mannen] (voor de betrokken ondernemingen) met een minimumscore van 75/100; in België: het tweejaarlijkse analyseverslag over de bezoldigingsstructuur (voor de betrokken ondernemingen), dat geen score geeft.
-- **Bewijs van engagement**: ondertekening van een diversiteitscharter (zoals de Franse Charte de la Diversité of de Diversity Charter Belgium) of bestaan van een ondernemingsakkoord met specifieke maatregelen voor de digitale sector.
+- **Bewijs van engagement**: ondertekening van de Charte de la Diversité (in België: Diversity Charter Belgium) of bestaan van een ondernemingsakkoord met specifieke maatregelen voor de digitale sector.
 
 ## Niveau 2 (Nice to have)
 

@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 import clausier  # noqa: E402
 import controle_chiffres  # noqa: E402
 import controle_sources  # noqa: E402
+import validate  # noqa: E402
 from test_traduction import BacASable  # noqa: E402
 
 
@@ -89,6 +90,22 @@ class TestControleSources(unittest.TestCase):
         urls = controle_sources.adresses(donnees)
         self.assertTrue(urls)
         self.assertTrue(all(u.startswith("https://") for u in urls))
+
+
+class TestValidationNl(unittest.TestCase):
+    """make validate-nl sur l'arbre réel : BacASable retire les clauses nl, ce test les garde."""
+
+    def test_arbre_reel_sans_erreur(self):
+        _, erreurs, _ = validate.check("nl")
+        self.assertEqual(erreurs, [])
+
+    def test_clause_cassee_detectee(self):
+        # même fonction sur une copie : une clause adaptée sans note d'adaptation est refusée
+        with BacASable() as b:
+            b.ecrire_en("COM-E-02", titre="Titel", lang="nl",
+                        entete_sup="adaptation: true\nadaptation_pays: [BE]\nrelecture: a_faire\n")
+            _, erreurs, _ = validate.check("nl")
+        self.assertTrue(any("COM-E-02" in e for e in erreurs), erreurs)
 
 
 if __name__ == "__main__":
