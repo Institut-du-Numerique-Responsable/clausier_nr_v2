@@ -41,8 +41,10 @@ def meta(t, nom, attr="name"):
 
 class TestDescriptions(unittest.TestCase):
     def test_description_propre_a_chaque_page(self):
-        defauts = {clausier.load_yaml("i18n/fr.yml")["description"], clausier.load_yaml("i18n/en.yml")["description"]}
-        generiques = [rel for rel, t in pages() if rel not in ("index.html", "en/index.html")
+        langues = clausier.langues_site()
+        defauts = {clausier.load_yaml(f"i18n/{lg}.yml")["description"] for lg in langues}
+        accueils = {"index.html" if lg == "fr" else f"{lg}/index.html" for lg in langues}
+        generiques = [rel for rel, t in pages() if rel not in accueils
                       and build_site.html.unescape(meta(t, "description")) in defauts]
         self.assertEqual(generiques, [])
 

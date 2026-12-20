@@ -22,4 +22,4 @@ ISO/IEC 21031:2024 (SCI), RIA31. Focus op de levenscyclus.
 
 ## Niveau 2 (Nice to have)
 
-- Dynamisch dashboard met GWP en WCF (Water Footprint). Volledige perimeter: training + inferentie.
+- Dynamisch dashboard met GWP en WCF (Water Footprint). Volledig toepassingsgebied: training + inferentie.

@@ -17,7 +17,7 @@ traduction:
 
 ## Op te leveren resultaten
 
-Verstrekking van de certificering, (her)beoordeeld sinds minder dan 12 maanden (termijn aanpasbaar naargelang de opdracht)
+Verstrekking van de certificering, minder dan 12 maanden geleden (her)beoordeeld (termijn aanpasbaar naargelang de opdracht)
 
 ## Niveau 1 (Must have)
 

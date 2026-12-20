@@ -99,6 +99,9 @@ class TestValidationNl(unittest.TestCase):
         _, erreurs, _ = validate.check("nl")
         self.assertEqual(erreurs, [])
 
+    def test_chiffres_identiques_au_francais(self):
+        self.assertEqual(controle_chiffres.ecarts("nl"), [])
+
     def test_clause_cassee_detectee(self):
         # même fonction sur une copie : une clause adaptée sans note d'adaptation est refusée
         with BacASable() as b:

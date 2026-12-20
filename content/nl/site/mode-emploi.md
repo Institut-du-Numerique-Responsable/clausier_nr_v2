@@ -12,7 +12,7 @@ Elk aankoopsegment biedt een **vragenlijst** om de inschrijvers te beoordelen (f
 
 ## Een Nederlandse versie voor België
 
-Deze Nederlandse versie vertaalt de Franse tekst, die bepalend is, en past ze aan het Belgische recht aan. Een clausule die naar het Franse recht verwijst, draagt een aanpassingsnota die het Belgische recht aanhaalt, federaal, Vlaams of Brussels naargelang het geval. Het recht inzake overheidsopdrachten geldt alleen voor de openbare koper; de nota zegt het wanneer dat van belang is. Deze aanpassingen worden nog nagelezen. U kunt uw opmerkingen sturen via de link in de banner bovenaan de pagina.
+Deze Nederlandse versie vertaalt de Franse tekst, die bepalend is, en past ze aan het Belgische recht aan. Een clausule die naar het Franse recht verwijst, draagt een aanpassingsnota die het Belgische recht aanhaalt, federaal, Vlaams of Brussels naargelang het geval. Het recht inzake overheidsopdrachten geldt alleen voor de overheidskoper; de nota zegt het wanneer dat van belang is. Deze aanpassingen worden nog nagelezen. U kunt uw opmerkingen sturen via de link in de banner bovenaan de pagina.
 
 ## Een clausulebundel samenstellen voor een offerteaanvraag
 

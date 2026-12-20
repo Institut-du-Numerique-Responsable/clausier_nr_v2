@@ -60,7 +60,7 @@ Dit segment omvat de softwareomgevingen die nodig zijn om interne modellen te bo
 
 Dit is de fysieke laag die onmisbaar is voor AI, of ze nu lokaal (On-premise) of in de Cloud wordt gehost.
 
-- Perimeter: Verhuur van gespecialiseerde rekenkracht (GPU/TPU) en oplossingen voor massale gegevensopslag.
+- Toepassingsgebied: Verhuur van gespecialiseerde rekenkracht (GPU/TPU) en oplossingen voor massale gegevensopslag.
 - Verband met de clausulebundel: Verwijst rechtstreeks naar sectie 3.1 (Infrastructuur en datacenters) voor de uitdagingen inzake PUE en WUE.
 
 ### 6.2.5 Advies- en begeleidingsdiensten

@@ -28,7 +28,7 @@ Elke clausule biedt twee niveaus. Niveau 1, *Must have*, legt de basis vast die 
 
 ## Kan de clausulebundel worden gebruikt voor een overheidsopdracht?
 
-Ja. De clausules zijn geschikt voor overheidsopdrachten en voor private aankopen, maar een openbare koper past ze aan de regels inzake overheidsopdrachten aan: de criteria moeten verband houden met het voorwerp van de opdracht, niet-discriminerend en controleerbaar blijven. De koper blijft verantwoordelijk voor de conformiteit van zijn aanbestedingsprocedure.
+Ja. De clausules zijn geschikt voor overheidsopdrachten en voor private aankopen, maar een overheidskoper past ze aan de regels inzake overheidsopdrachten aan: de criteria moeten verband houden met het voorwerp van de opdracht, niet-discriminerend en controleerbaar blijven. De koper blijft verantwoordelijk voor de conformiteit van zijn aanbestedingsprocedure.
 
 ## Mag ik de clausules wijzigen en hergebruiken?
 
