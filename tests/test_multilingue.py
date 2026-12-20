@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """Tests de la chaîne multilingue : langues du site, pays, bandeau « travaux en cours »."""
+import re
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -11,6 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).parent))
 import clausier  # noqa: E402
 import validate  # noqa: E402
+import build_site  # noqa: E402
 from test_traduction import BacASable  # noqa: E402
 
 
@@ -103,6 +107,78 @@ class TestValidationPays(unittest.TestCase):
 
     def test_en_inchange(self):
         self.assertEqual(validate.check("en")[1], [])
+
+
+def langue_fictive_nl():
+    """Dans le bac à sable : data/i18n/nl.yml copié de l'anglais, nl publié sur le site."""
+    i18n = yaml.safe_load((clausier.DATA / "i18n/en.yml").read_text(encoding="utf-8"))
+    i18n.update(lang="nl", og_locale="nl_BE", nom_langue="Nederlands")
+    i18n["llms"]["renvoi"] = "Nederlandse versie: {b}nl/llms.txt"
+    (clausier.DATA / "i18n/nl.yml").write_text(yaml.safe_dump(i18n, allow_unicode=True), encoding="utf-8")
+    ecrire_langues(site=["fr", "en", "nl"])
+
+
+class TestSiteTroisLangues(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.bac = BacASable().__enter__()
+        cls.tmp = Path(tempfile.mkdtemp(prefix="clausier-site-nl-"))
+        try:
+            langue_fictive_nl()
+            cls.bac.ecrire_en("COM-E-01", titre="The CONTRACTOR must have a CSR approach")
+            cls.bac.ecrire_en("COM-E-02", titre="A second clause")
+            cls.bac.ecrire_en("COM-E-01", titre="De OPDRACHTNEMER heeft een MVO-aanpak", lang="nl")
+            cls.site = cls.tmp / "site"
+            build_site.build_all(cls.site)
+        except Exception:   # sans tearDownClass, le bac à sable resterait actif
+            cls.tearDownClass()
+            raise
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.bac.__exit__(None, None, None)
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def lire(self, rel):
+        return (self.site / rel).read_text(encoding="utf-8")
+
+    def test_dossier_nl(self):
+        self.assertTrue((self.site / "nl/clausier/clauses/COM-E-01/index.html").exists())
+        self.assertIn('<html lang="nl">', self.lire("nl/clausier/clauses/COM-E-01/index.html"))
+
+    def test_selecteur_trois_langues(self):
+        h = self.lire("clausier/clauses/COM-E-01/index.html")
+        liens = re.findall(r'<a class="bascule" href="([^"]+)" hreflang="(\w+)" lang="\w+">([^<]+)</a>', h)
+        self.assertEqual([(lg, nom) for _, lg, nom in liens], [("en", "English"), ("nl", "Nederlands")])
+        self.assertTrue(liens[0][0].endswith("en/clausier/clauses/COM-E-01/"), liens)
+        self.assertTrue(liens[1][0].endswith("nl/clausier/clauses/COM-E-01/"), liens)
+        h_nl = self.lire("nl/clausier/clauses/COM-E-01/index.html")
+        self.assertEqual(re.findall(r'class="bascule"[^>]*>([^<]+)<', h_nl), ["Français", "English"])
+
+    def test_hreflang_trois_langues(self):
+        h = self.lire("clausier/clauses/COM-E-01/index.html")
+        self.assertEqual(re.findall(r'hreflang="([\w-]+)" href=', h), ["fr", "en", "nl", "x-default"])
+
+    def test_hreflang_exclut_langue_noindex(self):
+        for rel in ("clausier/clauses/COM-E-02/index.html", "en/clausier/clauses/COM-E-02/index.html"):
+            h = self.lire(rel)
+            self.assertEqual(re.findall(r'hreflang="([\w-]+)" href=', h), ["fr", "en", "x-default"], rel)
+        self.assertIn('content="noindex"', self.lire("nl/clausier/clauses/COM-E-02/index.html"))
+
+    def test_llms_renvoie_aux_autres_langues(self):
+        idx = self.lire("llms.txt")
+        self.assertIn("en/llms.txt", idx)
+        self.assertIn("nl/llms.txt", idx)
+
+    def test_reference_titre_repli(self):
+        refs = yaml.safe_load((clausier.DATA / "references-citees.yml").read_text(encoding="utf-8"))
+        titre_en = next(r["titre_en"] for r in refs["references"] if not r.get("titre_nl"))
+        self.assertIn(titre_en.replace("&", "&amp;").replace("'", "&#x27;").replace('"', "&quot;"),
+                      self.lire("nl/references/index.html"))
+
+    def test_sitemap_nl(self):
+        self.assertIn("nl/clausier/clauses/COM-E-01/", self.lire("sitemap.xml"))
+        self.assertNotIn("nl/clausier/clauses/COM-E-02/", self.lire("sitemap.xml"))
 
 
 if __name__ == "__main__":
