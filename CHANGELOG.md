@@ -7,6 +7,13 @@ Ce fichier suit les versions du **contenu** du clausier. Format inspiré de
 
 ### Ajouté
 
+- Chaîne multilingue, préalable aux versions néerlandaise et allemande : `data/langues.yml`
+  déclare les langues du site, les pays de l'adaptation nationale et le bandeau « travaux en
+  cours ». Le site propose un sélecteur de langue et des `hreflang` pour chaque langue
+  indexable. Le classeur et le PDF se génèrent pour toute langue traduite
+  (`make excel-<lang>`, `make pdf-<lang>`). Une clause adaptée au droit national déclare ses
+  pays (`adaptation_pays`) et l'état de sa relecture (`relecture`). Les sorties françaises et
+  anglaises restent identiques.
 - Jeu de données ouvert sur data.gouv.fr, publié par l'organisation INR : clauses en JSON,
   texte intégral en Markdown et PDF, en français et en anglais. La FAQ (« Où télécharger
   les données du clausier ? ») et le JSON-LD `Dataset` de l'accueil (`sameAs`) y renvoient.

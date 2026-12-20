@@ -18,6 +18,8 @@ import build_site  # noqa: E402
 import retours  # noqa: E402
 import build_excel  # noqa: E402
 import build_pdf  # noqa: E402
+import references  # noqa: E402
+import traduction  # noqa: E402
 from test_traduction import BacASable  # noqa: E402
 
 
@@ -263,6 +265,25 @@ class TestLivrablesNl(unittest.TestCase):
             self.assertEqual(ws["A2"].value, "Deze versie is in ontwikkeling. contact@institutnr.org")
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+
+class TestOutils(unittest.TestCase):
+    def test_references_langue_nl(self):
+        with BacASable() as bac:
+            dest = bac.ecrire_en("COM-E-01", titre="Een titel", lang="nl")
+            dest.write_text(dest.read_text(encoding="utf-8").replace(
+                "Text.", "Zie https://www.ejustice.just.fgov.be/eli/wet/2016/06/17/2016021053.", 1), encoding="utf-8")
+            references._lire.cache_clear()
+            try:
+                cites = references.liens_cites()
+            finally:
+                references._lire.cache_clear()
+        url = "https://www.ejustice.just.fgov.be/eli/wet/2016/06/17/2016021053"
+        self.assertEqual(cites.get(url), {("nl", "COM-E-01")})
+
+    def test_rapport_par_langue(self):
+        self.assertEqual(traduction.rapport("en").name, "rapport-traduction.md")
+        self.assertEqual(traduction.rapport("nl").name, "rapport-traduction-nl.md")
 
 
 if __name__ == "__main__":

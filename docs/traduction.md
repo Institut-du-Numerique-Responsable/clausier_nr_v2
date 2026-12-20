@@ -203,3 +203,54 @@ Pour chaque segment, un relecteur distinct de l'auteur de la traduction a relu l
 Deux relecteurs ont ensuite repris l'ensemble avant publication, l'un pour le code, l'autre
 pour la cohérence du contenu. Les décisions de
 l'INR et les choix de traduction figurent dans le glossaire et dans le CHANGELOG.
+
+## Autres langues : néerlandais et allemand
+
+Le néerlandais (`nl`, Belgique) et l'allemand (`de`, Luxembourg, Allemagne, Suisse) suivent
+le modèle anglais : mêmes dossiers `content/<lang>/` et `data/<lang>/`, mêmes empreintes,
+mêmes états. La conception figure dans
+`docs/superpowers/specs/2026-12-20-traduction-nl-de-design.md`.
+
+`data/langues.yml` règle trois choses :
+
+| Clé | Rôle |
+|---|---|
+| `site` | langues publiées sur le site, dans l'ordre du sélecteur ; une langue n'y entre qu'avec une traduction complète |
+| `pays` | pays de l'adaptation nationale de chaque langue, avec le titre de leur sous-partie dans la note d'adaptation |
+| `bandeau_travaux` | bandeau « travaux en cours » de la langue sur le site, en page 2 du PDF et sur la feuille de présentation du classeur |
+
+Ce fichier ne date pas le contenu : le basculer ne change aucune date de mise à jour.
+
+### Adaptation nationale
+
+Une clause néerlandaise ou allemande qui adapte une référence française porte, en plus de
+`adaptation: true` :
+
+```yaml
+adaptation_pays: [LU, DE, CH]   # pays de la langue concernés par l'adaptation
+relecture: a_faire              # « relue » quand le chef de projet a validé la relecture
+```
+
+Sa note d'adaptation contient une sous-partie `### <pays>` par pays, dans l'ordre de
+`data/langues.yml`, chacune avec au moins une source officielle. `validate.py --lang nl` (ou
+`de`) contrôle ces règles. Une clause `relecture: a_faire` affiche une ligne discrète au-dessus
+de sa note d'adaptation.
+
+### Bandeau et retours des lecteurs
+
+Le bandeau invite les lecteurs à signaler une erreur. Sur le site, son lien ouvre un courriel
+vers l'adresse `contact.propositions` de `data/metadata.yml`, avec un sujet prérempli :
+`[Clausier NL] COM-E-01`. Le site n'héberge aucun formulaire et ne garde aucune donnée.
+Libellés : `bandeau.travaux`, `bandeau.retour`, `bandeau.relecture`, `retours.sujet`,
+`retours.corps` dans `data/i18n/<lang>.yml`.
+
+### Commandes
+
+```sh
+make validate-nl        # contrôle de content/nl/ et data/nl/
+make traduction-nl      # docs/audit/rapport-traduction-nl.md
+make excel-nl pdf-nl    # livrables, refusés tant que la traduction est incomplète
+```
+
+Le PDF d'une langue porte le nom fixe de `pdf.fichier` dans `data/i18n/<lang>.yml`. La
+Release joint le PDF de chaque langue présente ; un PDF qui échoue n'empêche pas la Release.

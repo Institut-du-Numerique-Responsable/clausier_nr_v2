@@ -5,6 +5,7 @@
 # l'INR peut donc pointer vers des adresses stables, valables aussi après archivage du dépôt :
 #   https://github.com/<org>/<dépôt>/releases/latest/download/clausier-numerique-responsable-v2.pdf
 #   https://github.com/<org>/<dépôt>/releases/latest/download/sustainable-it-procurement-clause-book-v2.pdf (anglais)
+#   (un PDF par langue traduite, nom fixe dans data/i18n/<lang>.yml, clé pdf.fichier)
 # Le classeur Excel n'est pas joint : il est réservé aux adhérents (espace membre de l'INR).
 # Voir docs/publication.md.
 name: Publication
@@ -32,7 +33,11 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
       - run: pip install -r requirements.txt
       - run: python scripts/validate.py
-      - run: python scripts/validate.py --lang en
+      - name: Validation des traductions présentes
+        run: |
+          for l in en nl de; do
+            if [ -d content/$l ]; then python scripts/validate.py --lang $l; fi
+          done
       - run: python -m unittest discover -s tests
       - name: Livrables
         run: |
@@ -40,9 +45,15 @@ jobs:
           mkdir -p dist/release
           cp sources/originaux/clausier-numerique-responsable-v2.pdf dist/release/
           (cd dist && zip -qr release/clausier-numerique-responsable-site.zip site)
-      - name: PDF anglais, non bloquant (une traduction périmée n'empêche pas la Release française)
+      - name: PDF traduits, non bloquants (une traduction périmée n'empêche pas la Release française)
         continue-on-error: true
-        run: python scripts/build_pdf.py --out dist/release/sustainable-it-procurement-clause-book-v2.pdf
+        run: |
+          for l in en nl de; do
+            [ -d content/$l ] || continue
+            f=$(cd scripts && python -c "import build_pdf; print(build_pdf.sortie('$l').name)")
+            python scripts/build_pdf.py --lang $l --out dist/release/$f \
+              || echo "::warning::PDF $l non généré (traduction incomplète ou périmée)"
+          done
       - uses: actions/upload-artifact@v7
         with:
           name: release
