@@ -157,12 +157,13 @@ def check_traduction(lang):
     Avertissement : traduction périmée (le français a changé depuis).
     """
     errors, warnings = [], []
-    schema = json.loads((ROOT / f"schemas/clause-{lang}.schema.json").read_text(encoding="utf-8"))
+    schema = json.loads((ROOT / "schemas/clause-traduction.schema.json").read_text(encoding="utf-8"))
     validate_meta = fastjsonschema.compile(schema)
     champ_en = {r["titre"]: r["champ"] for r in clausier.load_yaml("colonnes.yml", lang)["rubriques"]}
     champ_fr = {r["titre"]: r["champ"] for r in clausier.load_yaml("colonnes.yml")["rubriques"]}
     titre_note = next(t for t, ch in champ_en.items() if ch == NOTE_ADAPTATION)
     base = clausier.CONTENT / lang
+    pays = clausier.pays(lang)   # adaptation nationale (data/langues.yml), vide pour l'anglais
 
     traduites = []
     for path in sorted((base / "clauses").rglob("*.md")):
@@ -220,6 +221,9 @@ def check_traduction(lang):
             e(f"rubrique « {titre_note} » présente : ajoutez « adaptation: true » à l'en-tête")
         if a_note and not re.search(r"https?://", dict(tr.rubriques)[titre_note]):
             e(f"rubrique « {titre_note} » sans source : citez au moins une URL officielle")
+        if pays and tr.meta.get("adaptation"):
+            for e_ in erreurs_pays(tr.meta, dict(tr.rubriques).get(titre_note, ""), pays, lang):
+                e(e_)
         body = "\n".join(md for _, md in tr.rubriques)
         appels = set(re.findall(r"\[\^([^\]]+)\]", body))
         if appels != set(fr.notes) or set(tr.notes) != set(fr.notes):
@@ -261,6 +265,26 @@ def check_traduction(lang):
         except Exception as exc:
             errors.append(f"data/{lang}/{name}: illisible ou incomplet ({exc!r})")
     return traduites, errors, warnings
+
+
+def erreurs_pays(meta, note, pays, lang):
+    """Clause adaptée d'une langue à adaptation nationale : adaptation_pays et relecture
+    présents, pays de la langue seulement, une sous-partie « ### <pays> » par pays."""
+    errs = []
+    codes = meta.get("adaptation_pays")
+    if not codes:
+        errs.append(f"clause adaptée sans « adaptation_pays » (pays de {lang} : {', '.join(pays)})")
+    if not meta.get("relecture"):
+        errs.append("clause adaptée sans « relecture » (a_faire ou relue)")
+    hors = [c for c in codes or [] if c not in pays]
+    if hors:
+        errs.append(f"adaptation_pays : {', '.join(hors)} hors des pays de {lang} ({', '.join(pays)})")
+    sous_parties = re.findall(r"^### (.+?)\s*$", note, re.M)
+    attendues = [pays[c] for c in pays if c in (codes or [])]
+    if [t for t in sous_parties if t in pays.values()] != attendues:
+        errs.append("note d'adaptation : sous-parties attendues "
+                    + ", ".join(f"« ### {t} »" for t in attendues) + f", trouvées {sous_parties}")
+    return errs
 
 
 METADATA_TRADUISIBLE = {"traduction": None, "titre": None, "date_source": None, "pilotage": None,

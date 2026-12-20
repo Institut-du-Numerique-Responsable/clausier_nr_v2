@@ -56,7 +56,7 @@ français, marqué `lang="fr"` pour les lecteurs d'écran ; un test signale l'ou
 
 L'en-tête anglais ne répète ni le segment, ni la section, ni la phase : le site et les
 livrables les lisent dans la clause française. Le schéma est
-`schemas/clause-en.schema.json`.
+`schemas/clause-traduction.schema.json`.
 
 ## Rubriques
 
