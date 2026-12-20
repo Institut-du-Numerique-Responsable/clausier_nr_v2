@@ -41,8 +41,8 @@ class BacASable:
 
     def ecrire_en(self, ident, titre="An English title", empreinte_ok=True, corps=None,
                   entete_sup="", lang="en"):
-        """Clause traduite dans content/<lang>/ ; une langue autre que l'anglais reprend les
-        rubriques anglaises (data/<lang>/colonnes.yml copié de data/en/ s'il manque)."""
+        """Clause traduite dans content/<lang>/ ; une langue sans data/<lang>/colonnes.yml
+        reprend les rubriques anglaises (copiées de data/en/)."""
         if lang != "en" and not (clausier.DATA / lang / "colonnes.yml").exists():
             (clausier.DATA / lang).mkdir(exist_ok=True)
             shutil.copy2(clausier.DATA / "en/colonnes.yml", clausier.DATA / lang / "colonnes.yml")
@@ -52,7 +52,7 @@ class BacASable:
         if corps is None:
             fr = clausier.parse_clause(src)
             en_titres = {r["titre"]: r for r in clausier.load_yaml("colonnes.yml")["rubriques"]}
-            champs_en = {r["champ"]: r["titre"] for r in clausier.load_yaml("colonnes.yml", "en")["rubriques"]}
+            champs_en = {r["champ"]: r["titre"] for r in clausier.load_yaml("colonnes.yml", lang)["rubriques"]}
             corps = "".join(f"## {champs_en[en_titres[t]['champ']]}\n\nText.\n\n" for t, _ in fr.rubriques)
             corps += "".join(f"[^{n}]: Note.\n" for n in fr.notes)
             if fr.notes:

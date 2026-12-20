@@ -1,0 +1,86 @@
+# Glossaire de traduction français -> néerlandais (néerlandais de Belgique, vocabulaire de
+# l'administration fédérale et flamande, orthographe du Groene Boekje). Fixé avant la
+# traduction des clauses : chaque clause suit ces termes. Les choix de terminologie relèvent
+# de l'INR ; les modifier ici, puis dans les textes déjà traduits.
+#
+# termes        : équivalences de vocabulaire, sans adaptation de fond.
+# adaptations   : références propres à la France, avec leur équivalent belge (à remplir au
+#                 fil des clauses ; même structure que data/en/glossaire-traduction.yml).
+# signalements  : points à reporter dans le rapport de traduction.
+# Ce fichier n'est pas une donnée du site : aucune empreinte, aucun chargement.
+
+termes:
+  # entrées fixées par la spécification (section 4)
+  - {fr: "Titulaire", nl: "Opdrachtnemer"}
+  - {fr: "Soumissionnaire", nl: "Inschrijver"}
+  - {fr: "Acheteur", nl: "Koper",
+     note: "Terme neutre : l'acheteur est public ou privé. Le droit des marchés publics vaut pour l'acheteur public seulement, et la note d'adaptation le dit."}
+  - {fr: "l'Entreprise", nl: "de Onderneming"}
+  - {fr: "CCAP", nl: "contractvoorwaarden (CCAP)",
+     note: "Cahier des clauses administratives particulières : sigle français conservé entre parenthèses."}
+  - {fr: "CCTP", nl: "bestek (CCTP)",
+     note: "Cahier des clauses techniques particulières : sigle français conservé entre parenthèses."}
+  - {fr: "CCAP & CCTP", nl: "contractvoorwaarden & bestek (CCAP & CCTP)",
+     note: "Libellés courts (phase « Vereisten (CCAP & CCTP) », titres de sections, colonne Excel) : sigles seuls, comme dans le V2."}
+  - {fr: "Must have / Nice to have", nl: "Must have / Nice to have", note: "Inchangés."}
+  - {fr: "Numérique Responsable (NR)", nl: "Duurzame digitale technologie"}
+  - {fr: "RSE", nl: "MVO (maatschappelijk verantwoord ondernemen)"}
+  - {fr: "marché (public)", nl: "(overheids)opdracht"}
+  - {fr: "livrable", nl: "op te leveren resultaat"}
+  # vocabulaire du clausier
+  - {fr: "Clausier Numérique Responsable", nl: "Clausulebundel duurzame digitale aankopen",
+     note: "Titre provisoire, à faire valider par le chef de projet avant la publication."}
+  - {fr: "clausier", nl: "clausulebundel"}
+  - {fr: "clause", nl: "clausule"}
+  - {fr: "exigence", nl: "vereiste"}
+  - {fr: "Questionnaire type d'évaluation des soumissionnaires", nl: "Standaardvragenlijst voor de beoordeling van inschrijvers"}
+  - {fr: "cahier des charges", nl: "bestek"}
+  - {fr: "phase d'exécution du marché", nl: "uitvoeringsfase van de opdracht"}
+  - {fr: "critère / critères", nl: "criterium / criteria"}
+  - {fr: "Niveau 1 (Must have) / Niveau 2 (Nice to have)", nl: "Niveau 1 (Must have) / Niveau 2 (Nice to have)"}
+  - {fr: "consultation", nl: "offerteaanvraag / aanbestedingsprocedure"}
+  - {fr: "offre", nl: "offerte"}
+  - {fr: "pénalités", nl: "boetes"}
+  - {fr: "pièce justificative / preuve", nl: "bewijsstuk / bewijs"}
+  - {fr: "prestataire", nl: "dienstverlener"}
+  - {fr: "fournisseur", nl: "leverancier"}
+  - {fr: "sous-traitant", nl: "onderaannemer"}
+  # domaine
+  - {fr: "sobriété numérique", nl: "digitale soberheid"}
+  - {fr: "écoconception", nl: "ecodesign"}
+  - {fr: "réemploi", nl: "hergebruik"}
+  - {fr: "reconditionnement / reconditionné", nl: "opknapbeurt (refurbishment) / gerefurbisht"}
+  - {fr: "obsolescence programmée", nl: "geplande veroudering"}
+  - {fr: "fin de vie", nl: "einde van de levensduur"}
+  - {fr: "durée de vie", nl: "levensduur"}
+  - {fr: "datacenter / centre de données", nl: "datacenter"}
+  - {fr: "matériels bureautiques", nl: "kantoorapparatuur"}
+  - {fr: "infogérance", nl: "IT-outsourcing (beheerde diensten)"}
+  - {fr: "TMA (tierce maintenance applicative)", nl: "applicatieonderhoud door derden (TMA)"}
+  - {fr: "MCO (maintien en conditions opérationnelles)", nl: "operationeel onderhoud (MCO)"}
+  - {fr: "ESN (entreprise de services du numérique)", nl: "IT-dienstverlener"}
+  - {fr: "mise en production (MEP)", nl: "livegang"}
+  - {fr: "PCA / PRA", nl: "bedrijfscontinuïteitsplan / herstelplan na een ramp (BCP / DRP)"}
+  - {fr: "IA / IAg", nl: "AI / generatieve AI"}
+  - {fr: "SIA (système d'intelligence artificielle)", nl: "AI-systeem"}
+  - {fr: "IA Act / AI Act", nl: "AI-verordening (AI Act)"}
+  - {fr: "modèles fondationnels", nl: "fundamentele modellen"}
+  - {fr: "chabot (sic, V2)", nl: "chatbot"}
+  - {fr: "bilan carbone", nl: "koolstofvoetafdruk (broeikasgasinventaris)"}
+  - {fr: "ACV (analyse de cycle de vie)", nl: "LCA (levenscyclusanalyse)"}
+  - {fr: "GES (gaz à effet de serre)", nl: "BKG (broeikasgassen)"}
+  - {fr: "DEEE / D3E", nl: "AEEA (afval van elektrische en elektronische apparatuur)"}
+  - {fr: "EnR (énergies renouvelables)", nl: "hernieuwbare energie"}
+  - {fr: "situation de handicap / personnes handicapées", nl: "personen met een beperking"}
+  - {fr: "PMR (personnes à mobilité réduite)", nl: "personen met beperkte mobiliteit"}
+  - {fr: "RGPD", nl: "AVG (Algemene Verordening Gegevensbescherming)"}
+  - {fr: "CS3D / devoir de vigilance", nl: "CSDDD (richtlijn inzake passende zorgvuldigheid van ondernemingen op het gebied van duurzaamheid) / zorgvuldigheidsplicht",
+     note: "Sigle officiel : CSDDD. « plan de vigilance » : zorgvuldigheidsplan. Intitulé néerlandais de la directive (UE) 2024/1760 à vérifier sur EUR-Lex avant usage."}
+  - {fr: "EEE (Espace économique européen)", nl: "EER (Europese Economische Ruimte)"}
+
+# Références propres à la France : équivalent belge, sources officielles, date de vérification.
+# À remplir clause par clause (tâches suivantes). Même structure que l'anglais.
+adaptations: []
+
+# Points à reporter dans le rapport de traduction (règle : traduire l'ambiguïté sans trancher).
+signalements: []

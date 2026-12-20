@@ -1,0 +1,427 @@
+# Interfacelabels van de site (Nederlands, België).
+#
+# Zelfde sleutels als data/i18n/fr.yml (de bron) en data/i18n/en.yml (structuurmodel), zelfde
+# {placeholders}. Vertaald uit het Frans. Vier groepen bestaan alleen in de vertalingen:
+# « bandeau » (vertaalbanner, ook de melding « werk in uitvoering »), « etats » (vertaalstatus
+# in de catalogus), « retours » (e-mail met opmerkingen van lezers) en « nom_langue ».
+# Proeflezing door de ISIT BE: zie docs/traduction.md.
+
+lang: "nl"
+og_locale: "nl_BE"
+description: "Clausulebundel van het INR en de FTCC: 102 modelclausules om duurzame digitale technologie op te nemen in uw IT-aankopen (RFI/RFP, contracten). Licentie CC BY 4.0."
+image_partage_alt: "Clausulebundel duurzame digitale aankopen: 102 modelclausules voor IT-aankopen, door het INR en de FTCC"
+descriptions:
+  "a-propos/": "Waarom een clausulebundel voor duurzame digitale aankopen: wat er op het spel staat bij IT-aankopen, de aanpak van het INR en de FTCC, bestuur en medewerkers."
+  "clausier/": "Catalogus van de 102 clausules voor duurzame digitale aankopen: filter op aankoopsegment en deel, zoek in de tekst, selecteer de clausules die u nodig hebt."
+  "comment-lire/": "Hoe een clausule lezen: vragenlijst RFI/RFP of vereiste in het contract (CCAP & CCTP), niveaus Must have en Nice to have, verwachte resultaten."
+  "credits/": "Dankwoord van de clausulebundel duurzame digitale aankopen: leiders van de werkgroep, een vijftigtal bijdragende organisaties, licentie CC BY 4.0."
+  "lexique/": "Woordenlijst van de clausulebundel duurzame digitale aankopen: 94 termen en afkortingen uit duurzame IT-aankopen, van LCA tot PUE, van CSRD tot RGESN."
+  "references/": "De 50 documenten die de clausulebundel aanhaalt: reglementering, normen, labels, gidsen en studies, met de clausules die ze citeren."
+  "selection/": "Uw selectie van clausules voor duurzame digitale aankopen: lees de volledige tekst na, exporteer naar Markdown, CSV of tekst, druk af of bewaar als PDF."
+  "sources/": "Bronnen van de clausulebundel duurzame digitale aankopen: openbare gidsen, bestekken, referentiekaders en studies die de clausules hebben gevoed."
+  "versions/": "Versiegeschiedenis van de clausulebundel duurzame digitale aankopen: toegevoegde, verbeterde of gewijzigde clausules, Nederlandse versie en wijzigingen aan de site."
+  "mode-emploi/": "Gebruiksaanwijzing van de clausulebundel: vind de clausules die bij uw IT-aankoop passen, selecteer ze en exporteer ze voor uw offerteaanvraag of contract."
+  "methodologie/": "Methodologie: waar de teksten vandaan komen, hoe het INR ze toetst aan het V2-document en actueel houdt, Nederlandse versie inbegrepen."
+  "contribuer/": "Bijdragen aan de clausulebundel duurzame digitale aankopen: meld een fout, stel een wijziging of een nieuwe clausule voor, met of zonder GitHub-account."
+  "faq/": "Veelgestelde vragen over de clausulebundel duurzame digitale aankopen: gebruik in offerteaanvragen en overheidsopdrachten, licentie, niveaus, Franse versie."
+  "plan-du-site/": "Sitemap van de clausulebundel duurzame digitale aankopen: alle pagina's, de zes aankoopsegmenten en de 102 clausules, met hun bijwerkingsdatum."
+  "accessibilite/": "Toegankelijkheidsverklaring van de website van de clausulebundel duurzame digitale aankopen: conformiteit met RGAA 4.1, niet-toegankelijke inhoud, contact."
+titre_site: "Clausulebundel duurzame digitale aankopen"
+separateur_titre: " — "
+mise_a_jour: "Bijgewerkt op {date}"
+mois: [januari, februari, maart, april, mei, juni, juli, augustus, september, oktober, november, december]
+format_date: "{j} {mois} {a}"
+
+nom_langue: "Nederlands"
+
+unites:
+  mo: "{n} MB"
+  ko: "{n} kB"
+  decimale: ","
+
+bandeau:
+  traduction: "Nederlandse vertaling en aanpassing aan het Belgische recht van versie {version}. De Franse versie is bepalend."
+  lien_fr: "Franse versie"
+  non_traduite: "Nog niet vertaald: de Franse tekst wordt getoond."
+  perimee: "Vertaling wordt bijgewerkt. De Franse versie is bepalend."
+  travaux: "Deze versie is in uitvoering: de vertaling en de aanpassing aan het Belgische recht worden nog nagelezen. Uw opmerkingen helpen ons verder: {lien}"
+  retour: "schrijf ons"
+  relecture: "Nog na te lezen: de vertaling en de aanpassing aan het Belgische recht van deze clausule."
+
+retours:
+  sujet: "[Clausier {code}] {page} – {titre}"
+  corps: |-
+    Pagina: {url}
+
+    Land van de lezer (bijvoorbeeld België):
+
+    Uw opmerking:
+
+etats:
+  non_traduite: "Nog niet vertaald"
+  perimee: "Wordt bijgewerkt"
+
+statuts:
+  brouillon: "ontwerp"
+  en_revision: "in herziening"
+  validee: "gevalideerd"
+  archivee: "gearchiveerd"
+
+gabarit:
+  evitement: "Naar de inhoud"
+  marque: "<b>Clausulebundel duurzame digitale aankopen</b><span>Versie {version}, FTCC en Institut du Numérique Responsable</span>"
+  nav_label: "Hoofdnavigatie"
+  nav:
+    accueil: "Home"
+    clausier: "Clausules"
+    mode_emploi: "Gebruiksaanwijzing"
+    a_propos: "Over"
+    contribuer: "Bijdragen"
+    selection: "Mijn selectie"
+  depot: '<p><a href="{url}">Bronbestanden op GitHub</a></p>'
+  depot_absent: "<p>Bronnenrepository: publicatie volgt.</p>"
+  page_inr: '<p><a href="{url}" hreflang="fr">De clausulebundel op institutnr.org (Frans)</a></p>'
+  pied: |-
+    <div><p><b>Clausulebundel duurzame digitale aankopen V{version}</b></p>
+    <p>© 2026 French Tech Corporate Community (FTCC) en Institut du Numérique Responsable (INR).
+    Licentie <a href="{licence_url}">{licence_court}</a>:
+    vrij te hergebruiken en aan te passen, mits bronvermelding. <a href="{r}credits/#reutiliser">Hoe te citeren</a></p>
+    <p>Suggesties: <a href="mailto:{contact}">{contact}</a></p></div>
+    <div><p><a href="{r}comment-lire/">Hoe de clausulebundel lezen</a></p><p><a href="{r}lexique/">Woordenlijst</a></p>
+    <p><a href="{r}sources/">Bronnen</a></p><p><a href="{r}references/">Aangehaalde referenties</a></p><p><a href="{r}methodologie/">Methodologie</a></p>
+    <p><a href="{r}versions/">Versiegeschiedenis</a></p><p><a href="{r}faq/">Veelgestelde vragen</a></p><p><a href="{r}plan-du-site/">Sitemap</a></p></div>
+    <div><p><a href="{r}credits/">Dankwoord</a></p><p><a href="{r}mentions-legales/">Juridische vermeldingen</a></p>
+    <p><a href="{r}accessibilite/">Toegankelijkheid: niet conform</a></p>
+    <p><a href="{r}cookies/">Cookies en persoonsgegevens</a></p>
+    <p><a href="https://institutnr.org/" hreflang="fr">institutnr.org</a></p>{liens}
+    <p>Deze site gebruikt geen cookies.</p></div>
+
+retenir: "Selecteren"
+
+accueil:
+  cellule_aria: "{n} clausules {segment}, {phase}"
+  cellule_vide: "geen clausule"
+  phases:
+    questionnaire: "vragenlijst"
+    exigences: "vereisten"
+  intro: |-
+    <h1>Kant-en-klare clausules voor duurzame digitale technologie in uw IT-aankopen</h1>
+    <p class="chapo">Kies de clausules die uw aankoop nodig heeft, stem ze af op uw context en
+    neem ze op in uw offerteaanvraag, RFI, RFP, bestek of contract. {n} clausules in zes
+    aankoopsegmenten, opgesteld door een vijftigtal bedrijven en overheidsorganisaties.</p>
+    <div class="actions">
+    <a class="bouton" href="clausier/">De clausules doorbladeren</a>
+    <a class="bouton second" href="{membres}">Excel-werkmap (INR-leden)</a>
+    </div>
+    <p>Selecteer de clausules die u nodig hebt en exporteer ze vanuit
+    <a href="selection/">Mijn selectie</a>. U hoeft geen account aan te maken: uw selectie blijft in uw
+    browser.</p>
+    <p>De Excel-werkmap van de clausulebundel is voorbehouden aan de leden van het INR: u downloadt ze via
+    <a href="{membres}">het ledengedeelte</a>.</p>
+    <p class="discret">Oorspronkelijk document, in het Frans: <a href="{ra}telechargements/{pdf}" hreflang="fr">Clausier V2, PDF</a>
+    ({taille}, 44 pagina's). <a href="https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/clausulebundel-duurzame-digitale-aankopen-v2.pdf">Nederlandse PDF</a>.</p>
+  matrice: |-
+    <caption>Aantal clausules per segment en per deel</caption>
+    <thead><tr><th scope="col">Aankoopsegment</th><th scope="col">Vragenlijst<br>RFI/RFP</th><th scope="col">Vereisten<br>contractvoorwaarden &amp; bestek</th></tr></thead>
+  total: "Totaal"
+  suite: |-
+    <div class="texte">
+    <h2>Twee niveaus voor elk criterium</h2>
+    <p><b>Niveau 1 (Must have)</b> omvat de essentiële elementen die in het antwoord verwacht worden.
+    <b>Niveau 2 (Nice to have)</b> omvat de aanvullende elementen die het antwoord versterken en
+    extra waardering opleveren. Pas de criteria, hun weging en de vereisten aan de aankoopstrategie
+    van uw organisatie aan. <a href="comment-lire/">Hoe de clausulebundel lezen</a></p>
+    <h2>Wie draagt de clausulebundel</h2>
+    <p>De French Tech Corporate Community (FTCC) en het Institut du Numérique Responsable (INR)
+    coördineren de clausulebundel. Richard Bury en Claire Lardière (EDF) leidden de realisatie.
+    <a href="credits/">Zie het dankwoord</a></p>
+    <p>Meer weten over het Institut du Numérique Responsable:
+    <a href="https://institutnr.org/clausier-numerique-ecoresponsable" hreflang="fr">de pagina over de clausulebundel op institutnr.org (Frans)</a>.</p>
+    </div>
+  mots_cles: ["duurzame digitale technologie", "verantwoorde aankopen", "green IT", "clausulebundel", "modelclausules", "RFI", "RFP", "ecodesign", "digitale toegankelijkheid", "overheidsopdrachten"]
+
+catalogue:
+  titre: "Clausules"
+  intro: |-
+    <h1>Clausules</h1>
+    <p class="chapo">{n} clausules, in de volgorde van de clausulebundel. Filter, zoek en
+    klik dan op “Selecteren” om uw selectie samen te stellen.</p>
+  filtres_label: "De clausules filteren"
+  rechercher: "Zoeken"
+  exemple: "bv. herstelbaarheid, toegankelijkheid, PUE"
+  partie: "Deel"
+  segment: "Segment"
+  tout_afficher: "Alles tonen"
+
+fiche:
+  fil: "Clausules"
+  segment: "Segment"
+  partie: "Deel"
+  section: "Sectie in V2"
+  page: ", pagina {page}"
+  origine_label: "Oorsprong van de clausule"
+  origine_titre: "Oorsprong en opvolging"
+  repris: "Tekst overgenomen uit de Franse Clausier Numérique Responsable V{version}"
+  repris_section: ", sectie {section}, pagina {page}"
+  statut: "Status: {statut}."
+  modifications: "Wijzigingen sinds V2:"
+  sans_modification: "Geen wijzigingen sinds V2."
+  sujet: "Clausulebundel V2 – suggestie over {id}"
+  proposer: "Een wijziging van deze clausule voorstellen"
+  voisins_label: "Aangrenzende clausules"
+  precedente: "Vorige:"
+  suivante: "Volgende:"
+  description: "{id}: {titre}. {phase}, segment {segment}."
+  description_seo: "{id}: {titre}. {extrait}"
+  genre: "Modelcontractclausule"
+
+segment:
+  description: "{libelle}: {n} modelclausules voor duurzame digitale technologie in uw IT-aankopen, RFI/RFP-vragenlijsten en contractvereisten, niveaus Must have en Nice to have."
+  fil: "Clausules"
+  titre_v2: "Titel in V2: {titre}"
+
+pages:
+  mode_emploi: "Gebruiksaanwijzing"
+  methodologie: "Methodologie"
+  contribuer: "Bijdragen"
+  mentions_legales: "Juridische vermeldingen"
+  accessibilite: "Toegankelijkheidsverklaring"
+  cookies: "Cookies en persoonsgegevens"
+  faq: "Veelgestelde vragen"
+  note_source: '<p class="discret">Tekst van de Clausier Numérique Responsable V2.</p>'
+  comment_lire: "Hoe de clausulebundel lezen"
+  sources: "Bronnen"
+  a_propos: "Over"
+  a_propos_h1: "Over de clausulebundel"
+  enjeux: "Uitdagingen en doelstellingen"
+  approche: "De aanpak"
+  lexique: "Woordenlijst"
+  credits: "Dankwoord"
+  versions: "Versiegeschiedenis"
+  references: "Aangehaalde referenties"
+  references_intro: "<p>Documenten die de clausulebundel aanhaalt, in zijn clausules, zijn pagina's en de aanpassingsnota's van de Nederlandse versie. Dezelfde lijst staat op de Franse site, met de titels in het Frans.</p>"
+  references_cite: "Aangehaald in:"
+  references_note_en: "aanpassingsnota van de Nederlandse versie"
+  references_document_v2: "V2-document"
+  credits_corps: |-
+    <h2>Clausulebundel duurzame digitale aankopen V2</h2>
+    <p>Coördinatie: French Tech Corporate Community (FTCC) en Institut du Numérique Responsable (INR).</p>
+    <h3>Dankwoord (tekst van V2)</h3>
+    {remerciements}
+    <h2>Excel-werkmap</h2>
+    <p><b>Paul Saulnier</b> — Eerste bijdrage aan de structurering en voorbereiding van de Excel-werkmap
+    van de Clausier Numérique Responsable V2. De werkmap en de site nemen zijn kolommenmodel, zijn indeling
+    per segment, subsegment en fase en zijn gecategoriseerde woordenlijst over.</p>
+    <h2>Nederlandse versie</h2>
+    <p>Deze Nederlandse versie is een vertaling en een aanpassing aan het Belgische recht van versie 2.1
+    van de Clausier Numérique Responsable. Waar een clausule verwijst naar Frans recht of een Franse norm,
+    noemt een “Aanpassingsnota” het Belgische equivalent. Het recht van de overheidsopdrachten geldt
+    alleen voor de openbare koper, en de nota zegt dat. De Franse versie is bepalend.</p>
+    <h2 id="reutiliser">De clausulebundel hergebruiken</h2>
+    <p>{mention}</p>
+    <p>U mag de clausules kopiëren, aanpassen, wijzigen en delen, ook voor commerciële doeleinden
+    (opdrachten, adviesdiensten, tools), op voorwaarde dat u <b>de bron vermeldt</b>, de link naar de
+    licentie geeft en aangeeft of u de tekst hebt gewijzigd.
+    <a href="{licence_url}">Tekst van de licentie {licence_court}</a></p>
+    <p>Te hanteren formule:</p>
+    <blockquote><p>{attribution}</p></blockquote>
+    <p>Voor een aangepaste clausule voegt u bijvoorbeeld toe: “gebaseerd op clausule CLD-Q-01, gewijzigd”.</p>
+    <p class="discret">De oorspronkelijke V2-PDF draagt nog de vermelding “CC BY-NC-ND 4.0”; de licentie
+    CC BY 4.0 geldt voor de hier verspreide clausulebundel.</p>
+    <h2>Site</h2>
+    <p>Statische site, gegenereerd uit de Markdown-bronnen van de clausulebundel: geen cookies, geen
+    gedownloade lettertypen, geen diensten van derden. Kleuren geïnspireerd op de huisstijl van het INR.</p>
+
+selection:
+  titre: "Mijn selectie"
+  corps: |-
+    <h1>Mijn selectie</h1>
+    <div id="selection" data-donnees="../donnees/clauses.json" data-racine="../">
+    <p id="sel-etat" class="resultat" aria-live="polite"></p>
+    <div id="sel-vide" class="vide-selection">
+    <p>Nog geen clausule geselecteerd. Blader door <a href="../clausier/">de clausules</a> en klik op
+    “Selecteren” bij de clausules die uw offerteaanvraag nodig heeft.</p>
+    <p class="discret">Uw selectie wordt alleen in deze browser bewaard.</p>
+    </div>
+    <div id="sel-actions" class="actions" hidden>
+    <button type="button" class="bouton" id="exp-md">Exporteren als Markdown</button>
+    <button type="button" class="bouton second" id="exp-csv">Exporteren als CSV (Excel, LibreOffice)</button>
+    <button type="button" class="bouton second" id="exp-txt">Exporteren als tekst</button>
+    <button type="button" class="bouton second" id="exp-print">Afdrukken of bewaren als PDF</button>
+    <button type="button" class="bouton second" id="sel-vider">De selectie wissen</button>
+    </div>
+    <div id="sel-liste"></div>
+    </div>
+    <noscript><p>Deze pagina heeft JavaScript nodig. Zonder JavaScript kunt u <a href="../clausier/">de lijst met
+    clausules</a> of de V2-PDF raadplegen. De leden van het INR vinden de
+    <a href="{membres}">Excel-werkmap</a> ook in het ledengedeelte.</p></noscript>
+
+page_404:
+  titre: "Pagina niet gevonden"
+  corps: '<div class="texte"><h1>Pagina niet gevonden</h1><p>Dit adres komt met geen enkele pagina overeen. De clausules staan in de <a href="{r}clausier/">catalogus</a>.</p></div>'
+
+donnees:
+  source: "Clausulebundel duurzame digitale aankopen V{version}, FTCC en INR (Nederlandse vertaling)"
+  a_citer: " Te citeren als: "
+
+llms:
+  robots_entete: "# Clausier Numérique Responsable: inhoud onder licentie CC BY 4.0, met bronvermelding."
+  robots_index: "# Index voor generatieve zoekmachines, Nederlands: /nl/llms.txt"
+  robots_complet: "# Volledige tekst van de clausulebundel, Nederlands: /nl/llms-full.txt"
+  presentation: "Bibliotheek van kant-en-klare clausules: elke organisatie neemt wat ze nodig acht en past het aan haar context aan (offerteaanvraag, RFI, RFP, bestek, contract). Elke clausule biedt twee niveaus: Niveau 1 (Must have) en Niveau 2 (Nice to have). Nederlandse vertaling en aanpassing aan het Belgische recht van versie 2.1; de Franse versie is bepalend."
+  licence: "Licentie: {nom}. Te citeren als: {attribution}"
+  documents: "## Documenten"
+  texte_integral: "Volledige tekst van alle clausules (Markdown)"
+  classeur: "Excel-werkmap, voorbehouden aan INR-leden (ledengedeelte)"
+  pdf: "Oorspronkelijk V2-pdf-document, in het Frans, dat bepalend is"
+  json: "JSON-gegevens"
+  comment_lire: "Hoe de clausulebundel lezen"
+  page_inr: "Officiële pagina op institutnr.org (Frans)"
+  depot: "Bronbestanden op GitHub"
+  titre_complet: "{titre} — volledige tekst"
+  citer: "> {mention} Te citeren als: {attribution}"
+  ligne_clause: "Segment: {segment}. Deel: {phase}. Adres: {url}"
+  non_traduite: "Nog niet vertaald. Franse tekst: {url}"
+  # toegevoegd aan de index llms.txt van de andere taal ({b}: adres van de site)
+  renvoi: |-
+    ## Nederlandse versie
+
+    - [Index in het Nederlands]({b}nl/llms.txt)
+    - [Volledige tekst in het Nederlands]({b}nl/llms-full.txt)
+
+# Meldingen van site/assets/clausier.js (geleverd door assets/i18n.js).
+js:
+  retenue: "Geselecteerd"
+  retenir: "Selecteren"
+  aucune: "Geen enkele clausule komt overeen. Verruim de filters of wijzig de zoekopdracht."
+  affichees: " clausules getoond"
+  affichee: " clausule getoond"
+  chargement: " (zoeken in de titels; volledige tekst wordt geladen)"
+  indisponible: "Volledige tekst niet beschikbaar: het zoeken beperkt zich tot de titels."
+  retenues: " clausules geselecteerd, in de volgorde van de clausulebundel."
+  retenue_une: " clausule geselecteerd."
+  retirer: "Uit de selectie verwijderen"
+  selection: " — selectie"
+  source: "Bron: "
+  csv_entetes: ["ID", "Segment", "Subsegment", "Deel", "Criterium"]
+  erreur: "De tekst van de clausules kon niet worden geladen. Laad de pagina opnieuw."
+  fichier: "clausulebundel-selectie"
+  evenement: "Sélection"   # Matomo-categorie, gemeenschappelijk voor alle talen
+
+# Excel-werkmap (scripts/build_excel.py).
+excel:
+  fichier: "Clausulebundel-Duurzame-Digitale-Aankopen-V2.xlsx"
+  feuilles:
+    presentation: "Overzicht"
+    catalogue: "Catalogus"
+    selection: "Selectie"
+    retenues: "Geselecteerde clausules"
+    lexique: "Woordenlijst"
+    references: "Referenties"
+    credits: "Dankwoord"
+    donnees: "Gegevens"
+  tableaux:
+    catalogue: "Catalogus"
+    selection: "Selectie"
+    lexique: "Woordenlijst"
+    references: "Referenties"
+  oui: "Ja"
+  non: "Nee"
+  colonnes:
+    id: "ID"
+    critere: "Criterium"
+    commentaire: "Opmerkingen"
+    exigences: "Vereisten"
+    livrables: "Op te leveren resultaten"
+    questions: "Vragen"
+    niveau_1: "Niveau 1 (Must have)"
+    niveau_2: "Niveau 2 (Nice to have)"
+    note_adaptation: "Aanpassingsnota"
+    segment: "Segment"
+    sous_segment: "Subsegment"
+    phase: "Deel"
+    section: "Sectie in V2"
+    page: "Pagina V2-PDF"
+    numero: "Nr."
+    clause: "Clausule"
+    retenir: "Selecteren"
+    rang: "Rang"
+    terme: "Term"
+    definition: "Definitie"
+    categorie: "Categorie"
+    reference: "Referentie"
+    adresse: "Adres"
+  presentation:
+    titre: "{titre} — versie {version}"
+    coordination: "Gecoördineerd door {editeurs}. {n} clausules."
+    et: " en "
+    h_presentation: "Overzicht"
+    paragraphes:
+      - "Deze modelclausulebundel helpt opdrachtgevers en kopers om aanbestedingsdocumenten op te stellen en offertes nauwkeurig en objectief te beoordelen."
+      - "Voor elk segment biedt hij twee delen: criteria die vóór de gunning van een opdracht verwacht worden, geformuleerd als vragenlijst (RFI/RFP) om inschrijvers te selecteren en te beoordelen; en vereisten waaraan de opdrachtnemer gedurende de looptijd van het contract moet voldoen, op te nemen in de contractdocumenten (contractvoorwaarden en bestek)."
+      - "Waar mogelijk heeft elk criterium twee niveaus: een basisniveau “Must have” (Niveau 1) en een ambitieuzer niveau “Nice to have” (Niveau 2)."
+      - "Nederlandse vertaling en aanpassing aan het Belgische recht van versie 2.1 van de Clausier Numérique Responsable. Waar een clausule verwijst naar Frans recht of een Franse norm, noemt de kolom “Aanpassingsnota” het Belgische equivalent. De Franse versie is bepalend."
+    h_mode: "Gebruiksaanwijzing van de werkmap"
+    mode:
+      - "1. Blad “{catalogue}”: alle clausules, met hun volledige tekst. Gebruik de filterpijltjes in de kolomkoppen (Segment, Subsegment, Deel…) om een bepaald domein te bekijken."
+      - "2. Blad “{selection}”: kies “{oui}” in de kolom “{retenir}” (gele cellen) bij elke clausule die uw aanbesteding nodig heeft. De filters werken ook hier."
+      - "3. Blad “{retenues}”: de geselecteerde clausules worden hier automatisch verzameld, in de volgorde van de clausulebundel, met hun volledige tekst. Kopieer ze in uw aanbestedingsdocumenten."
+      - "4. De identificatiecodes (bv. COM-Q-01) zijn stabiel: ze verwijzen naar dezelfde clausule in de werkmap, op de site en in de Markdown-repository. Vermeld ze wanneer u over een clausule spreekt."
+      - "Pas de criteria, hun weging en de vereisten aan de behoeften en de aankoopstrategie van uw organisatie aan."
+    h_licence: "Licentie en hergebruik"
+    licence: "{mention} Vrij te hergebruiken en aan te passen, ook voor commerciële doeleinden, op voorwaarde dat u de bron vermeldt en uw wijzigingen aangeeft."
+    citer: "Te citeren als: {attribution}"
+    propositions: "Suggesties voor actualisering: {contact}"
+    credits: "Dankwoord: zie het blad “{credits}”."
+    genere: "Bestand automatisch gegenereerd uit de Markdown-bronnen van de clausulebundel. Wijzig de clausules hier niet: stel uw wijzigingen voor op de repository."
+  selection:
+    consigne: "Kies “{oui}” in de kolom “{retenir}” (gele cellen) bij elke clausule die u wilt behouden."
+    compte: "Geselecteerde clausules:"
+    aide_titre: "Deze clausule selecteren?"
+    aide: "{oui} om ze toe te voegen aan het blad “{retenues}”."
+  retenues:
+    consigne: "Clausules geselecteerd in het blad “{selection}”, automatisch verzameld. Hier niets invoeren."
+  references:
+    intro: "Referentiedocumenten die de clausulebundel aanhaalt (sectie “Sources documentaires”, dat wil zeggen referentiedocumenten, van V2)."
+  credits:
+    titre: "Dankwoord"
+    h_classeur: "Excel-werkmap"
+    saulnier: "Paul Saulnier — Eerste bijdrage aan de structurering en voorbereiding van de Excel-werkmap van de Clausier Numérique Responsable V2. Deze werkmap neemt zijn kolommenmodel, zijn indeling per segment, subsegment en fase en zijn gecategoriseerde woordenlijst over."
+    h_v2: "Clausulebundel duurzame digitale aankopen V2"
+    coordination: "Coördinatie: {editeurs}."
+    pilotage: "Projectleiders: {pilotage}."
+    sep_pilotage: "; "
+    h_remerciements: "Dankwoord (tekst van V2)"
+    h_licence: "Licentie"
+    citer: "Te citeren als: {attribution}"
+  pied: "&A — pagina &P / &N"
+  proprietes:
+    description: "Gegenereerd uit de Markdown-repository van de clausulebundel. Nederlandse vertaling en aanpassing aan het Belgische recht van versie 2.1; de Franse versie is bepalend. Werkmap gebaseerd op het structureringswerk van Paul Saulnier."
+    mots_cles: "duurzame digitale technologie; aankopen; clausulebundel; RFI; RFP; bestek"
+
+# PDF (scripts/build_pdf.py).
+pdf:
+  fichier: "clausulebundel-duurzame-digitale-aankopen-v2.pdf"   # vaste naam (GitHub Release)
+  sous_titre: "Modelclausules om duurzame digitale technologie op te nemen in IT-aankopen"
+  version: "Versie {version}. Nederlandse vertaling en aanpassing aan het Belgische recht van de Clausier Numérique Responsable."
+  editeurs: "French Tech Corporate Community (FTCC)<br>Institut du Numérique Responsable (INR)"
+  h_credits: "Dankwoord en licentie"
+  traduction: "Dit document is de Nederlandse vertaling en aanpassing aan het Belgische recht van versie {version} van de Clausier Numérique Responsable, in het Frans uitgegeven door de FTCC en het INR. Waar een clausule verwijst naar Frans recht of een Franse norm, noemt een “Aanpassingsnota” onder de clausule het Belgische equivalent. De Franse versie is bepalend."
+  licence: "Licentie {licence_court}: u mag de clausules kopiëren, aanpassen en delen, ook voor commerciële doeleinden, op voorwaarde dat u de bron vermeldt, naar de licentie linkt en uw wijzigingen aangeeft."
+  citer: "Te citeren als: {attribution}"
+  liens: "Online versie: {site}<br>Oorspronkelijk document, in het Frans: {pdf}"
+  contact: "Suggesties voor actualisering: {contact}"
+  sommaire: "Inhoud"
+  enjeux: "Uitdagingen en doelstellingen"
+  approche: "De aanpak"
+  comment_lire: "Hoe de clausulebundel lezen"
+  lexique: "Woordenlijst"
+  sources: "Bronnen"
+  remerciements: "Dankwoord"
+  francais_seulement: "Nog niet vertaald: Franse tekst."
+
+plan:
+  titre: "Sitemap"
+  pages: "Pagina's"
+  segments: "Aankoopsegmenten"
+  clauses: "Clausules"

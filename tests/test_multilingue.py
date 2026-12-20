@@ -40,8 +40,8 @@ class TestLangues(unittest.TestCase):
 
     def test_langue_site_sans_i18n(self):
         with BacASable():
-            ecrire_langues(site=["fr", "en", "nl"])
-            with self.assertRaisesRegex(ValueError, "i18n/nl.yml"):
+            ecrire_langues(site=["fr", "en", "de"])
+            with self.assertRaisesRegex(ValueError, "i18n/de.yml"):
                 clausier.langues_site()
 
     def test_francais_premier(self):
@@ -73,7 +73,7 @@ class TestLangues(unittest.TestCase):
         self.assertNotIn("data/langues.yml", clausier._dates_git())
 
 
-NOTE = "## Adaptation note\n\n{texte}\n\nSource : https://www.ejustice.just.fgov.be/\n"
+NOTE = "## Aanpassingsnota\n\n{texte}\n\nSource : https://www.ejustice.just.fgov.be/\n"
 
 
 class TestValidationPays(unittest.TestCase):
@@ -114,7 +114,7 @@ class TestValidationPays(unittest.TestCase):
         # l'anglais n'a pas d'adaptation nationale : la génération ne saurait pas les afficher
         with BacASable() as bac:
             dest = bac.ecrire_en("COM-E-03", entete_sup="adaptation: true\nrelecture: a_faire\n")
-            dest.write_text(dest.read_text(encoding="utf-8") + NOTE.format(texte="Text."), encoding="utf-8")
+            dest.write_text(dest.read_text(encoding="utf-8") + NOTE.replace("Aanpassingsnota", "Adaptation note").format(texte="Text."), encoding="utf-8")
             err = validate.check("en")[1]
         self.assertTrue(any("relecture" in m for m in err), err)
 
