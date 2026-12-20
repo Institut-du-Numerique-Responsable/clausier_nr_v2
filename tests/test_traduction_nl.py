@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "tests"))
 import clausier  # noqa: E402
 import controle_chiffres  # noqa: E402
+import controle_sources  # noqa: E402
 from test_traduction import BacASable  # noqa: E402
 
 
@@ -56,6 +57,38 @@ class TestSquelette(unittest.TestCase):
             corps = "".join(f"## {nl[titres[t]]}\n\n{md.replace('50%', '50 %')}\n\n" for t, md in fr.rubriques)
             b.ecrire_en("MAT-Q-12", titre="Titel", corps=corps, lang="nl")
             self.assertEqual(controle_chiffres.ecarts("nl"), [])
+
+
+class TestControleSources(unittest.TestCase):
+    def test_adresses_extraites(self):
+        donnees = {
+            "termes": [{"fr": "x", "nl": "y", "note": "https://hors-sources.example"}],
+            "adaptations": [
+                {"reference_fr": "A", "sources": ["https://a.example/1", "https://b.example/2"],
+                 "note": "https://dans-une-note.example"},
+                {"reference_fr": "B", "sources": []},
+                {"reference_fr": "C", "sources": ["https://a.example/1"]},
+                {"reference_fr": "D"},
+            ],
+        }
+        self.assertEqual(controle_sources.adresses(donnees),
+                         ["https://a.example/1", "https://b.example/2"])
+
+    def test_classement_des_reponses(self):
+        self.assertEqual(controle_sources.classer(200, {}), "ok")
+        self.assertEqual(controle_sources.classer(404, {}), "echec")
+        self.assertEqual(controle_sources.classer(403, {}), "echec")
+        self.assertEqual(controle_sources.classer("erreur : timeout", {}), "echec")
+        # défis anti-robots identifiés par leur en-tête : ni succès ni échec
+        self.assertEqual(controle_sources.classer(202, {"x-amzn-waf-action": "challenge"}), "defi")
+        self.assertEqual(controle_sources.classer(403, {"cf-mitigated": "challenge"}), "defi")
+        self.assertEqual(controle_sources.classer(202, {}), "echec")
+
+    def test_glossaire_nl_sources_http(self):
+        donnees = yaml.safe_load((ROOT / "data/nl/glossaire-traduction.yml").read_text(encoding="utf-8"))
+        urls = controle_sources.adresses(donnees)
+        self.assertTrue(urls)
+        self.assertTrue(all(u.startswith("https://") for u in urls))
 
 
 if __name__ == "__main__":
