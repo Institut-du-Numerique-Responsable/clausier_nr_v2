@@ -5,7 +5,7 @@
 du PDF anglais). Deux captures du même état Git se comparent avec diff -r et cmp : les
 dates de mise à jour viennent de Git.
 
-Usage : python scripts/reference_sorties.py <dossier>
+Usage : python scripts/reference_sorties.py [--sans-dates] <dossier>
 """
 import argparse
 import sys
@@ -17,7 +17,11 @@ import build_pdf  # noqa: E402
 import build_site  # noqa: E402
 
 
-def capturer(dossier):
+def capturer(dossier, sans_dates=False):
+    """sans_dates : ignore les dates Git, pour comparer deux états du dépôt."""
+    if sans_dates:
+        import clausier
+        clausier._dates_git = lambda: {}
     dossier = Path(dossier)
     dossier.mkdir(parents=True, exist_ok=True)
     build_site.build_all(dossier / "site")
@@ -32,8 +36,9 @@ def capturer(dossier):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("dossier")
+    ap.add_argument("--sans-dates", action="store_true", help="ignorer les dates Git (comparaison entre commits)")
     a = ap.parse_args(argv)
-    print("sorties ->", capturer(a.dossier))
+    print("sorties ->", capturer(a.dossier, a.sans_dates))
 
 
 if __name__ == "__main__":

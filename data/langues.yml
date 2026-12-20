@@ -1,0 +1,18 @@
+# Langues du clausier (scripts/clausier.py : langues_site, pays, bandeau_travaux).
+# Réglages, pas du contenu : ce fichier n'entre pas dans les dates de mise à jour du site.
+
+# Langues publiées sur le site, dans l'ordre du sélecteur ; « fr » en premier. Une langue
+# n'y entre qu'une fois sa traduction complète (docs/traduction.md).
+site: [fr, en]
+
+# Pays couverts par l'adaptation nationale de chaque langue : code -> titre de sa
+# sous-partie dans la note d'adaptation (« ### <titre> »).
+pays:
+  nl: {BE: "België"}
+  de: {LU: "Luxemburg", DE: "Deutschland", CH: "Schweiz"}
+
+# Bandeau « travaux en cours » (data/i18n/<lang>.yml, bandeau.travaux) : le chef de
+# projet passe la valeur à false quand les relectures sont faites.
+bandeau_travaux:
+  nl: true
+  de: true

@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 DATA = ROOT / "data"
 
-LANGUES = ("fr", "en")
+LANGUES = ("fr", "en", "nl", "de")   # langues connues ; publiées : langues_site()
 ETATS = ("fr", "traduite", "perimee", "non_traduite")
 
 FRONT_RE = re.compile(r"\A---\n(.*?)\n---\n(.*)\Z", re.S)
@@ -102,6 +102,7 @@ def _dates_git():
             courante = ligne[1:]
         elif ligne and courante:
             dates.setdefault(ligne, courante)   # git log va du plus récent au plus ancien
+    dates.pop(REGLAGES_LANGUES, None)   # réglages : ne datent pas le contenu
     return dates
 
 
@@ -146,6 +147,35 @@ def load_yaml(name, lang="fr"):
     if lang != "fr" and tr.exists():
         data = fusion(data, yaml.safe_load(tr.read_text(encoding="utf-8")) or {})
     return data
+
+
+REGLAGES_LANGUES = "data/langues.yml"
+
+
+def _langues_yml():
+    return yaml.safe_load((DATA / "langues.yml").read_text(encoding="utf-8")) or {}
+
+
+def langues_site():
+    """Langues publiées sur le site (data/langues.yml, « site »), le français en premier."""
+    site = tuple(_langues_yml().get("site") or ("fr",))
+    if site[0] != "fr":
+        raise ValueError(f"data/langues.yml : « fr » doit être la première langue du site, pas {site[0]!r}")
+    for lang in site:
+        _langue(lang)
+        if not (DATA / "i18n" / f"{lang}.yml").exists():
+            raise ValueError(f"langue {lang!r} publiée sans libellés : data/i18n/{lang}.yml manquant")
+    return site
+
+
+def pays(lang):
+    """{code: titre de sous-partie} des pays de l'adaptation nationale d'une langue."""
+    return dict((_langues_yml().get("pays") or {}).get(lang) or {})
+
+
+def bandeau_travaux(lang):
+    """Vrai si les pages, le classeur et le PDF de la langue portent le bandeau « travaux »."""
+    return bool((_langues_yml().get("bandeau_travaux") or {}).get(lang, False))
 
 
 def etat_yaml(name, lang="en"):
