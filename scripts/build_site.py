@@ -86,7 +86,9 @@ class Site:
         self.lang = lang
         self.i18n = clausier.load_yaml(f"i18n/{lang}.yml")
         self.prefixe = prefixe(lang)
-        self.autres = [lg for lg in clausier.langues_site() if lg != lang]   # langues du sélecteur
+        self.langues = clausier.langues_site()   # lu une fois : relu à chaque page, il coûte
+        self.travaux = clausier.bandeau_travaux(lang)
+        self.autres = [lg for lg in self.langues if lg != lang]   # langues du sélecteur
         self.noms_langues = {lg: clausier.load_yaml(f"i18n/{lg}.yml")["nom_langue"] for lg in self.autres}
         # Contenu dupliqué : une page traduite en repli français n'est pas indexée (noindex,
         # hors sitemap, sans hreflang). noindex : ses chemins ; noindex_autres : chemins noindex
@@ -168,7 +170,7 @@ class Site:
             url = base + self.prefixe + rel
             out += [f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">']
         # hreflang : langues où la page est indexable ; aucun si elle ne l'est qu'ici
-        langs = [lg for lg in clausier.langues_site() if rel not in self.noindex_autres.get(lg, ())]
+        langs = [lg for lg in self.langues if rel not in self.noindex_autres.get(lg, ())]
         if base and not rel.endswith(".html") and not self.en_francais(etat) and len(langs) > 1:
             out += [f'<link rel="alternate" hreflang="{lg}" href="{base}{prefixe(lg)}{rel}">' for lg in langs]
             out.append(f'<link rel="alternate" hreflang="x-default" href="{base}{rel}">')
@@ -213,11 +215,11 @@ class Site:
                   f'<a href="{fr}" hreflang="fr" lang="fr">{b["lien_fr"]}</a></p>']
         if etat in ("non_traduite", "perimee"):
             lignes.append(f'<p class="etat-page">{b[etat]}</p>')
-        if clausier.bandeau_travaux(self.lang):
+        if self.travaux:
             m = re.fullmatch(r"clausier/clauses/([^/]+)/", rel)
             url = (self.meta["liens"]["site"] or "/") + self.prefixe + ("" if rel == "404.html" else rel)
             lien = retours.mailto(self.meta["contact"]["propositions"], self.lang,
-                                  m.group(1) if m else titre, url, self.i18n)
+                                  m.group(1) if m else titre, url, self.i18n, titre=titre)
             lignes.append('<p class="travaux">' + self.t("bandeau.travaux", lien=f'<a href="{esc(lien)}">'
                           f'{esc(b["retour"])}</a>') + "</p>")
         return f'<div class="bandeau-trad" role="note">{"".join(lignes)}</div>\n'

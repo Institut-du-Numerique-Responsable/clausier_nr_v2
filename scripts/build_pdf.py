@@ -124,7 +124,9 @@ class Document:
             if champ in ("niveau_1", "niveau_2"):
                 continue
             if champ == "note_adaptation":
-                adapt = (f'<aside class="adaptation"><p class="titre-note">{esc(t)}</p>'
+                if c["relecture"] == "a_faire":   # relecture de l'adaptation nationale à faire
+                    adapt = f'<p class="relecture">{esc(self.i18n["bandeau"]["relecture"])}</p>'
+                adapt += (f'<aside class="adaptation"><p class="titre-note">{esc(t)}</p>'
                          f'{mdc(m)}</aside>')
                 continue
             lignes.append(f'<tr><th scope="row">{esc(t)}</th><td>{mdc(m)}</td></tr>')

@@ -241,8 +241,12 @@ de sa note d'adaptation.
 Le bandeau invite les lecteurs à signaler une erreur. Sur le site, son lien ouvre un courriel
 vers l'adresse `contact.propositions` de `data/metadata.yml`, avec un sujet prérempli :
 `[Clausier NL] COM-E-01`. Le site n'héberge aucun formulaire et ne garde aucune donnée.
-Libellés : `bandeau.travaux`, `bandeau.retour`, `bandeau.relecture`, `retours.sujet`,
-`retours.corps` dans `data/i18n/<lang>.yml`.
+Libellés : `bandeau.travaux`, `bandeau.retour`, `bandeau.relecture`, `retours.sujet`
+(`{code}`, `{page}`, `{titre}`), `retours.corps` (`{url}`, puis une ligne « pays » à remplir
+par le lecteur) dans `data/i18n/<lang>.yml`. Chaque langue fournit aussi `nom_langue` (nom
+dans le sélecteur), `og_locale` (`nl_BE`, `de_DE`) et `pdf.fichier` (nom fixe du PDF).
+`clausier.langues_site()` refuse une langue publiée dont une de ces clés manque et nomme
+la clé.
 
 ### Commandes
 

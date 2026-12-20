@@ -110,6 +110,20 @@ class TestValidationPays(unittest.TestCase):
         err = self.erreurs("adaptation_pays: [BE]\nrelecture: ok\n", "### België\n\nTekst.")
         self.assertTrue(any("en-tête invalide" in m for m in err), err)
 
+    def test_en_refuse_champs_pays(self):
+        # l'anglais n'a pas d'adaptation nationale : la génération ne saurait pas les afficher
+        with BacASable() as bac:
+            dest = bac.ecrire_en("COM-E-03", entete_sup="adaptation: true\nrelecture: a_faire\n")
+            dest.write_text(dest.read_text(encoding="utf-8") + NOTE.format(texte="Text."), encoding="utf-8")
+            err = validate.check("en")[1]
+        self.assertTrue(any("relecture" in m for m in err), err)
+
+    def test_nl_pays_sans_adaptation(self):
+        with BacASable() as bac:
+            bac.ecrire_en("COM-E-03", titre="Een titel", lang="nl", entete_sup="adaptation_pays: [BE]\n")
+            err = validate.check("nl")[1]
+        self.assertTrue(any("adaptation_pays" in m for m in err), err)
+
     def test_en_inchange(self):
         self.assertEqual(validate.check("en")[1], [])
 
@@ -122,6 +136,7 @@ def langue_fictive_nl():
     i18n["bandeau"].update(travaux="Deze versie is in ontwikkeling. {lien}", retour="Laat het ons weten",
                            relecture="Aanpassing nog niet nagelezen.")
     i18n["retours"] = {"sujet": "[Clausier {code}] {page}", "corps": "Pagina: {url}"}
+    i18n["pdf"]["fichier"] = "clausulebundel-v2.pdf"
     (clausier.DATA / "i18n/nl.yml").write_text(yaml.safe_dump(i18n, allow_unicode=True), encoding="utf-8")
     ecrire_langues(site=["fr", "en", "nl"])
 
@@ -207,6 +222,19 @@ class TestSiteTroisLangues(unittest.TestCase):
         self.assertNotIn('class="relecture', self.lire("nl/clausier/clauses/COM-E-04/index.html"))
 
 
+class TestCles(unittest.TestCase):
+    def test_cle_i18n_manquante_nommee(self):
+        with BacASable():
+            langue_fictive_nl()
+            f = clausier.DATA / "i18n/nl.yml"
+            i18n = yaml.safe_load(f.read_text(encoding="utf-8"))
+            del i18n["nom_langue"]
+            del i18n["retours"]
+            f.write_text(yaml.safe_dump(i18n, allow_unicode=True), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, r"data/i18n/nl\.yml.*nom_langue.*retours"):
+                clausier.langues_site()
+
+
 class TestBandeauDesactive(unittest.TestCase):
     def test_bandeau_absent_si_false(self):
         tmp = Path(tempfile.mkdtemp(prefix="clausier-site-nl-"))
@@ -219,6 +247,15 @@ class TestBandeauDesactive(unittest.TestCase):
                 self.assertNotIn('class="travaux"', h)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+
+class TestMailtoTitre(unittest.TestCase):
+    def test_sujet_avec_titre(self):
+        from urllib.parse import parse_qs, urlsplit
+        i18n = {"retours": {"sujet": "[Clausier {code}] {page} – {titre}", "corps": "Pagina: {url}\nLand: "}}
+        q = parse_qs(urlsplit(retours.mailto("c@x", "nl", "COM-E-01", "https://x/", i18n, titre="MVO")).query)
+        self.assertEqual(q["subject"], ["[Clausier NL] COM-E-01 – MVO"])
+        self.assertEqual(q["body"], ["Pagina: https://x/\nLand: "])
 
 
 class TestMailto(unittest.TestCase):
@@ -249,6 +286,17 @@ class TestLivrablesNl(unittest.TestCase):
         self.assertIn('lang="nl"', h)
         self.assertIn("Deze versie is in ontwikkeling.", h)
         self.assertIn('href="mailto:contact@institutnr.org"', h)
+
+    def test_pdf_nl_relecture(self):
+        with BacASable() as bac:
+            langue_fictive_nl()
+            dest = bac.ecrire_en("COM-E-03", titre="Aangepast", lang="nl",
+                                 entete_sup="adaptation: true\nadaptation_pays: [BE]\nrelecture: a_faire\n")
+            dest.write_text(dest.read_text(encoding="utf-8") + NOTE.format(texte="### België\n\nTekst."),
+                            encoding="utf-8")
+            h = build_pdf.document("nl", force=True)
+        self.assertEqual(h.count('class="relecture"'), 1)
+        self.assertIn("Aanpassing nog niet nagelezen.", h)
 
     def test_pdf_en_sans_bandeau(self):
         self.assertNotIn('class="travaux"', build_pdf.document("en", force=True))

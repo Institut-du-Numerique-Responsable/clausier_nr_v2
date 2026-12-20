@@ -165,7 +165,29 @@ def langues_site():
         _langue(lang)
         if not (DATA / "i18n" / f"{lang}.yml").exists():
             raise ValueError(f"langue {lang!r} publiée sans libellés : data/i18n/{lang}.yml manquant")
+        manquantes = cles_i18n_manquantes(lang)
+        if manquantes:
+            raise ValueError(f"data/i18n/{lang}.yml : clé(s) manquante(s) {', '.join(manquantes)}")
     return site
+
+
+def cles_i18n_manquantes(lang):
+    """Clés i18n exigées par la chaîne multilingue et absentes de data/i18n/<lang>.yml."""
+    cles = ["nom_langue"]
+    if lang != "fr":
+        cles.append("pdf.fichier")
+    if bandeau_travaux(lang) or pays(lang):
+        cles += ["bandeau.travaux", "bandeau.retour", "bandeau.relecture", "retours.sujet", "retours.corps"]
+    i18n = yaml.safe_load((DATA / "i18n" / f"{lang}.yml").read_text(encoding="utf-8")) or {}
+
+    def present(cle):
+        v = i18n
+        for part in cle.split("."):
+            if not isinstance(v, dict) or part not in v:
+                return False
+            v = v[part]
+        return True
+    return [c for c in cles if not present(c)]
 
 
 def pays(lang):

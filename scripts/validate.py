@@ -221,6 +221,11 @@ def check_traduction(lang):
             e(f"rubrique « {titre_note} » présente : ajoutez « adaptation: true » à l'en-tête")
         if a_note and not re.search(r"https?://", dict(tr.rubriques)[titre_note]):
             e(f"rubrique « {titre_note} » sans source : citez au moins une URL officielle")
+        champs_pays = [k for k in ("adaptation_pays", "relecture") if k in tr.meta]
+        if champs_pays and not pays:
+            e(f"{', '.join(champs_pays)} : réservé(s) aux langues à adaptation nationale (data/langues.yml, pays)")
+        elif champs_pays and not tr.meta.get("adaptation"):
+            e(f"{', '.join(champs_pays)} sans « adaptation: true »")
         if pays and tr.meta.get("adaptation"):
             for e_ in erreurs_pays(tr.meta, dict(tr.rubriques).get(titre_note, ""), pays, lang):
                 e(e_)
