@@ -213,7 +213,7 @@ pages:
     van de Clausier Numérique Responsable V2. De werkmap en de site nemen zijn kolommenmodel, zijn indeling
     per segment, subsegment en fase en zijn gecategoriseerde woordenlijst over.</p>
     <h2>Nederlandse versie</h2>
-    <p>Deze Nederlandse versie is een vertaling en een aanpassing aan het Belgische recht van versie 2.1
+    <p>Deze Nederlandse versie is een vertaling en een aanpassing aan het Belgische recht van versie 2.2
     van de Clausier Numérique Responsable. Waar een clausule verwijst naar Frans recht of een Franse norm,
     noemt een “Aanpassingsnota” het Belgische equivalent. Het recht van de overheidsopdrachten geldt
     alleen voor de openbare koper, en de nota zegt dat. De Franse versie is bepalend.</p>
@@ -268,7 +268,7 @@ llms:
   robots_entete: "# Clausier Numérique Responsable: inhoud onder licentie CC BY 4.0, met bronvermelding."
   robots_index: "# Index voor generatieve zoekmachines, Nederlands: /nl/llms.txt"
   robots_complet: "# Volledige tekst van de clausulebundel, Nederlands: /nl/llms-full.txt"
-  presentation: "Bibliotheek van kant-en-klare clausules: elke organisatie neemt wat ze nodig acht en past het aan haar context aan (offerteaanvraag, RFI, RFP, bestek, contract). Elke clausule biedt twee niveaus: Niveau 1 (Must have) en Niveau 2 (Nice to have). Nederlandse vertaling en aanpassing aan het Belgische recht van versie 2.1; de Franse versie is bepalend."
+  presentation: "Bibliotheek van kant-en-klare clausules: elke organisatie neemt wat ze nodig acht en past het aan haar context aan (offerteaanvraag, RFI, RFP, bestek, contract). Elke clausule biedt twee niveaus: Niveau 1 (Must have) en Niveau 2 (Nice to have). Nederlandse vertaling en aanpassing aan het Belgische recht van versie 2.2; de Franse versie is bepalend."
   licence: "Licentie: {nom}. Te citeren als: {attribution}"
   documents: "## Documenten"
   texte_integral: "Volledige tekst van alle clausules (Markdown)"
@@ -360,7 +360,7 @@ excel:
       - "Deze modelclausulebundel helpt opdrachtgevers en kopers om aanbestedingsdocumenten op te stellen en offertes nauwkeurig en objectief te beoordelen."
       - "Voor elk segment biedt hij twee delen: criteria die vóór de gunning van een opdracht verwacht worden, geformuleerd als vragenlijst (RFI/RFP) om inschrijvers te selecteren en te beoordelen; en vereisten waaraan de opdrachtnemer gedurende de looptijd van het contract moet voldoen, op te nemen in de contractdocumenten (contractvoorwaarden en bestek)."
       - "Waar mogelijk heeft elk criterium twee niveaus: een basisniveau “Must have” (Niveau 1) en een ambitieuzer niveau “Nice to have” (Niveau 2)."
-      - "Nederlandse vertaling en aanpassing aan het Belgische recht van versie 2.1 van de Clausier Numérique Responsable. Waar een clausule verwijst naar Frans recht of een Franse norm, noemt de kolom “Aanpassingsnota” het Belgische equivalent. De Franse versie is bepalend."
+      - "Nederlandse vertaling en aanpassing aan het Belgische recht van versie 2.2 van de Clausier Numérique Responsable. Waar een clausule verwijst naar Frans recht of een Franse norm, noemt de kolom “Aanpassingsnota” het Belgische equivalent. De Franse versie is bepalend."
     h_mode: "Gebruiksaanwijzing van de werkmap"
     mode:
       - "1. Blad “{catalogue}”: alle clausules, met hun volledige tekst. Gebruik de filterpijltjes in de kolomkoppen (Segment, Subsegment, Deel…) om een bepaald domein te bekijken."
@@ -396,7 +396,7 @@ excel:
     citer: "Te citeren als: {attribution}"
   pied: "&A — pagina &P / &N"
   proprietes:
-    description: "Gegenereerd uit de Markdown-repository van de clausulebundel. Nederlandse vertaling en aanpassing aan het Belgische recht van versie 2.1; de Franse versie is bepalend. Werkmap gebaseerd op het structureringswerk van Paul Saulnier."
+    description: "Gegenereerd uit de Markdown-repository van de clausulebundel. Nederlandse vertaling en aanpassing aan het Belgische recht van versie 2.2; de Franse versie is bepalend. Werkmap gebaseerd op het structureringswerk van Paul Saulnier."
     mots_cles: "duurzame digitale technologie; aankopen; clausulebundel; RFI; RFP; bestek"
 
 # PDF (scripts/build_pdf.py).

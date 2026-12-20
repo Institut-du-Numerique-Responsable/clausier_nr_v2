@@ -3,10 +3,17 @@
 Ce fichier suit les versions du **contenu** du clausier. Format inspiré de
 [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## Non publié
+## 2.2.0 (21 décembre 2026)
 
 ### Ajouté
 
+- Version néerlandaise pour la Belgique, sous `/nl/` : 102 clauses, pages, lexique, PDF
+  et classeur. 33 clauses portent une note d'adaptation (« Aanpassingsnota ») qui cite
+  l'équivalent belge du texte français : fédéral, flamand ou bruxellois. Le droit des
+  marchés publics n'y vise que l'acheteur public. Un bandeau signale que la relecture
+  belge est en cours et invite à écrire à contact@institutnr.org. Le français fait foi.
+- `scripts/controle_chiffres.py` compare les nombres du français et d'une traduction ;
+  `scripts/controle_sources.py` vérifie les adresses des sources citées.
 - Chaîne multilingue, préalable aux versions néerlandaise et allemande : `data/langues.yml`
   déclare les langues du site, les pays de l'adaptation nationale et le bandeau « travaux en
   cours ». Le site propose un sélecteur de langue et des `hreflang` pour chaque langue
