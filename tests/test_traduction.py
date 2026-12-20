@@ -25,6 +25,9 @@ class BacASable:
         # état connu, indépendant de l'avancement de la traduction : aucun texte traduit
         for kind in ("clauses", "segments", "pages", "site"):
             shutil.rmtree(self.tmp / "content/en" / kind, ignore_errors=True)
+        # autres langues : les clauses traduites sortent aussi du bac à sable
+        for lang in ("nl", "de"):
+            shutil.rmtree(self.tmp / "content" / lang / "clauses", ignore_errors=True)
         for f in (self.tmp / "data/en").glob("*.yml"):
             if "traduction" in (yaml.safe_load(f.read_text(encoding="utf-8")) or {}):
                 f.unlink()
