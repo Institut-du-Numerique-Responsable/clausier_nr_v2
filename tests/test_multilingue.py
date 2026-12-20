@@ -36,7 +36,7 @@ class TestLangues(unittest.TestCase):
         self.assertEqual(clausier.LANGUES, ("fr", "en", "nl", "de"))
 
     def test_langues_site_par_defaut(self):
-        self.assertEqual(clausier.langues_site(), ("fr", "en"))
+        self.assertEqual(clausier.langues_site(), ("fr", "en", "nl"))
 
     def test_langue_site_sans_i18n(self):
         with BacASable():

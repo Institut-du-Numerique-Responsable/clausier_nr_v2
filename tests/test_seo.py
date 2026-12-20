@@ -150,11 +150,14 @@ class TestPlanDuSite(unittest.TestCase):
     def urls_sitemap(self, prefixe):
         xml = (SITE / "sitemap.xml").read_text(encoding="utf-8")
         locs = re.findall(r"<loc>(.*?)</loc>", xml)
-        en = [u for u in locs if u.startswith(BASE + "en/")]
-        return en if prefixe == "en/" else [u for u in locs if u not in en]
+        if prefixe:
+            return [u for u in locs if u.startswith(BASE + prefixe)]
+        autres = tuple(BASE + f"{lg}/" for lg in clausier.langues_site()[1:])
+        return [u for u in locs if not u.startswith(autres)]
 
     def test_plan_couvre_le_sitemap_de_sa_langue(self):
-        for prefixe, fichier in (("", "plan-du-site/index.html"), ("en/", "en/plan-du-site/index.html")):
+        for prefixe, fichier in (("", "plan-du-site/index.html"), ("en/", "en/plan-du-site/index.html"),
+                                 ("nl/", "nl/plan-du-site/index.html")):
             with self.subTest(langue=prefixe or "fr"):
                 t = (SITE / fichier).read_text(encoding="utf-8")
                 liens = {BASE + prefixe + h for h in re.findall(r'<a href="\.\./([^"#]*)"', t)}

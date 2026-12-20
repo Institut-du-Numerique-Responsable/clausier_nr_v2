@@ -31,6 +31,10 @@ BAC = BacASable()
 
 def setUpModule():
     BAC.__enter__()
+    # site à deux langues : le néerlandais publié a ses propres tests (test_livrables_nl.py)
+    langues = clausier.DATA / "langues.yml"
+    langues.write_text(re.sub(r"(?m)^site:.*$", "site: [fr, en]", langues.read_text(encoding="utf-8")),
+                       encoding="utf-8")
     BAC.ecrire_en("COM-E-01", titre="The CONTRACTOR must have a CSR approach")
     BAC.ecrire_en("COM-E-02", titre="An outdated translation", empreinte_ok=False)
     dest = BAC.ecrire_en("COM-E-03", titre="An adapted clause", entete_sup="adaptation: true\n")

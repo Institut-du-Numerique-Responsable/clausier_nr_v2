@@ -3,7 +3,7 @@
 
 # Langues publiées sur le site, dans l'ordre du sélecteur ; « fr » en premier. Une langue
 # n'y entre qu'une fois sa traduction complète (docs/traduction.md).
-site: [fr, en]
+site: [fr, en, nl]
 
 # Pays couverts par l'adaptation nationale de chaque langue : code -> titre de sa
 # sous-partie dans la note d'adaptation (« ### <titre> »).

@@ -176,7 +176,7 @@ fiche:
   genre: "Modelcontractclausule"
 
 segment:
-  description: "{libelle}: {n} modelclausules voor duurzame digitale technologie in uw IT-aankopen, RFI/RFP-vragenlijsten en contractvereisten, niveaus Must have en Nice to have."
+  description: "{libelle}: {n} modelclausules voor duurzame digitale aankopen: RFI/RFP-vragenlijsten en contractvereisten, niveaus Must have en Nice to have."
   fil: "Clausules"
   titre_v2: "Titel in V2: {titre}"
 
