@@ -373,6 +373,7 @@ class Site:
                  "contentUrl": f"{base}{self.prefixe}llms-full.txt"}],
         }
         if base:
+            dataset["@id"] = base + self.prefixe + "#dataset"
             dataset["url"] = base + self.prefixe
         if self.meta["depot"]["url"]:
             dataset["sameAs"] = [self.meta["depot"]["url"], self.meta["liens"]["page_inr"],
@@ -495,12 +496,13 @@ class Site:
         ld = {"@context": "https://schema.org", "@type": "CreativeWork", "identifier": c.id,
               "name": f"{c.id} — {c['titre']}", "description": desc, "inLanguage": self.t("lang"),
               "genre": f["genre"], "about": seg["titre_source"],
-              "isPartOf": {"@type": "Dataset", "name": f'{self.meta["titre"]} V{self.meta["version"]}',
-                           **({"url": base} if base else {})},
               "license": "https://creativecommons.org/licenses/by/4.0/",
               "creditText": self.meta["licence_contenu"]["attribution"], "creator": self.org()}
         if base:
             ld["url"] = f"{base}{self.prefixe}clausier/clauses/{c.id}/"
+            # Référence au Dataset de l'accueil par son @id : un nœud Dataset partiel serait
+            # signalé par Google comme jeu de données sans description, licence ni créateur.
+            ld["isPartOf"] = {"@id": f"{base}{self.prefixe}#dataset"}
         blocs = [ld]
         if base:
             racine = base + self.prefixe
