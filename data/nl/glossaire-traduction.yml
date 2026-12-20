@@ -1,0 +1,569 @@
+# Glossaire de traduction français -> néerlandais (néerlandais de Belgique, vocabulaire de
+# l'administration fédérale et flamande, orthographe du Groene Boekje). Fixé avant la
+# traduction des clauses : chaque clause suit ces termes. Les choix de terminologie relèvent
+# de l'INR ; les modifier ici, puis dans les textes déjà traduits.
+#
+# termes        : équivalences de vocabulaire, sans adaptation de fond.
+# adaptations   : références propres à la France, avec leur équivalent belge (recherche du
+#                 2026-12-20 ; structure proche de data/en/glossaire-traduction.yml).
+# signalements  : points à reporter dans le rapport de traduction.
+# Ce fichier n'est pas une donnée du site : aucune empreinte, aucun chargement.
+
+termes:
+  # entrées fixées par la spécification (section 4)
+  - {fr: "Titulaire", nl: "Opdrachtnemer"}
+  - {fr: "Soumissionnaire", nl: "Inschrijver"}
+  - {fr: "Acheteur", nl: "Koper",
+     note: "Terme neutre : l'acheteur est public ou privé. Le droit des marchés publics vaut pour l'acheteur public seulement, et la note d'adaptation le dit."}
+  - {fr: "l'Entreprise", nl: "de Onderneming"}
+  - {fr: "CCAP", nl: "contractvoorwaarden (CCAP)",
+     note: "Cahier des clauses administratives particulières : sigle français conservé entre parenthèses."}
+  - {fr: "CCTP", nl: "bestek (CCTP)",
+     note: "Cahier des clauses techniques particulières : sigle français conservé entre parenthèses."}
+  - {fr: "CCAP & CCTP", nl: "contractvoorwaarden & bestek (CCAP & CCTP)",
+     note: "Libellés courts (phase « Vereisten (CCAP & CCTP) », titres de sections, colonne Excel) : sigles seuls, comme dans le V2."}
+  - {fr: "Must have / Nice to have", nl: "Must have / Nice to have", note: "Inchangés."}
+  - {fr: "Numérique Responsable (NR)", nl: "Duurzame digitale technologie"}
+  - {fr: "RSE", nl: "MVO (maatschappelijk verantwoord ondernemen)"}
+  - {fr: "marché (public)", nl: "(overheids)opdracht"}
+  - {fr: "livrable", nl: "op te leveren resultaat"}
+  - {fr: "fait foi", nl: "is bepalend", note: "La version française fait foi : De Franse versie is bepalend."}
+  # vocabulaire du clausier
+  - {fr: "Clausier Numérique Responsable", nl: "Clausulebundel duurzame digitale aankopen",
+     note: "Titre provisoire, à faire valider par le chef de projet avant la publication."}
+  - {fr: "clausier", nl: "clausulebundel"}
+  - {fr: "clause", nl: "clausule"}
+  - {fr: "exigence", nl: "vereiste"}
+  - {fr: "Questionnaire type d'évaluation des soumissionnaires", nl: "Standaardvragenlijst voor de beoordeling van inschrijvers"}
+  - {fr: "cahier des charges", nl: "bestek"}
+  - {fr: "phase d'exécution du marché", nl: "uitvoeringsfase van de opdracht"}
+  - {fr: "critère / critères", nl: "criterium / criteria"}
+  - {fr: "Niveau 1 (Must have) / Niveau 2 (Nice to have)", nl: "Niveau 1 (Must have) / Niveau 2 (Nice to have)"}
+  - {fr: "consultation", nl: "offerteaanvraag / aanbestedingsprocedure"}
+  - {fr: "offre", nl: "offerte"}
+  - {fr: "pénalités", nl: "boetes"}
+  - {fr: "pièce justificative / preuve", nl: "bewijsstuk / bewijs"}
+  - {fr: "prestataire", nl: "dienstverlener"}
+  - {fr: "fournisseur", nl: "leverancier"}
+  - {fr: "sous-traitant", nl: "onderaannemer"}
+  - {fr: "Client", nl: "Klant",
+     note: "Acheteur nommé « Client » dans CLD-Q-12, CLD-Q-13 et DEV-Q-02 : majuscule gardée comme le français ; « Koper » reste réservé à « Acheteur »."}
+  # domaine
+  - {fr: "sobriété numérique", nl: "digitale soberheid"}
+  - {fr: "écoconception", nl: "ecodesign"}
+  - {fr: "réemploi", nl: "hergebruik"}
+  - {fr: "reconditionnement / reconditionné", nl: "opknapbeurt (refurbishment) / gerefurbisht"}
+  - {fr: "obsolescence programmée", nl: "geplande veroudering"}
+  - {fr: "Charte écogestes", nl: "Charter milieubewust gedrag",
+     note: "Page d'information sur les gestes écoresponsables (CLD-Q-13) ; « écogestes » seul : milieubewust gedrag."}
+  - {fr: "droit à la déconnexion", nl: "recht op deconnectie",
+     note: "Notion du droit du travail français, employée ici au sens fonctionnel (LOG-E-05, LOG-Q-03 : mise en veille des notifications) ; traduite sans adaptation, aucun texte belge cité."}
+  - {fr: "fin de vie", nl: "einde van de levensduur"}
+  - {fr: "durée de vie", nl: "levensduur"}
+  - {fr: "datacenter / centre de données", nl: "datacenter"}
+  - {fr: "matériels bureautiques", nl: "kantoorapparatuur"}
+  - {fr: "infogérance", nl: "IT-outsourcing (beheerde diensten)"}
+  - {fr: "TMA (tierce maintenance applicative)", nl: "applicatieonderhoud door derden (TMA)"}
+  - {fr: "MCO (maintien en conditions opérationnelles)", nl: "operationeel onderhoud (MCO)"}
+  - {fr: "ESN (entreprise de services du numérique)", nl: "IT-dienstverlener"}
+  - {fr: "mise en production (MEP)", nl: "livegang"}
+  - {fr: "PCA / PRA", nl: "bedrijfscontinuïteitsplan / herstelplan na een ramp (BCP / DRP)"}
+  - {fr: "IA / IAg", nl: "AI / generatieve AI"}
+  - {fr: "SIA (système d'intelligence artificielle)", nl: "AI-systeem"}
+  - {fr: "IA Act / AI Act", nl: "AI-verordening (AI Act)"}
+  - {fr: "modèles fondationnels", nl: "fundamentele modellen"}
+  - {fr: "chabot (sic, V2)", nl: "chatbot"}
+  - {fr: "bilan carbone", nl: "koolstofvoetafdruk (broeikasgasinventaris)",
+     note: "« koolstofbalans » quand « bilan carbone » a le sens commun, sans méthode française (CLD-Q-03, CLD-Q-13), comme le prescrit la note de l'entrée « Méthode ADEME » du bloc adaptations."}
+  - {fr: "ACV (analyse de cycle de vie)", nl: "LCA (levenscyclusanalyse)"}
+  - {fr: "GES (gaz à effet de serre)", nl: "BKG (broeikasgassen)"}
+  - {fr: "DEEE / D3E", nl: "AEEA (afval van elektrische en elektronische apparatuur)"}
+  - {fr: "EnR (énergies renouvelables)", nl: "hernieuwbare energie"}
+  - {fr: "situation de handicap / personnes handicapées", nl: "personen met een beperking"}
+  - {fr: "PMR (personnes à mobilité réduite)", nl: "personen met beperkte mobiliteit"}
+  - {fr: "RGPD", nl: "AVG (Algemene Verordening Gegevensbescherming)"}
+  - {fr: "CS3D / devoir de vigilance", nl: "CSDDD (richtlijn inzake passende zorgvuldigheid in het bedrijfsleven op het gebied van duurzaamheid) / zorgvuldigheidsplicht",
+     note: "Sigle officiel : CSDDD. « plan de vigilance » : zorgvuldigheidsplan. Intitulé néerlandais de la directive (UE) 2024/1760 aligné sur l'entrée « Devoir de vigilance » du bloc adaptations (vérifié le 2026-12-20)."}
+  - {fr: "EEE (Espace économique européen)", nl: "EER (Europese Economische Ruimte)"}
+
+# Références propres à la France : équivalent belge, sources officielles, date de vérification.
+# equivalent_be : texte néerlandais tel qu'il entrera dans les clauses (équivalent belge
+#                 d'abord, texte européen quand il porte la règle).
+# niveau        : federal, vlaanderen, brussel, eu (liste quand plusieurs niveaux comptent) ;
+#                 null quand aucun texte belge ou européen ne correspond.
+# sans_equivalent : true quand la Belgique n'a pas d'équivalent ; la note le dit, rien n'est
+#                 inventé. Le droit des marchés publics vaut pour l'acheteur public seulement.
+# Sources contrôlées par scripts/controle_sources.py.
+adaptations:
+  - reference_fr: "RGAA (Référentiel général d'amélioration de l'accessibilité) ; déclaration d'accessibilité et taux de conformité"
+    clauses: [CLD-Q-14, DEV-E-04, DEV-E-05, DEV-Q-01, LOG-E-04, LOG-Q-02]
+    equivalent_be: >-
+      WCAG 2.1 niveau AA, zoals opgenomen in de Europese norm EN 301 549. Voor
+      overheidsinstanties: wet van 19 juli 2018 inzake toegankelijkheid van de websites en
+      mobiele applicaties van overheidsinstanties (federaal), Bestuursdecreet van
+      7 december 2018, artikelen II.16 en II.17 (Vlaanderen), en Brussels Wetboek inzake de
+      gelijkheid, de non-discriminatie en de bevordering van diversiteit (gezamenlijk decreet
+      en ordonnantie van 4 april 2024), deel 3, titel 5, artikelen 152 tot 157 (Brussel), die
+      richtlijn (EU) 2016/2102 omzetten.
+      Voor producten en diensten: richtlijn (EU) 2019/882 (European Accessibility Act).
+    niveau: [eu, federal, vlaanderen, brussel]
+    sources:
+      - "https://www.ejustice.just.fgov.be/eli/wet/2018/07/19/2018040577/justel"
+      - "https://www.ejustice.just.fgov.be/eli/decreet/2018/12/07/2018032457/justel"
+      - "https://www.ejustice.just.fgov.be/eli/decreet/2024/04/04/2024003443/justel"
+      - "https://www.ejustice.just.fgov.be/eli/decreet/2024/05/23/2024006341/justel"
+      - "https://www.ejustice.just.fgov.be/eli/ordonnantie/2018/10/04/2018031954/justel"
+      - "https://www.vlaanderen.be/inter/overheden-en-professionelen/werken-aan-digitale-toegankelijkheid/eu-richtlijn-2019-882-voor-b2c-eaa"
+      - "https://eur-lex.europa.eu/eli/dir/2016/2102/oj"
+      - "https://eur-lex.europa.eu/eli/dir/2019/882/oj"
+      - "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf"
+    verifie: "2026-12-20"
+    sans_equivalent: false
+    note: >-
+      Les trois textes belges visent les organismes du secteur public, selon leur niveau de
+      pouvoir. Bruxelles : l'ordonnance du 4 octobre 2018 est abrogée (article 203 du Code
+      bruxellois ; Justel : « [Opgeheven] », en vigueur le 24 janvier 2025). Le Code est un
+      texte conjoint de la Région, de la Cocom et de la Cocof, adopté par chaque assemblée :
+      version du Parlement bruxellois du 4 avril 2024 (MB 16 avril 2024, Justel : en vigueur
+      le 16 octobre 2024) et version de la Cocof du 23 mai 2024 (MB 24 juillet 2024) ;
+      article 202 : entrée en vigueur six mois après la publication. Les deux dates
+      d'abrogation (16 octobre 2024 ou 24 janvier 2025 selon la version) restent à trancher
+      par le juriste ; le texte néerlandais ne cite pas de date. Les institutions de la Cocof
+      et de la Cocom ont leurs propres règles d'organisation, mais pour leurs sites et
+      applications le Code les couvre (article 5, 29°, « Brusselse instanties ») ; la
+      Commission communautaire flamande (VGC) n'en fait pas partie : ses règles ne sont pas
+      vérifiées ici. Article 156 du Code : toegankelijkheidsverklaring selon le modèle de la
+      Commission européenne. Ne plus citer l'ordonnance de 2018, encore mentionnée par des
+      déclarations d'accessibilité de be.brussels. L'article II.16 du Bestuursdecreet renvoie à la norme imposée en application de
+      la directive 2016/2102 et exige une toegankelijkheidsverklaring publiée sur le site ;
+      l'article II.17 liste les exceptions. Le titre de la loi fédérale s'allonge, à compter du
+      11 octobre 2026, de « [en de beschikbaarheid van overheidsinstanties via niet-digitale
+      kanalen] » (loi du 24 juillet 2026, d'après Justel). Le taux de conformité (50 % =
+      partiellement conforme) appartient au RGAA : aucun seuil équivalent trouvé en droit
+      belge ; le traduire comme notion du RGAA. EAA : transposition belge éclatée par
+      compétence ; services bancaires et commerce électronique dans le Wetboek van
+      economisch recht, boek VIII, hoofdstuk 5 (page Inter de la Vlaamse overheid) ; les
+      autres textes de transposition ne sont pas vérifiés ici. Versions d'EN 301 549 : voir
+      l'entrée anglaise.
+
+  - reference_fr: "RGESN (Référentiel général d'écoconception de services numériques, Arcep / Arcom)"
+    clauses: [CLD-Q-11, COM-E-02, DEV-Q-02, LOG-Q-01]
+    equivalent_be: >-
+      RGESN (Référentiel général d'écoconception de services numériques) [Frans algemeen
+      referentiekader voor het ecologisch ontwerp van digitale diensten], gepubliceerd door
+      Arcep en Arcom, of een gelijkwaardig referentiekader, zoals de W3C Web Sustainability
+      Guidelines of GR491.
+    niveau: null
+    sources:
+      - "https://www.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf"
+      - "https://www.w3.org/TR/web-sustainability-guidelines/"
+    verifie: "2026-12-20"
+    sans_equivalent: true
+    note: >-
+      Aucun référentiel belge, fédéral ou régional, d'écoconception des services numériques
+      trouvé. Le RGESN reste cité sous son titre d'origine avec une glose néerlandaise entre
+      crochets. Les WSG sont un projet de note de groupe du W3C, pas une norme.
+
+  - reference_fr: "Loi REEN (réduction de l'empreinte environnementale du numérique en France)"
+    clauses: []
+    equivalent_be: "Geen Belgisch equivalent: als Franse wet vermelden, alleen voor Frankrijk."
+    niveau: null
+    sources: []
+    verifie: "2026-12-20"
+    sans_equivalent: true
+    note: "Aucune clause ne la cite (recherche « REEN » dans content/clauses : seulement « GREEN ») ; citée dans les pages et le lexique."
+
+  - reference_fr: "Méthode ADEME / Bilan Carbone ; plateforme ADEME"
+    clauses: [COM-Q-06, COM-Q-08, MAT-E-02]
+    equivalent_be: >-
+      GHG Protocol of ISO 14064-1 (al genoemd in de Franse tekst); publicatie op CDP. De
+      ADEME-methode (Bilan Carbone) en het ADEME-platform zijn Frans.
+    niveau: null
+    sources:
+      - "https://ghgprotocol.org/corporate-standard"
+      - "https://www.iso.org/standard/66453.html"
+    verifie: "2026-12-20"
+    sans_equivalent: true
+    note: >-
+      Aucune méthode officielle belge de bilan carbone ni plateforme publique de publication
+      trouvée : le texte néerlandais garde les options internationales déjà admises par le
+      français. CLD-Q-03 et CLD-Q-13 emploient « bilan carbone » au sens commun, sans méthode
+      française : traduire (koolstofbalans), sans adaptation. Titre de MAT-E-02 : comme
+      l'anglais, « Koolstofvoetafdruk (LCA) » à décider en traduction.
+
+  - reference_fr: "Indice de réparabilité (France) ; arrêté du 26 juin 2025 (abrogation pour les smartphones)"
+    clauses: [IA-Q-09, MAT-E-04, MAT-Q-04, MAT-Q-10]
+    equivalent_be: >-
+      Belgische herstelbaarheidsindex, een score van 1 tot 10 (wet van 17 maart 2024 ter
+      bevordering van de herstelbaarheid en de levensduur van goederen; koninklijk besluit van
+      25 mei 2024), sinds 2 mei 2025 verplicht voor onder meer draagbare computers, met
+      uitsluiting van slatecomputers. Voor smartphones en tablets: herstelbaarheidsklasse (A
+      tot E) op het EU-energielabel, gedelegeerde verordening (EU) 2023/1669. Verder:
+      verordening (EU) 2024/1781 (ESPR) en EN 45554.
+    niveau: [federal, eu]
+    sources:
+      - "https://www.ejustice.just.fgov.be/eli/wet/2024/03/17/2024003876/justel"
+      - "https://www.ejustice.just.fgov.be/eli/besluit/2024/05/25/2024008340/justel"
+      - "https://www.ejustice.just.fgov.be/eli/besluit/2024/06/03/2024008341/justel"
+      - "https://eur-lex.europa.eu/eli/reg_del/2023/1669/oj"
+      - "https://eur-lex.europa.eu/eli/reg/2024/1781"
+    verifie: "2026-12-20"
+    sans_equivalent: false
+    note: >-
+      Loi : article 4, § 1 (cinq critères notés sur vingt, total divisé par dix : échelle de
+      1 à 10). AR du 25 mai 2024, article 2 : lave-vaisselle, aspirateurs, nettoyeurs haute
+      pression, tondeuses, ordinateurs portables (sauf tablettes), vélos, vélos électriques,
+      trottinettes électriques ; exclut les biens conçus pour un usage exclusivement
+      professionnel. Ni serveurs, ni smartphones, ni accélérateurs de calcul. Même échelle
+      sur 10 que l'indice français, mais méthode belge propre : le seuil « > 6/10 » de MAT-E-04
+      reste celui du français ; la note d'adaptation dit que l'indice belge se calcule
+      autrement. MAT-Q-04 vise déjà la classe UE : seule la mention de l'arrêté français reste
+      à gloser. Projet d'AR transformant l'indice en indice de durabilité (notification TRIS)
+      non adopté à la date de vérification, d'après la recherche faite.
+
+  - reference_fr: "Code de la commande publique : principe d'égalité de traitement ; « hors commande publique »"
+    clauses: [COM-E-01, COM-Q-01, INF-Q-05]
+    equivalent_be: >-
+      Wet van 17 juni 2016 inzake overheidsopdrachten, artikel 4 (gelijke en
+      niet-discriminerende behandeling van de ondernemers, transparantie en
+      proportionaliteit); uitvoeringsbesluiten: koninklijk besluit van 18 april 2017 plaatsing
+      overheidsopdrachten in de klassieke sectoren en koninklijk besluit van 14 januari 2013
+      tot bepaling van de algemene uitvoeringsregels van de overheidsopdrachten. Deze regels
+      gelden alleen voor overheidskopers (aanbesteders). « Hors commande publique »: « buiten
+      overheidsopdrachten ».
+    niveau: federal
+    sources:
+      - "https://www.ejustice.just.fgov.be/eli/wet/2016/06/17/2016021053/justel"
+      - "https://www.ejustice.just.fgov.be/eli/besluit/2017/04/18/2017020322/justel"
+      - "https://www.ejustice.just.fgov.be/eli/besluit/2013/01/14/2013021005/justel"
+    verifie: "2026-12-20"
+    sans_equivalent: false
+    note: >-
+      La loi du 17 juin 2016 s'applique aussi aux pouvoirs adjudicateurs flamands et
+      bruxellois : les marchés publics restent une compétence fédérale. L'AR du 14 janvier 2013
+      (règles générales d'exécution) joue le rôle des CCAG français ; aucune clause ne cite le
+      CCAG. Justel : texte à jour au 16 février 2026.
+
+  - reference_fr: "Marchés réservés et structures françaises : ESAT, EA (entreprises adaptées), STPA, IAE / SIAE, ESS"
+    clauses: [CLD-Q-05, DEV-E-03, INF-Q-05, MAT-E-05, MAT-E-07, MAT-Q-17]
+    equivalent_be: >-
+      Voorbehouden opdrachten: artikel 15 van de wet van 17 juni 2016 inzake
+      overheidsopdrachten (sociale werkplaatsen en ondernemers die de maatschappelijke en
+      professionele integratie van gehandicapten of kansarmen tot doel hebben, mits ten minste
+      30 % van hun werknemers gehandicapte of kansarme werknemers zijn; alleen voor
+      overheidskopers). In Vlaanderen: maatwerkbedrijven (decreet van 12 juli 2013 betreffende
+      maatwerk bij collectieve inschakeling). In Brussel: erkende sociale ondernemingen en
+      sociale inschakelingsondernemingen (ordonnantie van 23 juli 2018 met betrekking tot de
+      erkenning en de ondersteuning van de sociale ondernemingen). Voor de ESS: de sociale
+      economie.
+    niveau: [federal, vlaanderen, brussel]
+    sources:
+      - "https://www.ejustice.just.fgov.be/eli/wet/2016/06/17/2016021053/justel"
+      - "https://codex.vlaanderen.be/portals/codex/documenten/1023214.html"
+      - "https://www.ejustice.just.fgov.be/eli/ordonnantie/2018/07/23/2018031816/justel"
+      - "https://economie-werk.brussels/sociale-onderneming-erkenning"
+    verifie: "2026-12-20"
+    sans_equivalent: false
+    note: >-
+      Pas de correspondance terme à terme. Article 15, alinéa 3 : l'acheteur peut renvoyer à
+      la terminologie d'un décret ou d'une ordonnance, mais accepte les structures qui
+      remplissent des conditions équivalentes ; le texte néerlandais garde donc « of
+      gelijkwaardig ». Maatwerkbedrijf (décret flamand, article 4) : au moins 55 % de
+      travailleurs du groupe cible, forme de société à finalité sociale ou d'ASBL. Bruxelles :
+      l'ordonnance de 2018 couvre l'insertion (proche des SIAE) ; le travail adapté pour
+      personnes handicapées (proche des EA et ESAT) relève à Bruxelles des commissions
+      communautaires : non vérifié, ne pas citer de texte. Hors marchés publics (acheteur
+      privé), la clause garde le recours volontaire à ces structures.
+
+  - reference_fr: "SecNumCloud (ANSSI)"
+    clauses: [COM-Q-13]
+    equivalent_be: >-
+      SecNumCloud (Franse kwalificatie van het nationale cyberbeveiligingsagentschap ANSSI) of
+      een gelijkwaardige Europese kwalificatie, zoals de Franse tekst al toelaat.
+    niveau: null
+    sources:
+      - "https://cyber.gouv.fr/secnumcloud-pour-les-fournisseurs-de-services-cloud"
+    verifie: "2026-12-20"
+    sans_equivalent: true
+    note: >-
+      Aucune qualification cloud belge trouvée. Le Centre pour la Cybersécurité Belgique (CCB)
+      est l'autorité nationale de certification de cybersécurité pour les schémas européens
+      (d'après des résultats de recherche ; le site ccb.belgium.be refuse les requêtes
+      automatiques : non vérifié à la source, donc non cité). Le schéma européen EUCS n'est pas
+      disponible : ne pas le citer comme tel.
+
+  - reference_fr: "AFNOR Spec 2314 « IA frugale »"
+    clauses: [IA-Q-02, CLD-Q-11]
+    equivalent_be: >-
+      AFNOR Spec 2314 over frugale AI [Frans referentiedocument voor vrijwillig gebruik, geen
+      norm]; ISO/IEC 42001, al genoemd in IA-Q-02.
+    niveau: null
+    sources:
+      - "https://www.afnor.org/en/news/referential-for-measuring-and-reducing-environmental-impact-of-ia"
+    verifie: "2026-12-20"
+    sans_equivalent: true
+    note: "Aucun document belge (NBN) équivalent trouvé ; statut AFNOR Spec : voir l'entrée anglaise."
+
+  - reference_fr: "Label AFNOR Engagé RSE"
+    clauses: [COM-Q-01]
+    equivalent_be: >-
+      AFNOR Engagé RSE (Frans label) of gelijkwaardig: een MVO-beoordeling op basis van
+      ISO 26000.
+    niveau: null
+    sources:
+      - "https://www.afnor.org/en/news/corporate-social-responsibility/csr-label/"
+    verifie: "2026-12-20"
+    sans_equivalent: true
+    note: "Aucun label public belge équivalent trouvé. Même solution que l'anglais (« or equivalent »)."
+
+  - reference_fr: "Charte de la diversité ; Label Diversité (AFNOR)"
+    clauses: [COM-Q-03]
+    equivalent_be: >-
+      Diversity Charter Belgium (BELDC) voor de Charte de la diversité; in Brussel: het
+      diversiteitslabel van het Brussels Hoofdstedelijk Gewest (via Actiris) voor het Label
+      Diversité.
+    niveau: [brussel]
+    sources:
+      - "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/combatting-discrimination/tackling-discrimination/diversity-and-inclusion-initiatives/diversity-charters-eu-country_en"
+      - "https://www.actiris.brussels/nl/werkgevers/diversiteitslabel/"
+      - "https://www.ejustice.just.fgov.be/eli/decreet/2024/04/04/2024003443/justel"
+      - "https://www.iso.org/standard/71164.html"
+    verifie: "2026-12-20"
+    sans_equivalent: false
+    note: >-
+      BELDC : charte nationale membre de la plateforme européenne des chartes de la diversité,
+      créée en 2024, lancée le 6 juin 2025, coordonnée par une ASBL (Platform systemisch
+      diversiteitsbeleid) : initiative privée, pas un texte public. Le label bruxellois suit un
+      plan de diversité (global ou thématique) ; base légale depuis 2024 : Code bruxellois du
+      4 avril 2024, titre 7, article 163 (label accordé par le gouvernement régional). Pas
+      d'équivalent flamand ou fédéral trouvé.
+      ISO 30415:2021 reste la référence internationale, sans être un label.
+
+  - reference_fr: "Index de l'égalité professionnelle femmes-hommes (seuil 75/100)"
+    clauses: [COM-Q-03]
+    equivalent_be: >-
+      Tweejaarlijks analyseverslag over de bezoldigingsstructuur (wet van 22 april 2012 ter
+      bestrijding van de loonkloof tussen mannen en vrouwen), zonder score; richtlijn (EU)
+      2023/970 (loontransparantie).
+    niveau: [federal, eu]
+    sources:
+      - "https://www.ejustice.just.fgov.be/eli/wet/2012/04/22/2012204357/justel"
+      - "https://werk.belgie.be/nl/themas/gelijkheid-en-non-discriminatie/gelijkheid-vrouwen-mannen-de-loonkloof"
+      - "https://eur-lex.europa.eu/eli/dir/2023/970/oj"
+    verifie: "2026-12-20"
+    sans_equivalent: false
+    note: >-
+      Le seuil de 75/100 vaut pour l'index français seulement : le droit belge ne donne aucun
+      score. Le rapport d'analyse concerne les entreprises d'au moins 50 travailleurs, d'après
+      la page du SPF Emploi. Transposition belge de la directive 2023/970 : non trouvée à la date de
+      vérification (sources secondaires : demande de report) ; ne pas la citer comme
+      transposée.
+
+  - reference_fr: "Label Numérique Responsable, Charte Numérique Responsable, Certification NR (INR)"
+    clauses: [COM-E-02, COM-Q-01, COM-Q-02, DEV-Q-02]
+    equivalent_be: >-
+      Label Numérique Responsable (Label NR), Charte Numérique Responsable en Certification NR
+      van het INR, onder hun Franse naam (officiële Engelse namen: Sustainable IT label,
+      Sustainable IT Charter, Sustainable IT certification).
+    niveau: null
+    sources:
+      - "https://label-nr.fr/en/"
+      - "https://isit-europe.org/"
+    verifie: "2026-12-20"
+    sans_equivalent: false
+    note: >-
+      Pas une adaptation de fond : même dispositif. Aucun nom néerlandais officiel trouvé ;
+      à faire valider par l'INR. COM-Q-02 cite aussi le label NR (absent de l'entrée anglaise).
+
+  - reference_fr: "Devoir de vigilance (loi française de 2017) ; plan de vigilance ; CS3D"
+    clauses: [COM-Q-04]
+    equivalent_be: >-
+      Richtlijn (EU) 2024/1760 inzake passende zorgvuldigheid in het bedrijfsleven op het
+      gebied van duurzaamheid (CSDDD), gewijzigd bij richtlijn (EU) 2026/470 (Omnibus I);
+      zorgvuldigheidsplan.
+    niveau: eu
+    sources:
+      - "https://commission.europa.eu/business-economy-euro/doing-business-eu/corporate-sustainability-due-diligence_en"
+      - "https://eur-lex.europa.eu/eli/dir/2024/1760/oj"
+    verifie: "2026-12-20"
+    sans_equivalent: false
+    note: >-
+      Aucune loi belge de devoir de vigilance trouvée ; transposition de la CSDDD attendue au
+      plus tard le 26 juillet 2028 (Omnibus I, d'après des sources secondaires : EUR-Lex refuse
+      les requêtes automatiques). Seuils et
+      calendrier : garder ceux du français et le signaler, comme l'anglais. Corriger le terme
+      « CS3D » du bloc termes : intitulé néerlandais vérifié « inzake passende
+      zorgvuldigheid in het bedrijfsleven op het gebied van duurzaamheid ».
+
+  - reference_fr: "Loi AGEC (anti-gaspillage pour une économie circulaire)"
+    clauses: []
+    equivalent_be: >-
+      Materialendecreet van 23 december 2011 (Vlaanderen); ordonnantie van 14 juni 2012
+      betreffende afvalstoffen (Brussel); AEEA-richtlijn 2012/19/EU.
+    niveau: [vlaanderen, brussel, eu]
+    sources:
+      - "https://codex.vlaanderen.be/PrintDocument.ashx?id=1021295"
+      - "https://www.ejustice.just.fgov.be/eli/ordonnantie/2012/06/14/2012031319/justel"
+      - "https://eur-lex.europa.eu/eli/dir/2012/19/oj"
+    verifie: "2026-12-20"
+    sans_equivalent: false
+    note: >-
+      Aucune clause ne cite AGEC (recherche dans content/clauses). Le déchet relève des
+      régions : pas de loi fédérale équivalente. Entrée gardée pour les pages et le lexique.
+
+  - reference_fr: "PUE, CUE, WUE (indicateurs de datacenter)"
+    clauses: []
+    equivalent_be: "Internationaal (ISO/IEC 30134): vertalen, niet aanpassen."
+    niveau: null
+    sources: []
+    verifie: "2026-12-20"
+    sans_equivalent: false
+    note: "Pas une référence française ; voir l'entrée anglaise pour les normes."
+
+  - reference_fr: "Guide des achats numériques responsables ; CCAG-TIC ; ANCT ; CIGREF"
+    clauses: [COM-Q-01]
+    equivalent_be: >-
+      MVOO-criteriatool van de Vlaamse overheid (productgroep ICT-hardware) en Gids voor
+      Duurzame Aankopen van de federale overheid; EU-criteria voor groene overheidsopdrachten
+      (GPP) als algemene referentie. CIGREF blijft als voorbeeld staan.
+    niveau: [vlaanderen, federal, eu]
+    sources:
+      - "https://www.vlaanderen.be/het-facilitair-bedrijf-overheidsopdrachten-en-raamovereenkomsten/duurzame-en-innovatieve-overheidsopdrachten/productgroepen-duurzame-overheidsopdrachten"
+      - "https://green-forum.ec.europa.eu/green-business/green-public-procurement/gpp-criteria-and-requirements_en"
+    verifie: "2026-12-20"
+    sans_equivalent: false
+    note: >-
+      COM-Q-01 figure dans « clauses » pour le CIGREF seulement : il le cite comme exemple de
+      groupe sectoriel ; le garder, aucun équivalent belge vérifié. La MVOO-criteriatool et les
+      critères GPP sont cités sur la page des sources documentaires (content/nl/pages/
+      sources-documentaires.md), après la glose du Guide des achats, pas dans COM-Q-01. Gids voor Duurzame Aankopen (gidsvoorduurzameaankopen.be) : le site
+      refuse les requêtes automatiques ; existence confirmée par des résultats de recherche
+      seulement, adresse non citée en source. CCAG-TIC : voir l'AR du 14 janvier 2013
+      (entrée « Code de la commande publique »).
+
+  - reference_fr: "Opquast, GEEIS-AI, EPEAT, TCO Certified, Energy Star, Blue Angel, ISO 14001 / 14024 / 14040-14044 / 14064 / 42001 / 50001, CSRD, RGPD, REACH, RoHS"
+    clauses: []
+    equivalent_be: "Al internationaal of Europees: vertalen, niet aanpassen (RGPD: AVG)."
+    niveau: null
+    sources: []
+    verifie: "2026-12-20"
+    sans_equivalent: false
+
+  - reference_fr: "Normes PMR (accessibilité des personnes à mobilité réduite)"
+    clauses: [MAT-Q-16]
+    equivalent_be: >-
+      EN 301 549 (geharmoniseerde Europese norm voor de toegankelijkheid van ICT-producten,
+      ook hardware), als voorbeeld.
+    niveau: eu
+    sources:
+      - "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf"
+    verifie: "2026-12-20"
+    sans_equivalent: false
+    note: "Aucune norme belge propre aux équipements (hauteur d'écran) trouvée ; même solution que l'anglais."
+
+  - reference_fr: "IRN (Indice de Résilience Numérique, association aDRI)"
+    clauses: [COM-E-05]
+    equivalent_be: >-
+      IRN (Indice de Résilience Numérique) [index voor digitale veerkracht van de Franse
+      vereniging aDRI].
+    niveau: null
+    sources:
+      - "https://digitalresilienceinitiative.org/"
+    verifie: "2026-12-20"
+    sans_equivalent: true
+    note: "Pas d'équivalent belge ; référentiel encore en consolidation et prospectif : la note le dit."
+
+  - reference_fr: "Hébergement, traitement ou support « en France » ; RGPD"
+    clauses: [CLD-Q-04, COM-Q-14]
+    equivalent_be: >-
+      In het land dat de Onderneming aanwijst (voor een Belgische Onderneming: België), naast
+      Europa; AVG: verordening (EU) 2016/679.
+    niveau: eu
+    sources:
+      - "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    verifie: "2026-12-20"
+    sans_equivalent: false
+    note: >-
+      Pas un texte juridique : le français désigne la France parce que l'Entreprise y est
+      établie. Même solution que l'anglais (« the country it designates »), avec la Belgique en
+      exemple : à confirmer à la traduction de CLD-Q-04 et COM-Q-14. COM-Q-14 écrit
+      « Union européenne (EEE) » : traduire sans trancher, comme l'anglais.
+
+# Points à reporter dans le rapport de traduction (règle : traduire l'ambiguïté sans trancher).
+signalements:
+  # segment commun (Task 5)
+  - "COM-E-01 : saut de paragraphe parasite du V2 dans « (certifications, labels / …) » ; le néerlandais le supprime."
+  - "COM-E-01 : « au sein de son Entreprise » désigne l'entreprise du Titulaire, pas l'acheteur : traduit « binnen zijn onderneming », en minuscule (« de Onderneming » reste réservé à l'acheteur)."
+  - "COM-E-01 : clause adaptée en néerlandais (pas en anglais) : le principe d'égalité de traitement renvoie à l'article 4 de la wet van 17 juni 2016, pour l'acheteur public seulement."
+  - "COM-E-02 : « intervenants » traduit « ingezette medewerkers » (personnel affecté au marché), comme en COM-Q-09."
+  - "COM-E-05 : sigle IRN non défini dans le V2 ; le néerlandais donne le nom français et une glose entre crochets dans le corps, comme le glossaire (adaptations, IRN)."
+  - "COM-Q-01 : « charte IA Responsable de l'INR » sans nom néerlandais officiel : nom français gardé avec une glose entre crochets ; « Label NR », « Charte NR » sous leur nom français (adaptations, Label Numérique Responsable)."
+  - "COM-Q-01 : le français ne cite pas le Guide des achats numériques responsables ; la note ne cite donc ni la MVOO-criteriatool ni les critères GPP (cités sur la page des sources documentaires, après la glose du Guide)."
+  - "COM-Q-01 : « of gelijkwaardig » ajouté après AFNOR Engagé RSE (niveau 2), comme le prescrit le bloc adaptations (entrée « Label AFNOR Engagé RSE ») ; la note d'adaptation le dit."
+  - "COM-Q-03 : « Signature d'une Charte de la Diversité » traduit « ondertekening van de Charte de la Diversité (in België: Diversity Charter Belgium) » : le charter nommé, pas n'importe quel charter."
+  - "COM-Q-02 : Label NR et Charte NR cités sous leur nom français, sans adaptation (même dispositif)."
+  - "COM-Q-03 : « politiques de diversité et d'inclusion santé et sécurité » ambigu ; traduit selon le sens évident (« diversiteit en inclusie, gezondheid en veiligheid »), avec une virgule."
+  - "COM-Q-03 : l'Index de l'égalité professionnelle et son seuil 75/100 restent dans le corps (texte français bepalend) ; l'analyseverslag belge, sans score, suit « in België » ; la loi du 22 avril 2012 figure dans la note seulement, pour ne pas ajouter de chiffres au corps."
+  - "COM-Q-04 : directive (UE) 2026/470 (Omnibus I) citée sans adresse : absente de data/references-citees.yml, EUR-Lex refuse les requêtes automatiques. Date limite de transposition (26 juillet 2028) d'après des sources secondaires, dite comme telle dans la note."
+  - "COM-Q-07 : coquille « Science Based Target Initiative » corrigée en nom officiel « Science Based Targets initiative »."
+  - "COM-Q-08 : coquilles d'unités « KWh », « Kg » corrigées en « kWh », « kg »."
+  - "COM-Q-10 : « faible impact \"globe\" » ambigu, gardé tel quel (« lage \"globe\"-impact »)."
+  - "COM-Q-11 : « forfait mobilité durable » est un dispositif français ; traduit de façon générique (« vergoeding voor duurzame mobiliteit »), sans adaptation : aucune entrée du bloc adaptations, aucun texte belge cité."
+  - "COM-Q-14 : « Union Européenne (EEE) » traduit « Europese Unie (EER) » sans trancher, comme l'anglais ; la France du niveau 2 devient « het land dat de Onderneming aanwijst (voor een Belgische Onderneming: België) »."
+  # segment materiels (Task 6)
+  - "MAT-E-02 : titre « Bilan Carbone (ACV) » traduit « Koolstofvoetafdruk (LCA) », comme l'anglais ; clause adaptée : la note dit que « Bilan Carbone » est aussi une méthode française (ADEME, ABC) et qu'aucune méthode belge officielle n'existe ; l'exigence (ISO 14040/14044) reste inchangée."
+  - "MAT-E-04 : « indice de réparabilité officielle » (implicitement français) traduit avec la glose « in Frankrijk: de Franse indice de réparabilité; in België: de Belgische herstelbaarheidsindex » ; seuils > 6/10 et > 8/10 gardés ; la note dit que l'indice belge se calcule autrement et ne couvre ni serveurs, ni smartphones, ni biens à usage exclusivement professionnel."
+  - "MAT-E-04, MAT-Q-04, MAT-Q-10 : aucune correspondance officielle entre une note sur 10 et les classes de réparabilité UE (A à E) ; la note le dit, sans fixer d'équivalence."
+  - "MAT-Q-10 : « (officiel français) » traduit « officiële Franse index; in België: de Belgische herstelbaarheidsindex » ; seuils 6,1/10 et 8,1/10 gardés."
+  - "MAT-Q-04 : la note glose l'arrêté français du 26 juin 2025 ; l'indice belge ne vise ni smartphones ni tablettes (KB du 25 mai 2024), la classe UE s'applique en Belgique comme dans toute l'UE."
+  - "MAT-E-05, MAT-E-07, MAT-Q-17 : « of gelijkwaardig » ajouté après les structures belges (sociale werkplaats, maatwerkbedrijf), comme le prescrit le bloc adaptations (article 15, alinéa 3, de la wet van 17 juni 2016) ; la note le dit. Travail adapté pour personnes handicapées à Bruxelles : non vérifié, aucun texte cité ; la glose du corps ne nomme donc pas de structure bruxelloise pour EA/ESAT."
+  - "MAT-E-05, MAT-E-07, MAT-Q-17 : ESS gardé en sigle français avec la glose « économie sociale et solidaire; in België: de sociale economie »."
+  - "MAT-E-05 : gras partiel « **Ra**pport » du V2 non reproduit (artefact de mise en forme), comme l'anglais."
+  - "MAT-Q-16 : glose belge du corps sans numéro de norme (« de geharmoniseerde Europese norm voor de toegankelijkheid van ICT-producten, zie de aanpassingsnota ») pour ne pas ajouter de chiffres au corps ; EN 301 549 figure dans la note. Commentaire « (hauteur, clavier en braille. ?) » gardé tel quel, ponctuation comprise."
+  - "MAT-Q-01 à MAT-Q-07 : casse « Energy star » du V2 harmonisée en « Energy Star », comme en MAT-E-03 ; MAT-Q-05 : italique coupé « E*nergy Star* » du V2 non reproduit."
+  - "MAT-Q-06, MAT-Q-07 : coquille « PLATINIUM » corrigée en nom officiel de la certification 80 PLUS « PLATINUM »."
+  - "MAT-Q-01 : note 2 vers la page française du TCO Product Finder remplacée par la page anglaise (https://tcocertified.com/product-finder/), adresse principale de la référence ; aucune page néerlandaise vérifiée."
+  - "MAT-Q-12 : titre « Emballages écoconçu » (accord manquant) traduit selon le sens évident « Ecologisch ontworpen verpakkingen » ; « vide sanitaire » (espace vide dans l'emballage) traduit « lege ruimte »."
+  - "MAT-Q-13 : « RoHS-3 anticipé » traduit fidèlement (« vervroegde naleving van RoHS-3 ») ; la directive déléguée (UE) 2015/863, dite RoHS 3, s'applique depuis le 22 juillet 2019."
+  - "MAT-Q-14 : DAS (débit d'absorption spécifique) traduit par le terme néerlandais SAR (specifiek absorptietempo), le sigle français cité une fois dans le commentaire."
+  - "MAT-Q-15 : « compatibilité ascendante » ambigu ; traduit littéralement « opwaartse compatibiliteit », sans trancher, comme l'anglais."
+  # segment cloud (Task 7)
+  - "CLD-E-01 : gras et italiques imbriqués du V2 dans « (*****Market*** **et** ***Location based*****) » simplifiés en « (*market-based* en *location-based*) », comme l'anglais."
+  - "CLD-E-03 : sigle PAR (Plan d'Assurance Réversibilité) gardé avec son nom français, glosé « omkeerbaarheidsplan »."
+  - "CLD-Q-04 : « Hébergement en Europe (ou France) » traduit « Hosting in Europa (of in het land dat de Onderneming aanwijst; voor een Belgische Onderneming: België) », comme COM-Q-14 (adaptations, entrée « Hébergement, traitement ou support en France »)."
+  - "CLD-Q-05 : « entreprises d'insertion » glosé « in België: in Brussel een erkende sociale inschakelingsonderneming, in Vlaanderen een maatwerkbedrijf, of gelijkwaardig » ; « of gelijkwaardig » ajouté comme le prescrit le bloc adaptations (article 15, alinéa 3, de la wet van 17 juni 2016) ; la note le dit. Page de Brussel Economie en Werkgelegenheid citée après vérification de son contenu (erkenning van sociale ondernemingen, ordonnantie van 23 juli 2018) le 2026-12-20."
+  - "CLD-Q-06 : « Data Act » traduit « Dataverordening (Data Act) » ; règlement de l'UE, sans adaptation."
+  - "CLD-Q-08 : titre « Management de Efficacité énergétique » (article manquant) traduit selon le sens évident « Beheer van de energie-efficiëntie » ; coquille « équivalant » lue « équivalent » ; accord « Quel(s) certifications » sans effet en néerlandais."
+  - "CLD-Q-09 : première question sans verbe principal et à la troisième personne (« leurs centres de données ») ; traduite telle quelle, sans trancher."
+  - "CLD-Q-10 : « Plan d'action opposables » (accord au pluriel) traduit au singulier « Afdwingbaar actieplan » ; le classeur porte « Plan d'action opposable »."
+  - "CLD-Q-11 : contradiction entre « 78 critères prioritaires » et les 30 critères « priorité haute » du RGESN 2024, déjà signalée pour l'anglais ; traduite sans trancher, la note le dit. Le corps glose l'AFNOR SPEC IA Frugale sans son numéro (2314), cité dans la note seulement, pour ne pas ajouter de chiffres au corps."
+  - "CLD-Q-12 : coquille « de d'archivage » lue « d'archivage » ; « Client » traduit « de Klant », « SOLUTION » en capitales « OPLOSSING », comme le français (aucun terme du glossaire)."
+  - "CLD-Q-13 et CLD-Q-03 : « bilan carbone » au sens commun traduit « koolstofbalans », sans adaptation (adaptations, entrée « Méthode ADEME ») ; « Charte écogestes » traduite « Charter milieubewust gedrag »."
+  - "CLD-Q-14 : ordre du français gardé (RGAA pour une entreprise basée en France, puis WCAG) ; glose européenne de WCAG sans numéro de norme dans le corps (« de geharmoniseerde Europese norm voor de toegankelijkheid van ICT-producten en -diensten, zie de aanpassingsnota »), EN 301 549 dans la note ; « obligations de déclaration légale » traduit selon le sens évident « wettelijke verplichtingen inzake de toegankelijkheidsverklaring », comme l'anglais. L'ordonnance bruxelloise du 4 octobre 2018, abrogée, n'est pas citée."
+  - "CLD-Q-15 : coquille « une guide » sans effet en néerlandais ; point-virgule final du V2 gardé."
+  # segment prestations (Task 8)
+  - "DEV-E-01 : niveau 1 « Réception validée : Avant la mise en production A chaque évolution… » gardé en une seule ligne, sans ponctuation ajoutée ; livrables sans point entre « (front, back, qualité de code) » et « Fourniture », gardés tels quels."
+  - "DEV-E-02 : coquille du titre « comptabilité » traduite selon le sens évident « compatibiliteit » ; « Rapport manuel ou automatisé Test navigateur » gardé dans sa construction."
+  - "DEV-E-01, DEV-E-02, DEV-E-05, DEV-E-06 : « TITULAIRE », « SERVICE », « SOLUTION », « ENTREPRISE » en capitales traduits en capitales (OPDRACHTNEMER, DIENST, OPLOSSING, ONDERNEMING), comme le français."
+  - "DEV-E-03 : coquille « Attestation de d'éligibilité » traduite selon le sens (« Attest van in aanmerking komen »). IAE/SIAE glosé « Franse inschakeling via economische activiteit; in België: in Brussel een erkende sociale inschakelingsonderneming, in Vlaanderen een maatwerkbedrijf, of gelijkwaardig », STPA/EA/ESAT glosé « Franse sector van aangepaste bedrijven en Franse instellingen voor beschutte arbeid (ESAT); in België: een sociale werkplaats of, in Vlaanderen, een maatwerkbedrijf, of gelijkwaardig » ; « of gelijkwaardig » ajouté comme le prescrit le bloc adaptations (article 15, alinéa 3, de la wet van 17 juni 2016), la note le dit. Dans les livrables et le niveau 1, les sigles renvoient aux opmerkingen ; les certificats d'appartenance aux réseaux SIAE/STPA restent des pièces françaises, la note le dit, sans pièce belge inventée."
+  - "DEV-E-04 : niveau 1 « formation obligatoire sur le RGAA … référentiel national français » gardé sans alternative WCAG (l'anglais en ajoute une) : la note le dit. Glose européenne de WCAG sans numéro de norme dans le corps, comme CLD-Q-14."
+  - "DEV-E-05 : taux de conformité de 50 % gardé comme notion du RGAA (aucun seuil belge trouvé) ; RGAA 4.1 du français gardé, version courante 4.1.2 dite dans la note ; « l'ENTREPRISE » traduit « de ONDERNEMING »."
+  - "DEV-Q-01 : coquilles « es basée », « attestions » traduites selon le sens ; niveau 1 gardé dans sa construction ; niveau 2 « Formation attestation de suivi de formation » rendu « Opleiding: attest van deelname aan een opleiding » (deux-points ajoutés, comme l'anglais)."
+  - "DEV-Q-02 : « Prestataire » (majuscule) traduit « Dienstverlener », « Client » traduit « Klant » ; niveau 1 garde l'exigence explicite du RGESN sans « of gelijkwaardig » (l'anglais ajoute « or an equivalent framework outside France ») : le français ne l'admet que dans les questions (« notamment »), la note le dit. Certification Numérique Responsable de l'INR gardée sous son nom français."
+  - "INF-Q-05 : clause adaptée pour deux références : le principe d'égalité de traitement (wet van 17 juni 2016, article 4, acheteur public seulement) et EA/ESAT (article 15, maatwerkbedrijf, « of gelijkwaardig » ajouté comme le prescrit le bloc adaptations) ; « 1H », « 2H » rendus « 1 uur », « 2 uur »."
+  - "INF-Q-03 : commentaire « Mises à jour, / patching » coupé en deux paragraphes dans le V2, gardé tel quel."
+  # segment logiciels (Task 8)
+  - "LOG-E-03, LOG-Q-04 : « compatibilité ascendante » / « compatibilité descendante » ambigus ; traduits littéralement « opwaartse » / « neerwaartse compatibiliteit », sans trancher, comme MAT-Q-15 et DEV-E-06."
+  - "LOG-E-04 : « taux de conformité » (mesure RGAA) gardé comme notion du RGAA, aucun seuil belge trouvé ; la clause dit « > 50 % », le RGAA classe « partiellement conforme » à au moins 50 % : traduit fidèlement ; équivalence pour les WCAG laissée au Koper (note)."
+  - "LOG-E-05, LOG-Q-03 : « Droit à la déconnexion » traduit « Recht op deconnectie » (bloc termes), sans adaptation : la clause vise des fonctions logicielles, aucun texte belge cité."
+  - "LOG-Q-01 : RGESN cité comme exemple (« ex: ») ; glose néerlandaise entre crochets, aucun « of gelijkwaardig » ajouté (le niveau 1 demande déjà « un référentiel reconnu »)."
+  - "LOG-Q-02 : glose européenne de WCAG 2.1 AA sans numéro de norme dans le corps, EN 301 549 dans la note, comme CLD-Q-14."
+  - "LOG-Q-05 : « maintenance curative / évolutive » traduit « correctief onderhoud / evolutief onderhoud » ; « iso-consommation » rendu « met gelijkblijvend verbruik »."
+  # segment ia (Task 8)
+  - "IA-Q-01 : « RIA31 » non identifié (ni appel de note ni référence connue), gardé tel quel comme en anglais, à vérifier par l'INR ; « WCF (Water Footprint) » gardé tel quel ; espace avant le deux-points de « ISO/IEC 21031 :2024 » supprimé (typographie)."
+  - "IA-Q-02 : « Réduction mesurée de X % de la consommation et ressources et empreinte environnementale » traduit sans trancher ; « Quantization, Pruning, Caching » gardés en anglais comme le français ; AFNOR Spec IA Frugale glosée comme dans CLD-Q-11, numéro 2314 dans la note seulement."
+  - "IA-Q-04 : « Art. 53(1) Point (a) » rendu « art. 53, lid 1, punt a) », sans nommer la AI-verordening (le français ne la nomme pas) ; « modèles d'IA à usage général » traduit « AI-modellen voor algemene doeleinden », terme vérifié sur le texte néerlandais de l'article 53 reproduit sur artificialintelligenceact.eu/nl/article/53/ (EUR-Lex non lu directement). L'art. 53(1)(a) prévoit une documentation technique remise sur demande au Bureau de l'IA et aux autorités nationales, pas aux clients : traduit fidèlement, comme l'anglais. Coquille « quels données » sans effet ; question sans point d'interrogation, gardée."
+  - "IA-Q-05 : « Art. 53 » gardé (« art. 53 ») ; le résumé du contenu d'entraînement relève de l'art. 53(1)(d)."
+  - "IA-Q-08 : « certificats types » ambigu, rendu « gangbare certificaten » (comme l'anglais « standard certificates ») ; niveau 2 « supérieur aux standards et benchmarks spécifiques » traduit sans virgule, sans trancher."
+  - "IA-Q-09 : « l'indice de réparabilité » glosé « in Frankrijk: de Franse indice de réparabilité; in België: de Belgische herstelbaarheidsindex », comme MAT-E-04, sans ajouter EN 45554 au corps (l'anglais l'ajoute) ; la note dit qu'aucun des deux indices ne couvre serveurs ni accélérateurs de calcul et cite EN 45554 et l'ESPR."
+  - "Tâche 8 : les clauses adaptées des segments prestations, logiciels et ia (DEV-E-03, DEV-E-04, DEV-E-05, DEV-Q-01, DEV-Q-02, INF-Q-05, LOG-E-04, LOG-Q-01, LOG-Q-02, IA-Q-02, IA-Q-09) correspondent exactement aux clauses listées dans le bloc adaptations et aux clauses adaptées de l'anglais ; aucun écart."

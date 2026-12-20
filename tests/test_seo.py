@@ -41,8 +41,10 @@ def meta(t, nom, attr="name"):
 
 class TestDescriptions(unittest.TestCase):
     def test_description_propre_a_chaque_page(self):
-        defauts = {clausier.load_yaml("i18n/fr.yml")["description"], clausier.load_yaml("i18n/en.yml")["description"]}
-        generiques = [rel for rel, t in pages() if rel not in ("index.html", "en/index.html")
+        langues = clausier.langues_site()
+        defauts = {clausier.load_yaml(f"i18n/{lg}.yml")["description"] for lg in langues}
+        accueils = {"index.html" if lg == "fr" else f"{lg}/index.html" for lg in langues}
+        generiques = [rel for rel, t in pages() if rel not in accueils
                       and build_site.html.unescape(meta(t, "description")) in defauts]
         self.assertEqual(generiques, [])
 
@@ -150,11 +152,14 @@ class TestPlanDuSite(unittest.TestCase):
     def urls_sitemap(self, prefixe):
         xml = (SITE / "sitemap.xml").read_text(encoding="utf-8")
         locs = re.findall(r"<loc>(.*?)</loc>", xml)
-        en = [u for u in locs if u.startswith(BASE + "en/")]
-        return en if prefixe == "en/" else [u for u in locs if u not in en]
+        if prefixe:
+            return [u for u in locs if u.startswith(BASE + prefixe)]
+        autres = tuple(BASE + f"{lg}/" for lg in clausier.langues_site()[1:])
+        return [u for u in locs if not u.startswith(autres)]
 
     def test_plan_couvre_le_sitemap_de_sa_langue(self):
-        for prefixe, fichier in (("", "plan-du-site/index.html"), ("en/", "en/plan-du-site/index.html")):
+        for prefixe, fichier in (("", "plan-du-site/index.html"), ("en/", "en/plan-du-site/index.html"),
+                                 ("nl/", "nl/plan-du-site/index.html")):
             with self.subTest(langue=prefixe or "fr"):
                 t = (SITE / fichier).read_text(encoding="utf-8")
                 liens = {BASE + prefixe + h for h in re.findall(r'<a href="\.\./([^"#]*)"', t)}

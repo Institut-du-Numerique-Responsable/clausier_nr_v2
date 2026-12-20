@@ -1,0 +1,27 @@
+# Nederlandse titels van de rubrieken van een clausule (« ## »-titels van de bestanden in content/nl/clauses/).
+#
+# Zelfde structuur als data/colonnes.yml: elke titel verwijst naar hetzelfde « champ ».
+# « Aanpassingsnota » is eigen aan de vertalingen: ze legt uit hoe een referentie die eigen is aan
+# Frankrijk is aangepast aan het Belgische recht. Ze bevat geen enkele verplichting en komt altijd laatst.
+
+rubriques:
+  - {titre: "Opmerkingen", champ: commentaire}
+  - {titre: "Vereiste", champ: exigences}
+  - {titre: "Vereisten", champ: exigences}
+  - {titre: "Beschrijving / Specificaties van de vereiste", champ: exigences}
+  - {titre: "Vragen", champ: questions}
+  - {titre: "Op te leveren resultaten", champ: livrables}
+  - {titre: "Niveau 1 (Must have)", champ: niveau_1}
+  - {titre: "Niveau 2 (Nice to have)", champ: niveau_2}
+  - {titre: "Aanpassingsnota", champ: note_adaptation}
+
+premiere_colonne: ["Criteria", "Criterium", "Vereisten"]
+
+champs:
+  commentaire: "Opmerkingen"
+  exigences: "Vereisten"
+  livrables: "Op te leveren resultaten"
+  questions: "Vragen"
+  niveau_1: "Niveau 1 (Must have)"
+  niveau_2: "Niveau 2 (Nice to have)"
+  note_adaptation: "Aanpassingsnota"

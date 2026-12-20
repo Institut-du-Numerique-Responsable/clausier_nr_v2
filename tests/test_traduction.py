@@ -25,6 +25,9 @@ class BacASable:
         # état connu, indépendant de l'avancement de la traduction : aucun texte traduit
         for kind in ("clauses", "segments", "pages", "site"):
             shutil.rmtree(self.tmp / "content/en" / kind, ignore_errors=True)
+        # autres langues : les clauses traduites sortent aussi du bac à sable
+        for lang in ("nl", "de"):
+            shutil.rmtree(self.tmp / "content" / lang / "clauses", ignore_errors=True)
         for f in (self.tmp / "data/en").glob("*.yml"):
             if "traduction" in (yaml.safe_load(f.read_text(encoding="utf-8")) or {}):
                 f.unlink()
@@ -41,8 +44,8 @@ class BacASable:
 
     def ecrire_en(self, ident, titre="An English title", empreinte_ok=True, corps=None,
                   entete_sup="", lang="en"):
-        """Clause traduite dans content/<lang>/ ; une langue autre que l'anglais reprend les
-        rubriques anglaises (data/<lang>/colonnes.yml copié de data/en/ s'il manque)."""
+        """Clause traduite dans content/<lang>/ ; une langue sans data/<lang>/colonnes.yml
+        reprend les rubriques anglaises (copiées de data/en/)."""
         if lang != "en" and not (clausier.DATA / lang / "colonnes.yml").exists():
             (clausier.DATA / lang).mkdir(exist_ok=True)
             shutil.copy2(clausier.DATA / "en/colonnes.yml", clausier.DATA / lang / "colonnes.yml")
@@ -52,7 +55,7 @@ class BacASable:
         if corps is None:
             fr = clausier.parse_clause(src)
             en_titres = {r["titre"]: r for r in clausier.load_yaml("colonnes.yml")["rubriques"]}
-            champs_en = {r["champ"]: r["titre"] for r in clausier.load_yaml("colonnes.yml", "en")["rubriques"]}
+            champs_en = {r["champ"]: r["titre"] for r in clausier.load_yaml("colonnes.yml", lang)["rubriques"]}
             corps = "".join(f"## {champs_en[en_titres[t]['champ']]}\n\nText.\n\n" for t, _ in fr.rubriques)
             corps += "".join(f"[^{n}]: Note.\n" for n in fr.notes)
             if fr.notes:

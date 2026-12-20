@@ -36,12 +36,12 @@ class TestLangues(unittest.TestCase):
         self.assertEqual(clausier.LANGUES, ("fr", "en", "nl", "de"))
 
     def test_langues_site_par_defaut(self):
-        self.assertEqual(clausier.langues_site(), ("fr", "en"))
+        self.assertEqual(clausier.langues_site(), ("fr", "en", "nl"))
 
     def test_langue_site_sans_i18n(self):
         with BacASable():
-            ecrire_langues(site=["fr", "en", "nl"])
-            with self.assertRaisesRegex(ValueError, "i18n/nl.yml"):
+            ecrire_langues(site=["fr", "en", "de"])
+            with self.assertRaisesRegex(ValueError, "i18n/de.yml"):
                 clausier.langues_site()
 
     def test_francais_premier(self):
@@ -73,7 +73,7 @@ class TestLangues(unittest.TestCase):
         self.assertNotIn("data/langues.yml", clausier._dates_git())
 
 
-NOTE = "## Adaptation note\n\n{texte}\n\nSource : https://www.ejustice.just.fgov.be/\n"
+NOTE = "## Aanpassingsnota\n\n{texte}\n\nSource : https://www.ejustice.just.fgov.be/\n"
 
 
 class TestValidationPays(unittest.TestCase):
@@ -114,7 +114,7 @@ class TestValidationPays(unittest.TestCase):
         # l'anglais n'a pas d'adaptation nationale : la génération ne saurait pas les afficher
         with BacASable() as bac:
             dest = bac.ecrire_en("COM-E-03", entete_sup="adaptation: true\nrelecture: a_faire\n")
-            dest.write_text(dest.read_text(encoding="utf-8") + NOTE.format(texte="Text."), encoding="utf-8")
+            dest.write_text(dest.read_text(encoding="utf-8") + NOTE.replace("Aanpassingsnota", "Adaptation note").format(texte="Text."), encoding="utf-8")
             err = validate.check("en")[1]
         self.assertTrue(any("relecture" in m for m in err), err)
 
@@ -148,6 +148,14 @@ class TestSiteTroisLangues(unittest.TestCase):
         cls.tmp = Path(tempfile.mkdtemp(prefix="clausier-site-nl-"))
         try:
             langue_fictive_nl()
+            # une référence sans titre_nl : le site nl retombe sur son titre anglais
+            fichier = clausier.DATA / "references-citees.yml"
+            refs = yaml.safe_load(fichier.read_text(encoding="utf-8"))
+            cls.sans_nl = refs["references"][0]
+            cls.fichier_refs = references.FICHIER   # references.py lit data/ hors bac à sable
+            references.FICHIER = fichier
+            fichier.write_text(re.sub(r'^    titre_nl: .*\n', "", fichier.read_text(encoding="utf-8"),
+                                      count=1, flags=re.M), encoding="utf-8")
             cls.bac.ecrire_en("COM-E-01", titre="The CONTRACTOR must have a CSR approach")
             cls.bac.ecrire_en("COM-E-02", titre="A second clause")
             cls.bac.ecrire_en("COM-E-01", titre="De OPDRACHTNEMER heeft een MVO-aanpak", lang="nl")
@@ -164,6 +172,8 @@ class TestSiteTroisLangues(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        if hasattr(cls, "fichier_refs"):
+            references.FICHIER = cls.fichier_refs
         cls.bac.__exit__(None, None, None)
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
@@ -199,8 +209,7 @@ class TestSiteTroisLangues(unittest.TestCase):
         self.assertIn("nl/llms.txt", idx)
 
     def test_reference_titre_repli(self):
-        refs = yaml.safe_load((clausier.DATA / "references-citees.yml").read_text(encoding="utf-8"))
-        titre_en = next(r["titre_en"] for r in refs["references"] if not r.get("titre_nl"))
+        titre_en = self.sans_nl["titre_en"]
         self.assertIn(titre_en.replace("&", "&amp;").replace("'", "&#x27;").replace('"', "&quot;"),
                       self.lire("nl/references/index.html"))
 

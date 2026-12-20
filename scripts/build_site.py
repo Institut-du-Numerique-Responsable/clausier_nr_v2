@@ -484,6 +484,8 @@ class Site:
 <nav class="voisins" aria-label="{f["voisins_label"]}">{voisin(prev_c, f["precedente"])}{voisin(next_c, f["suivante"])}</nav>
 """
         desc = self.t("fiche.description", id=c.id, titre=c["titre"], phase=self.phase(c), segment=seg["libelle"])
+        if len(desc) > 165:   # titre long (traduction) : la description reste dans la fourchette SEO
+            desc = resume(desc, 165)
         texte = " ".join(clausier.md_to_plain(c.par_champ[ch]) for ch in ("exigences", "questions", "niveau_1")
                          if c.par_champ.get(ch))
         debut = self.t("fiche.description_seo", id=c.id, titre=c["titre"], extrait="")

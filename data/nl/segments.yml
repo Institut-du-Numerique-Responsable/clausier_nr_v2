@@ -1,0 +1,110 @@
+# Nederlandse segmenten, subsegmenten, delen en fasen (vertaling van data/segments.yml).
+# Over het Franse bestand heen samengevoegd: slugs, nummers, fasen en prefixen blijven identiek
+# (gecontroleerd door scripts/validate.py --lang nl). Alleen de teksten worden vertaald.
+traduction:
+  source_sha256: '66770fc8fbdd70327081aa50e60683e4f8a4568b0eca637cce31c08bed193d5b'
+  date: '2026-12-20'
+
+phases:
+  questionnaire:
+    libelle: "Vragenlijst (RFI/RFP)"
+    libelle_excel: "RFI/RFP"
+    description: >-
+      Standaardvragenlijst voor de beoordeling van inschrijvers, in de fase vóór de gunning
+      van de opdracht.
+  exigences:
+    libelle: "Vereisten (CCAP & CCTP)"
+    libelle_excel: "CCAP & CCTP"
+    description: >-
+      Vereisten die in het bestek moeten worden opgenomen en die tijdens de uitvoeringsfase
+      van de opdracht worden opgevolgd.
+
+segments:
+  - slug: commun
+    numero: "1"
+    titre_source: "1. VEREISTEN VOOR DUURZAME DIGITALE TECHNOLOGIE DIE GELDEN VOOR ALLE SEGMENTEN VAN IT-OPDRACHTEN"
+    libelle: "Gemeenschappelijke vereisten"
+    libelle_excel: "- Transversaal -"
+    sections:
+      - {numero: "1.1", phase: questionnaire, prefixe: COM-Q,
+         titre_source: "1.1 Standaardvragenlijst voor de beoordeling van inschrijvers (RFI/RFP)"}
+      - {numero: "1.2", phase: exigences, prefixe: COM-E,
+         titre_source: "1.2 Vereisten voor het bestek – uitvoeringsfase (CCAP & CCTP)"}
+    sous_segments: []
+
+  - slug: materiels
+    numero: "2"
+    titre_source: "2. AANKOOP VAN KANTOORAPPARATUUR EN UITRUSTING VOOR DATACENTERS"
+    libelle: "Apparatuur"
+    libelle_excel: "Apparatuur"
+    sections:
+      - {numero: "2.1", phase: questionnaire, prefixe: MAT-Q,
+         titre_source: "2.1 Standaardvragenlijst voor de beoordeling van inschrijvers"}
+      - {numero: "2.2", phase: exigences, prefixe: MAT-E,
+         titre_source: "2.2 Vereisten in het bestek die tijdens de uitvoeringsfase van de opdracht worden opgevolgd"}
+    sous_segments:
+      - {slug: bureautique, libelle: "Kantoorapparatuur", origine: excel-preparation}
+      - {slug: datacenter, libelle: "Datacenters", origine: excel-preparation}
+      - {slug: materiels-transverse, libelle: "- Transversaal -", origine: excel-preparation}
+
+  - slug: cloud
+    numero: "3"
+    titre_source: "3. AANKOOP VAN CLOUDDIENSTEN"
+    libelle: "Clouddiensten"
+    libelle_excel: "Clouddiensten"
+    sections:
+      - {numero: "3.2", phase: questionnaire, prefixe: CLD-Q,
+         titre_source: "3.2 Standaardvragenlijst voor de beoordeling van inschrijvers"}
+      - {numero: "3.3", phase: exigences, prefixe: CLD-E,
+         titre_source: "3.3 Vereisten in het bestek die tijdens de uitvoeringsfase van de opdracht worden opgevolgd"}
+    sous_segments: []
+
+  - slug: logiciels
+    numero: "4"
+    titre_source: "4. AANKOOP VAN SOFTWARE"
+    libelle: "Software"
+    libelle_excel: "Software"
+    sections:
+      - {numero: "4.1", phase: questionnaire, prefixe: LOG-Q,
+         titre_source: "4.1 Standaardvragenlijst voor de beoordeling van inschrijvers"}
+      - {numero: "4.2", phase: exigences, prefixe: LOG-E,
+         titre_source: "4.2 Vereisten in het bestek die tijdens de uitvoeringsfase van de opdracht worden opgevolgd"}
+    sous_segments: []
+
+  - slug: prestations
+    numero: "5"
+    titre_source: "5. AANKOOP VAN DIENSTEN"
+    libelle: "Diensten"
+    libelle_excel: "Diensten"
+    sections:
+      - {numero: "5.1.1", phase: questionnaire, prefixe: DEV-Q,
+         titre_source: "5.1.1 Standaardvragenlijst voor de beoordeling van inschrijvers"}
+      - {numero: "5.1.2", phase: exigences, prefixe: DEV-E,
+         titre_source: "5.1.2 Vereisten van het bestek voor de uitvoeringsfase van de opdracht"}
+      - {numero: "5.2.1", phase: questionnaire, prefixe: INF-Q,
+         titre_source: "5.2.1 Standaardvragenlijst voor de beoordeling van inschrijvers"}
+    sous_segments:
+      - {slug: developpement-integration-tma, libelle: "Softwareontwikkeling / integratie / applicatieonderhoud door derden (TMA)",
+         origine: odt, section: "5.1"}
+      - {slug: infogerance-bureautique, libelle: "IT-outsourcing van kantoorautomatisering", origine: odt, section: "5.2"}
+
+  - slug: ia
+    numero: "6"
+    titre_source: "6. AANKOOP VAN AI / GENERATIEVE AI"
+    libelle: "AI"
+    libelle_excel: "AI"
+    sections:
+      - {numero: "6.3", phase: questionnaire, prefixe: IA-Q,
+         titre_source: "6.3 Gebruiksklare AI en generatieve AI (chatbot, automatische detectie, enz.)"}
+      - {numero: "6.4", phase: questionnaire, prefixe: IA-Q,
+         titre_source: "6.4 Toegang tot fundamentele modellen"}
+      - {numero: "6.5", phase: questionnaire, prefixe: IA-Q,
+         titre_source: "6.5 Infrastructuur voor ontwikkeling en uitrol of voor gegevensopslag"}
+    sous_segments:
+      - {slug: ia-pret-a-l-emploi, libelle: "Gebruiksklare AI en generatieve AI (chatbot, automatische detectie, enz.)",
+         origine: odt, section: "6.3"}
+      - {slug: ia-modeles-fondationnels, libelle: "AI / Toegang tot fundamentele modellen",
+         origine: odt, section: "6.4"}
+      - {slug: ia-infrastructure,
+         libelle: "AI / Infrastructuur voor ontwikkeling en uitrol of voor gegevensopslag",
+         origine: odt, section: "6.5"}

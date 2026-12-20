@@ -184,8 +184,9 @@ class TestSite(unittest.TestCase):
     site = TMP / "site"
 
     def pages(self):
-        """Pages françaises (le site anglais, dans en/, a ses tests : test_site_en.py)."""
-        return sorted(p for p in self.site.rglob("*.html") if not p.relative_to(self.site).as_posix().startswith("en/"))
+        """Pages françaises (les sites en/ et nl/ ont leurs tests : test_site_en.py, test_livrables_nl.py)."""
+        return sorted(p for p in self.site.rglob("*.html")
+                      if not p.relative_to(self.site).as_posix().startswith(("en/", "nl/")))
 
     def test_classeur_reserve_aux_adherents(self):
         """Le site ne publie pas le classeur Excel : il renvoie vers l'espace membre."""
