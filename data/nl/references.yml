@@ -1,0 +1,26 @@
+# Documentbronnen die worden aangehaald in de rubriek « SOURCES DOCUMENTAIRES » van het V2-document
+# (vertaling van data/references.yml). De titels blijven Frans, gevolgd door een Nederlandse
+# omschrijving tussen rechte haken; adressen ongewijzigd (gecontroleerd door scripts/validate.py --lang nl).
+traduction:
+  source_sha256: '8d85d50bcba8a577f2fa66082496dc8706fcc644ab97892ff801a8de43a01e4c'
+  date: '2026-12-20'
+
+references:
+  - id: guide-achats-numeriques-responsables-2021
+    titre: "Le guide des achats numériques responsable (version béta d’avril 2021) publié par le gouvernement français [Gids voor duurzame digitale aankopen, bètaversie van april 2021, uitgegeven door de Franse regering]"
+    url: "https://ecoresponsable.numerique.gouv.fr/docs/2021/guide-achats-numeriques-responsables-version-beta-avril-2021.pdf"
+  - id: cigref-cct-cloud-paas-2024
+    titre: "Cahier des clauses techniques – Achat de services cloud public PAAS dans un environnement de confiance publié par le CIGREF en mars 2024 [Technisch bestek voor de aankoop van publieke PaaS-clouddiensten in een vertrouwde omgeving, CIGREF, maart 2024]"
+    url: "https://www.cigref.fr/technical-specifications-booklet-tsb-to-be-integrated-in-a-request-for-proposal-for-trusted-cloud-solutions"
+  - id: fiche-achat-responsable-ia
+    titre: "Fiche achat responsable de solutions d'IA : Mission Interministérielle [Factsheet over duurzame aankoop van AI-oplossingen, Franse interministeriële missie voor duurzame digitale technologie]"
+    url: "https://ecoresponsable.numerique.gouv.fr/actualites/fiche-HA-IA/"
+  - id: anct-communs-numeriques-marche-public
+    titre: "Comment sécuriser le recours à des communs numériques dans le cadre d'un marché public ? - ANCT [Hoe het gebruik van digitale commons in een overheidsopdracht veilig regelen? Frans nationaal agentschap voor territoriale cohesie (ANCT)]"
+    url: "https://labo.societenumerique.gouv.fr/fr/articles/comment-s%C3%A9curiser-le-recours-%C3%A0-des-communs-num%C3%A9riques-dans-le-cadre-dun-march%C3%A9-public/#3-3-anticiper-la-gestion-des-connaissances-anterieures"
+  - id: guide-achat-public-informatique-pi
+    titre: "Guide de l’achat public : Achats Informatiques et propriété intellectuelle [Gids voor overheidsaankopen: IT-aankopen en intellectuele eigendom, Frans ministerie van Economie]"
+    url: "https://www.economie.gouv.fr/files/files/directions_services/dae/doc/Guide_PII_web.pdf"
+  - id: ccag-tic-2021
+    titre: "Arrêté du 30 mars 2021 portant approbation du cahier des clauses administratives générales des marchés publics de techniques de l'information et de la communication [Frans besluit van 30 maart 2021 tot goedkeuring van de algemene administratieve voorwaarden (CCAG-TIC) voor Franse overheidsopdrachten voor ICT]"
+    url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000043310689"

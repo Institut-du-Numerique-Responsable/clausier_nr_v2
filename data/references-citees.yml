@@ -1,5 +1,5 @@
-# Références citées par le clausier : liste commune aux sites français et anglais.
-# Titres en français et en anglais ; adresses telles qu'elles figurent dans le contenu.
+# Références citées par le clausier : liste commune aux sites français, anglais et néerlandais.
+# Titres en français, en anglais et en néerlandais (titre_nl) ; adresses telles qu'elles figurent dans le contenu.
 # Les citations (clauses, pages) sont calculées par scripts/references.py, par lien ou par
 # « motifs » (nom cité sans lien, expressions régulières) ; tests/test_references.py
 # vérifie que chaque adresse citée figure ici et que chaque référence est citée.
@@ -8,21 +8,27 @@ categories:
   - id: reglementation
     fr: "Législation et réglementation"
     en: "Legislation and regulation"
+    nl: "Wetgeving en regelgeving"
   - id: normes
     fr: "Normes et référentiels"
     en: "Standards and frameworks"
+    nl: "Normen en referentiekaders"
   - id: labels
     fr: "Labels, certifications et méthodes"
     en: "Labels, certifications and methods"
+    nl: "Labels, certificeringen en methoden"
   - id: guides
     fr: "Guides et publications publiques"
     en: "Guides and public publications"
+    nl: "Gidsen en overheidspublicaties"
   - id: etudes
     fr: "Études et données"
     en: "Studies and data"
+    nl: "Studies en gegevens"
   - id: organisations
     fr: "Organisations"
     en: "Organisations"
+    nl: "Organisaties"
 
 references:
   # Législation et réglementation
@@ -30,180 +36,298 @@ references:
     categorie: reglementation
     titre_fr: "Directive 2014/24/UE sur la passation des marchés publics"
     titre_en: "Directive 2014/24/EU on public procurement"
+    titre_nl: "Richtlijn 2014/24/EU betreffende het plaatsen van overheidsopdrachten"
     url: "https://eur-lex.europa.eu/eli/dir/2014/24/2024-01-01/eng"
     motifs: ['2014/24']
   - id: directive-2016-2102
     categorie: reglementation
     titre_fr: "Directive (UE) 2016/2102 relative à l'accessibilité des sites internet et des applications mobiles des organismes du secteur public"
     titre_en: "Directive (EU) 2016/2102 on the accessibility of the websites and mobile applications of public sector bodies"
+    titre_nl: "Richtlijn (EU) 2016/2102 inzake de toegankelijkheid van de websites en mobiele applicaties van overheidsinstanties"
     url: "https://eur-lex.europa.eu/eli/dir/2016/2102"
+    variantes: ["https://eur-lex.europa.eu/eli/dir/2016/2102/oj"]
     motifs: ['2016/2102']
   - id: eaa-2019-882
     categorie: reglementation
     titre_fr: "Directive (UE) 2019/882 relative aux exigences en matière d'accessibilité applicables aux produits et services (acte européen sur l'accessibilité)"
     titre_en: "Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act)"
+    titre_nl: "Richtlijn (EU) 2019/882 betreffende de toegankelijkheidsvoorschriften voor producten en diensten (Europese toegankelijkheidsakte)"
     url: "https://eur-lex.europa.eu/eli/dir/2019/882/oj"
     motifs: ['European Accessibility Act', '\bEAA\b']
   - id: directive-2023-970
     categorie: reglementation
     titre_fr: "Directive (UE) 2023/970 sur la transparence des rémunérations"
     titre_en: "Directive (EU) 2023/970 on pay transparency"
+    titre_nl: "Richtlijn (EU) 2023/970 inzake beloningstransparantie"
     url: "https://eur-lex.europa.eu/eli/dir/2023/970/oj/eng"
+    variantes: ["https://eur-lex.europa.eu/eli/dir/2023/970/oj"]
     motifs: ['2023/970']
   - id: rgpd
     categorie: reglementation
     titre_fr: "Règlement (UE) 2016/679 sur la protection des données (RGPD)"
     titre_en: "Regulation (EU) 2016/679 on data protection (GDPR)"
+    titre_nl: "Verordening (EU) 2016/679 betreffende gegevensbescherming (AVG)"
     url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
     motifs: ['\bRGPD\b', '\bGDPR\b']
   - id: delegue-2023-1669
     categorie: reglementation
     titre_fr: "Règlement délégué (UE) 2023/1669 sur l'étiquetage énergétique des smartphones et tablettes"
     titre_en: "Delegated Regulation (EU) 2023/1669 on the energy labelling of smartphones and tablets"
+    titre_nl: "Gedelegeerde Verordening (EU) 2023/1669 inzake de energie-etikettering van smartphones en tablets"
     url: "https://eur-lex.europa.eu/eli/reg_del/2023/1669/oj"
     motifs: ['2023/1669']
   - id: espr-2024-1781
     categorie: reglementation
     titre_fr: "Règlement (UE) 2024/1781 établissant un cadre pour l'écoconception de produits durables (ESPR)"
     titre_en: "Regulation (EU) 2024/1781 establishing a framework for the ecodesign of sustainable products (ESPR)"
+    titre_nl: "Verordening (EU) 2024/1781 tot vaststelling van een kader voor ecologisch ontwerp voor duurzame producten (ESPR)"
     url: "https://eur-lex.europa.eu/eli/reg/2024/1781"
     motifs: ['2024/1781', '\bESPR\b']
   - id: ai-act
     categorie: reglementation
     titre_fr: "Règlement (UE) 2024/1689 sur l'intelligence artificielle (AI Act)"
     titre_en: "Regulation (EU) 2024/1689 on artificial intelligence (AI Act)"
+    titre_nl: "Verordening (EU) 2024/1689 tot vaststelling van geharmoniseerde regels betreffende artificiële intelligentie (AI-verordening)"
     url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
     motifs: ['AI Act', 'Art\. 53']
   - id: cs3d
     categorie: reglementation
     titre_fr: "Devoir de vigilance des entreprises en matière de durabilité (CS3D), Commission européenne"
     titre_en: "Corporate sustainability due diligence (CSDDD), European Commission"
+    titre_nl: "Passende zorgvuldigheid in het bedrijfsleven op het gebied van duurzaamheid (CSDDD), Europese Commissie"
     url: "https://commission.europa.eu/business-economy-euro/doing-business-eu/corporate-sustainability-due-diligence_en"
     motifs: ['\bCS3D\b', '\bCSDDD\b']
   - id: csrd-portail-rse
     categorie: reglementation
     titre_fr: "Rapport de durabilité, directive CSRD (Portail RSE du gouvernement français)"
     titre_en: "Sustainability report, CSRD (French government CSR portal)"
+    titre_nl: "Rapport de durabilité, directive CSRD (Portail RSE du gouvernement français) [Duurzaamheidsverslag, CSRD-richtlijn (MVO-portaal van de Franse overheid)]"
     url: "https://portail-rse.beta.gouv.fr/reglementations/rapport-durabilite-csrd"
     motifs: ['\bCSRD\b']
   - id: glossaire-eee
     categorie: reglementation
     titre_fr: "Glossaire EUR-Lex : Espace économique européen (EEE)"
     titre_en: "EUR-Lex glossary: European Economic Area (EEA)"
+    titre_nl: "EUR-Lex-woordenlijst: Europese Economische Ruimte (EER)"
     url: "https://eur-lex.europa.eu/EN/legal-content/glossary/european-economic-area-eea.html"
     motifs: ['\bEEE\b', '\bEEA\b']
   - id: arrete-2025-06-26
     categorie: reglementation
     titre_fr: "Arrêté du 26 juin 2025, indice de réparabilité des smartphones (Légifrance)"
     titre_en: "French order of 26 June 2025, repairability index of smartphones (Légifrance)"
+    titre_nl: "Arrêté du 26 juin 2025, indice de réparabilité des smartphones (Légifrance) [Frans besluit van 26 juni 2025 over de herstelbaarheidsindex van smartphones (Légifrance)]"
     url: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051849718"
     motifs: ['(?i)arrêté du 26 juin 2025', '(?i)order of 26 June 2025']
   - id: ccag-tic-2021
     categorie: reglementation
     titre_fr: "Arrêté du 30 mars 2021 portant approbation du cahier des clauses administratives générales des marchés publics de techniques de l'information et de la communication (CCAG-TIC)"
     titre_en: "French order of 30 March 2021 approving the general administrative terms for public ICT contracts (CCAG-TIC)"
+    titre_nl: "Arrêté du 30 mars 2021 portant approbation du cahier des clauses administratives générales des marchés publics de techniques de l'information et de la communication (CCAG-TIC) [Frans besluit van 30 maart 2021 tot goedkeuring van de algemene administratieve voorwaarden (CCAG-TIC) voor Franse overheidsopdrachten voor ICT]"
     url: "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000043310689"
     motifs: ['\bCCAG\b']
+
+  - id: wet-2018-toegankelijkheid
+    categorie: reglementation
+    titre_fr: "Loi belge du 19 juillet 2018 relative à l'accessibilité des sites internet et des applications mobiles des organismes du secteur public"
+    titre_en: "Belgian Act of 19 July 2018 on the accessibility of the websites and mobile applications of public sector bodies"
+    titre_nl: "Wet van 19 juli 2018 inzake toegankelijkheid van de websites en mobiele applicaties van overheidsinstanties"
+    url: "https://www.ejustice.just.fgov.be/eli/wet/2018/07/19/2018040577/justel"
+  - id: bestuursdecreet-2018
+    categorie: reglementation
+    titre_fr: "Décret flamand du 7 décembre 2018 sur l'administration (Bestuursdecreet)"
+    titre_en: "Flemish Governance Decree of 7 December 2018 (Bestuursdecreet)"
+    titre_nl: "Bestuursdecreet van 7 december 2018"
+    url: "https://www.ejustice.just.fgov.be/eli/decreet/2018/12/07/2018032457/justel"
+  - id: brussels-wetboek-2024-04-04
+    categorie: reglementation
+    titre_fr: "Code bruxellois de l'égalité, de la non-discrimination et de la promotion de la diversité (décret et ordonnance conjoints du 4 avril 2024)"
+    titre_en: "Brussels Code on equality, non-discrimination and the promotion of diversity (joint decree and ordinance of 4 April 2024)"
+    titre_nl: "Brussels Wetboek inzake de gelijkheid, de non-discriminatie en de bevordering van diversiteit (gezamenlijk decreet en ordonnantie van 4 april 2024)"
+    url: "https://www.ejustice.just.fgov.be/eli/decreet/2024/04/04/2024003443/justel"
+  - id: brussels-wetboek-2024-05-23
+    categorie: reglementation
+    titre_fr: "Code bruxellois de l'égalité, de la non-discrimination et de la promotion de la diversité (décret et ordonnance du 23 mai 2024, version de la Cocof)"
+    titre_en: "Brussels Code on equality, non-discrimination and the promotion of diversity (decree and ordinance of 23 May 2024, COCOF version)"
+    titre_nl: "Brussels Wetboek inzake de gelijkheid, de non-discriminatie en de bevordering van diversiteit (decreet en ordonnantie van 23 mei 2024, versie van de Franse Gemeenschapscommissie)"
+    url: "https://www.ejustice.just.fgov.be/eli/decreet/2024/05/23/2024006341/justel"
+  - id: wet-2024-herstelbaarheid
+    categorie: reglementation
+    titre_fr: "Loi belge du 17 mars 2024 visant à promouvoir la réparabilité et la durée de vie des biens"
+    titre_en: "Belgian Act of 17 March 2024 promoting the repairability and lifespan of goods"
+    titre_nl: "Wet van 17 maart 2024 ter bevordering van de herstelbaarheid en de levensduur van goederen"
+    url: "https://www.ejustice.just.fgov.be/eli/wet/2024/03/17/2024003876/justel"
+  - id: kb-2024-05-25-herstelbaarheidsindex
+    categorie: reglementation
+    titre_fr: "Arrêté royal du 25 mai 2024 fixant les biens couverts par l'indice de réparabilité, les normes techniques et la méthode de calcul"
+    titre_en: "Royal Decree of 25 May 2024 setting the goods covered by the repairability index, the technical standards and the calculation method"
+    titre_nl: "Koninklijk besluit van 25 mei 2024 tot vaststelling van de goederen waarop de herstelbaarheidsindex betrekking heeft, de technische normen voor de vaststelling van de scores voor elk van de criteria en de berekeningsmethode voor de herstelbaarheidsindex"
+    url: "https://www.ejustice.just.fgov.be/eli/besluit/2024/05/25/2024008340/justel"
+  - id: kb-2024-06-03-herstelbaarheidsindex
+    categorie: reglementation
+    titre_fr: "Arrêté royal du 3 juin 2024 fixant les modalités de communication, le format de l'indice de réparabilité et l'accessibilité des normes techniques"
+    titre_en: "Royal Decree of 3 June 2024 setting the communication arrangements, the format of the repairability index and the accessibility of the technical standards"
+    titre_nl: "Koninklijk besluit van 3 juni 2024 tot vaststelling van de communicatiemodaliteiten, het formaat van de herstelbaarheidsindex en de toegankelijkheid van de technische normen"
+    url: "https://www.ejustice.just.fgov.be/eli/besluit/2024/06/03/2024008341/justel"
+  - id: wet-2016-overheidsopdrachten
+    categorie: reglementation
+    titre_fr: "Loi belge du 17 juin 2016 relative aux marchés publics"
+    titre_en: "Belgian Act of 17 June 2016 on public procurement"
+    titre_nl: "Wet van 17 juni 2016 inzake overheidsopdrachten"
+    url: "https://www.ejustice.just.fgov.be/eli/wet/2016/06/17/2016021053/justel"
+  - id: kb-2017-klassieke-sectoren
+    categorie: reglementation
+    titre_fr: "Arrêté royal du 18 avril 2017 relatif à la passation des marchés publics dans les secteurs classiques"
+    titre_en: "Royal Decree of 18 April 2017 on the award of public contracts in the classical sectors"
+    titre_nl: "Koninklijk besluit van 18 april 2017 plaatsing overheidsopdrachten in de klassieke sectoren"
+    url: "https://www.ejustice.just.fgov.be/eli/besluit/2017/04/18/2017020322/justel"
+  - id: kb-2013-uitvoeringsregels
+    categorie: reglementation
+    titre_fr: "Arrêté royal du 14 janvier 2013 établissant les règles générales d'exécution des marchés publics"
+    titre_en: "Royal Decree of 14 January 2013 establishing the general rules for the performance of public contracts"
+    titre_nl: "Koninklijk besluit van 14 januari 2013 tot bepaling van de algemene uitvoeringsregels van de overheidsopdrachten"
+    url: "https://www.ejustice.just.fgov.be/eli/besluit/2013/01/14/2013021005/justel"
+  - id: decreet-2013-maatwerk
+    categorie: reglementation
+    titre_fr: "Décret flamand du 12 juillet 2013 relatif à l'emploi adapté dans l'insertion collective (maatwerk)"
+    titre_en: "Flemish Decree of 12 July 2013 on supported employment in collective integration (maatwerk)"
+    titre_nl: "Decreet van 12 juli 2013 betreffende maatwerk bij collectieve inschakeling"
+    url: "https://codex.vlaanderen.be/portals/codex/documenten/1023214.html"
+  - id: ordonnantie-2018-sociale-ondernemingen
+    categorie: reglementation
+    titre_fr: "Ordonnance bruxelloise du 23 juillet 2018 relative à l'agrément et au soutien des entreprises sociales"
+    titre_en: "Brussels Ordinance of 23 July 2018 on the recognition and support of social enterprises"
+    titre_nl: "Ordonnantie van 23 juli 2018 met betrekking tot de erkenning en de ondersteuning van de sociale ondernemingen"
+    url: "https://www.ejustice.just.fgov.be/eli/ordonnantie/2018/07/23/2018031816/justel"
+  - id: wet-2012-loonkloof
+    categorie: reglementation
+    titre_fr: "Loi belge du 22 avril 2012 visant à lutter contre l'écart salarial entre hommes et femmes"
+    titre_en: "Belgian Act of 22 April 2012 to combat the gender pay gap"
+    titre_nl: "Wet van 22 april 2012 ter bestrijding van de loonkloof tussen mannen en vrouwen"
+    url: "https://www.ejustice.just.fgov.be/eli/wet/2012/04/22/2012204357/justel"
+  - id: directive-2024-1760
+    categorie: reglementation
+    titre_fr: "Directive (UE) 2024/1760 sur le devoir de vigilance des entreprises en matière de durabilité"
+    titre_en: "Directive (EU) 2024/1760 on corporate sustainability due diligence"
+    titre_nl: "Richtlijn (EU) 2024/1760 inzake passende zorgvuldigheid in het bedrijfsleven op het gebied van duurzaamheid"
+    url: "https://eur-lex.europa.eu/eli/dir/2024/1760/oj"
+    motifs: ['2024/1760']
 
   # Normes et référentiels
   - id: wcag21
     categorie: normes
     titre_fr: "Règles pour l'accessibilité des contenus web (WCAG) 2.1, W3C"
     titre_en: "Web Content Accessibility Guidelines (WCAG) 2.1, W3C"
+    titre_nl: "Web Content Accessibility Guidelines (WCAG) 2.1 [Richtlijnen voor de toegankelijkheid van webinhoud], W3C"
     url: "https://www.w3.org/TR/WCAG21/"
     motifs: ['\bWCAG\b']
   - id: en-301-549
     categorie: normes
     titre_fr: "EN 301 549 V3.2.1, exigences d'accessibilité des produits et services TIC (ETSI)"
     titre_en: "EN 301 549 V3.2.1, accessibility requirements for ICT products and services (ETSI)"
+    titre_nl: "EN 301 549 V3.2.1, toegankelijkheidseisen voor ICT-producten en -diensten (ETSI)"
     url: "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf"
     motifs: ['EN 301 549']
   - id: en-301-549-v4
     categorie: normes
     titre_fr: "Publication de la norme EN 301 549 V4.1.1 (National Disability Authority, Irlande)"
     titre_en: "EN 301 549 V4.1.1 published (National Disability Authority, Ireland)"
+    titre_nl: "Publicatie van de norm EN 301 549 V4.1.1 (National Disability Authority, Ierland)"
     url: "https://nda.ie/news/en301549-published"
   - id: rgaa
     categorie: normes
     titre_fr: "RGAA, référentiel général d'amélioration de l'accessibilité"
     titre_en: "RGAA, French general accessibility improvement framework"
+    titre_nl: "RGAA (Référentiel général d'amélioration de l'accessibilité) [Frans algemeen referentiekader voor toegankelijkheid]"
     url: "https://accessibilite.numerique.gouv.fr/"
     motifs: ['\bRGAA\b']
   - id: rgaa-declaration
     categorie: normes
     titre_fr: "Déclaration d'accessibilité : obligations (RGAA)"
     titre_en: "Accessibility statement: obligations (RGAA)"
+    titre_nl: "Déclaration d'accessibilité : obligations (RGAA) [Toegankelijkheidsverklaring: verplichtingen (RGAA)]"
     url: "https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/"
   - id: rgesn
     categorie: normes
     titre_fr: "RGESN, référentiel général d'écoconception de services numériques (2024, Arcep et Arcom, version anglaise)"
     titre_en: "RGESN, general policy framework for the ecodesign of digital services (2024, Arcep and Arcom)"
+    titre_nl: "RGESN (Référentiel général d'écoconception de services numériques), 2024, Arcep en Arcom, Engelse versie [Frans algemeen referentiekader voor het ecologisch ontwerp van digitale diensten]"
     url: "https://www.arcep.fr/uploads/tx_gspublication/general_policy_framework_for_the_ecodesign_of_digital_services_version_2024.pdf"
     motifs: ['\bRGESN\b']
   - id: wsg
     categorie: normes
     titre_fr: "Web Sustainability Guidelines (WSG), W3C"
     titre_en: "Web Sustainability Guidelines (WSG), W3C"
+    titre_nl: "Web Sustainability Guidelines (WSG) [Richtlijnen voor duurzame webontwikkeling], W3C"
     url: "https://www.w3.org/TR/web-sustainability-guidelines/"
     motifs: ['Web Sustainability Guidelines', '\bWSG\b']
   - id: gr491
     categorie: normes
     titre_fr: "GR491, guide de référence de conception responsable de services numériques (INR)"
     titre_en: "GR491, reference guide for the responsible design of digital services (INR)"
+    titre_nl: "GR491, referentiegids voor het verantwoorde ontwerp van digitale diensten (INR)"
     url: "https://gr491.isit-europe.org/"
     motifs: ['GR491']
   - id: en-45554
     categorie: normes
     titre_fr: "EN 45554:2020, méthodes générales d'évaluation de l'aptitude à la réparation, au réemploi et à la mise à niveau des produits liés à l'énergie"
     titre_en: "EN 45554:2020, general methods for the assessment of the ability to repair, reuse and upgrade energy-related products"
+    titre_nl: "EN 45554:2020, algemene methoden voor de beoordeling van de herstelbaarheid, het hergebruik en de upgradebaarheid van energiegerelateerde producten"
     url: "https://knowledge.bsigroup.com/products/general-methods-for-the-assessment-of-the-ability-to-repair-reuse-and-upgrade-energy-related-products"
     motifs: ['45554']
   - id: ghg-protocol
     categorie: normes
     titre_fr: "GHG Protocol, norme de comptabilité et de déclaration des entreprises"
     titre_en: "GHG Protocol Corporate Accounting and Reporting Standard"
+    titre_nl: "GHG Protocol Corporate Accounting and Reporting Standard [Standaard voor boekhouding en rapportering van broeikasgasemissies van ondernemingen]"
     url: "https://ghgprotocol.org/corporate-standard"
     motifs: ['GHG Protocol']
   - id: iso-14064-1
     categorie: normes
     titre_fr: "ISO 14064-1:2018, gaz à effet de serre : quantification et déclaration des émissions au niveau des organismes"
     titre_en: "ISO 14064-1:2018, greenhouse gases: quantification and reporting of emissions at the organisation level"
+    titre_nl: "ISO 14064-1:2018, broeikasgassen: kwantificering en rapportering van emissies op organisatieniveau"
     url: "https://www.iso.org/standard/66453.html"
     motifs: ['14064']
   - id: iso-30415
     categorie: normes
     titre_fr: "ISO 30415:2021, management des ressources humaines : diversité et inclusion"
     titre_en: "ISO 30415:2021, human resource management: diversity and inclusion"
+    titre_nl: "ISO 30415:2021, human resource management: diversiteit en inclusie"
     url: "https://www.iso.org/standard/71164.html"
     motifs: ['30415']
   - id: iso-iec-42001
     categorie: normes
     titre_fr: "ISO/IEC 42001, système de management de l'intelligence artificielle"
     titre_en: "ISO/IEC 42001, artificial intelligence management system"
+    titre_nl: "ISO/IEC 42001, managementsysteem voor artificiële intelligentie"
     url: "https://www.iso.org/standard/81230.html"
     motifs: ['42001']
   - id: iso-iec-21031
     categorie: normes
     titre_fr: "ISO/IEC 21031:2024, spécification de l'intensité carbone des logiciels (SCI)"
     titre_en: "ISO/IEC 21031:2024, Software Carbon Intensity (SCI) specification"
+    titre_nl: "ISO/IEC 21031:2024, specificatie van de koolstofintensiteit van software (SCI)"
     url: "https://www.iso.org/standard/86612.html"
     motifs: ['21031']
   - id: afnor-spec-2314
     categorie: normes
     titre_fr: "AFNOR Spec 2314, IA frugale : mesurer et réduire l'impact environnemental de l'IA"
     titre_en: "AFNOR Spec 2314, frugal AI: measuring and reducing the environmental impact of AI"
+    titre_nl: "AFNOR Spec 2314, frugale AI: de milieu-impact van AI meten en verminderen"
     url: "https://www.afnor.org/en/news/referential-for-measuring-and-reducing-environmental-impact-of-ia"
     motifs: ['AFNOR Spec']
   - id: secnumcloud
     categorie: normes
     titre_fr: "SecNumCloud, qualification des fournisseurs de services cloud (ANSSI)"
     titre_en: "SecNumCloud, qualification of cloud service providers (ANSSI, France)"
+    titre_nl: "SecNumCloud, kwalificatie van aanbieders van clouddiensten (ANSSI, Frankrijk)"
     url: "https://cyber.gouv.fr/secnumcloud-pour-les-fournisseurs-de-services-cloud"
     motifs: ['SecNumCloud']
   - id: bsi-c5
     categorie: normes
     titre_fr: "Catalogue de critères C5 pour le cloud (BSI, Allemagne)"
     titre_en: "C5 cloud criteria catalogue (BSI, Germany)"
+    titre_nl: "C5-criteriacatalogus voor cloud (BSI, Duitsland)"
     url: "https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Cloud-Computing/Kriterienkatalog-C5/kriterienkatalog-c5.html"
     motifs: ['\bC5\b']
 
@@ -212,18 +336,21 @@ references:
     categorie: labels
     titre_fr: "Energy Star : obtention du label pour un produit"
     titre_en: "Energy Star: how a product earns the label"
+    titre_nl: "Energy Star: hoe een product het label verkrijgt"
     url: "https://www.energystar.gov/products/how-product-earns-energy-star-label"
     motifs: ['Energy Star', 'ENERGY STAR']
   - id: epeat
     categorie: labels
     titre_fr: "EPEAT, registre d'écolabel des produits électroniques"
     titre_en: "EPEAT, ecolabel registry for electronic products"
+    titre_nl: "EPEAT, register van ecolabels voor elektronische producten"
     url: "https://www.epeat.net/"
     motifs: ['\bEPEAT\b']
   - id: tco-certified
     categorie: labels
     titre_fr: "TCO Certified, recherche de produits certifiés"
     titre_en: "TCO Certified, product finder"
+    titre_nl: "TCO Certified, zoekmachine voor gecertificeerde producten"
     url: "https://tcocertified.com/product-finder/"
     variantes: ["https://tcocertified.com/fr/product-finder/"]
     motifs: ['\bTCO\b']
@@ -231,100 +358,161 @@ references:
     categorie: labels
     titre_fr: "Ange bleu (Blauer Engel) : imprimantes et appareils multifonctions"
     titre_en: "Blue Angel (Blauer Engel): printers and multifunction devices"
+    titre_nl: "Blauer Engel (Blauwe Engel): printers en multifunctionele apparaten"
     url: "https://www.blauer-engel.de/en/productworld/printers-and-multifunction-devices"
     motifs: ['Blauer Engel', 'Ange [Bb]leu', 'Blue Angel']
   - id: label-nr
     categorie: labels
     titre_fr: "Label Numérique Responsable (INR)"
     titre_en: "Sustainable IT label (INR)"
+    titre_nl: "Label Numérique Responsable (INR) [Label voor duurzame digitale technologie (INR)]"
     url: "https://label-nr.fr/en/"
     motifs: ['Label Numérique Responsable', 'Label NR\b']
   - id: afnor-label-rse
     categorie: labels
     titre_fr: "Label Engagé RSE (AFNOR)"
     titre_en: "Engagé RSE CSR label (AFNOR)"
+    titre_nl: "Label Engagé RSE (AFNOR) [Frans MVO-label (AFNOR)]"
     url: "https://www.afnor.org/en/news/corporate-social-responsibility/csr-label/"
     motifs: ['Engagé RSE']
   - id: certification-nr
     categorie: labels
     titre_fr: "Certification Numérique Responsable (INR, isit-europe.org)"
     titre_en: "Sustainable IT certification (INR, isit-europe.org)"
+    titre_nl: "Certification Numérique Responsable (INR, isit-europe.org) [Certificering voor duurzame digitale technologie (INR)]"
     url: "https://isit-europe.org/"
     motifs: ['Certification Numérique Responsable', 'Certification NR\b']
   - id: bilan-carbone
     categorie: labels
     titre_fr: "Méthode Bilan Carbone, Association pour la transition bas carbone (ABC)"
     titre_en: "Bilan Carbone method, Association pour la transition Bas Carbone (ABC)"
+    titre_nl: "Méthode Bilan Carbone, Association pour la transition Bas Carbone (ABC) [Franse methode voor koolstofboekhouding, vereniging ABC]"
     url: "https://abc-transitionbascarbone.fr/"
     motifs: ['Bilan Carbone']
   - id: adri-irn
     categorie: labels
     titre_fr: "Indice de résilience numérique (IRN), association aDRI (projet prospectif)"
     titre_en: "Digital resilience index (IRN), aDRI association (prospective project)"
+    titre_nl: "Indice de résilience numérique (IRN), vereniging aDRI (prospectief project) [Index voor digitale veerkracht]"
     url: "https://digitalresilienceinitiative.org/"
     motifs: ['\bIRN\b']
+
+  - id: diversity-charters-eu
+    categorie: labels
+    titre_fr: "Chartes de la diversité dans l'Union européenne (Commission européenne)"
+    titre_en: "Diversity charters in the EU Member States (European Commission)"
+    titre_nl: "Diversiteitscharters in de lidstaten van de EU (Europese Commissie)"
+    url: "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/combatting-discrimination/tackling-discrimination/diversity-and-inclusion-initiatives/diversity-charters-eu-country_en"
+  - id: actiris-diversiteitslabel
+    categorie: labels
+    titre_fr: "Label de diversité de la Région de Bruxelles-Capitale (Actiris)"
+    titre_en: "Diversity label of the Brussels-Capital Region (Actiris)"
+    titre_nl: "Diversiteitslabel van het Brussels Hoofdstedelijk Gewest (Actiris)"
+    url: "https://www.actiris.brussels/nl/werkgevers/diversiteitslabel/"
 
   # Guides et publications publiques
   - id: guide-achats-numeriques-responsables-2021
     categorie: guides
     titre_fr: "Guide des achats numériques responsables (version bêta, avril 2021), gouvernement français"
     titre_en: "Guide to sustainable IT procurement (beta version, April 2021), French government"
+    titre_nl: "Guide des achats numériques responsables (version bêta, avril 2021), gouvernement français [Gids voor duurzame digitale aankopen (bètaversie, april 2021), Franse regering]"
     url: "https://ecoresponsable.numerique.gouv.fr/docs/2021/guide-achats-numeriques-responsables-version-beta-avril-2021.pdf"
     variantes: ["https://ecoresponsable.numerique.gouv.fr/docs/2021/guide-achats-numeriques-responsables-"]
   - id: cigref-cct-cloud-paas-2024
     categorie: guides
     titre_fr: "Cahier des clauses techniques : achat de services cloud public PaaS dans un environnement de confiance (CIGREF, mars 2024)"
     titre_en: "Technical specifications booklet for purchasing public PaaS cloud services in a trusted environment (CIGREF, March 2024)"
+    titre_nl: "Cahier des clauses techniques : achat de services cloud public PaaS dans un environnement de confiance (CIGREF, mars 2024) [Technisch bestek voor de aankoop van publieke PaaS-clouddiensten in een vertrouwde omgeving (CIGREF, maart 2024)]"
     url: "https://www.cigref.fr/technical-specifications-booklet-tsb-to-be-integrated-in-a-request-for-proposal-for-trusted-cloud-solutions"
     variantes: ["https://www.cigref.fr/technical-specifications-booklet-tsb-to-be-integrated-in-a-request-for-"]
   - id: fiche-achat-responsable-ia
     categorie: guides
     titre_fr: "Fiche achat responsable de solutions d'IA (Mission interministérielle numérique responsable)"
     titre_en: "Sustainable procurement fact sheet for AI solutions (French Interministerial Mission for Sustainable IT)"
+    titre_nl: "Fiche achat responsable de solutions d'IA (Mission interministérielle numérique responsable) [Factsheet over duurzame aankoop van AI-oplossingen (Franse interministeriële missie voor duurzame digitale technologie)]"
     url: "https://ecoresponsable.numerique.gouv.fr/actualites/fiche-HA-IA/"
   - id: anct-communs-numeriques-marche-public
     categorie: guides
     titre_fr: "Comment sécuriser le recours à des communs numériques dans le cadre d'un marché public ? (ANCT)"
     titre_en: "How to secure the use of digital commons in a public contract (French National Agency for Territorial Cohesion, ANCT)"
+    titre_nl: "Comment sécuriser le recours à des communs numériques dans le cadre d'un marché public ? (ANCT) [Hoe het gebruik van digitale commons in een overheidsopdracht veilig regelen? (Frans nationaal agentschap voor territoriale cohesie, ANCT)]"
     url: "https://labo.societenumerique.gouv.fr/fr/articles/comment-s%C3%A9curiser-le-recours-%C3%A0-des-communs-num%C3%A9riques-dans-le-cadre-dun-march%C3%A9-public/#3-3-anticiper-la-gestion-des-connaissances-anterieures"
     variantes: ["https://labo.societenumerique.gouv.fr/fr/articles/comment-sécuriser-le-recours-à-des-communs-numériques-dans-le-cadre-dun-marché-public/#3-3-anticiper-la-gestion-des-connaissances-anterieures"]
   - id: guide-achat-public-informatique-pi
     categorie: guides
     titre_fr: "Guide de l'achat public : achats informatiques et propriété intellectuelle (ministère de l'Économie)"
     titre_en: "Public procurement guide: IT purchasing and intellectual property (French Ministry of the Economy)"
+    titre_nl: "Guide de l'achat public : achats informatiques et propriété intellectuelle (ministère de l'Économie) [Gids voor overheidsaankopen: IT-aankopen en intellectuele eigendom (Frans ministerie van Economie)]"
     url: "https://www.economie.gouv.fr/files/files/directions_services/dae/doc/Guide_PII_web.pdf"
   - id: indice-reparabilite
     categorie: guides
     titre_fr: "Tout savoir sur l'indice de réparabilité (ministère de l'Économie)"
     titre_en: "All about the repairability index (French Ministry of the Economy)"
+    titre_nl: "Tout savoir sur l'indice de réparabilité (ministère de l'Économie) [Alles over de Franse herstelbaarheidsindex (Frans ministerie van Economie)]"
     url: "https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/tout-savoir-sur-lindice-de-reparabilite"
     motifs: ['indice de réparabilité', 'repairability index']
   - id: indice-durabilite
     categorie: guides
     titre_fr: "L'indice de durabilité (ministère de la Transition écologique)"
     titre_en: "The durability index (French Ministry of Ecological Transition)"
+    titre_nl: "L'indice de durabilité (ministère de la Transition écologique) [De Franse duurzaamheidsindex (Frans ministerie van Ecologische Transitie)]"
     url: "https://www.ecologie.gouv.fr/politiques-publiques/indice-durabilite"
     motifs: ['indice de durabilité', 'durability index']
+
+  - id: vlaanderen-eaa
+    categorie: guides
+    titre_fr: "Directive européenne 2019/882 (EAA) pour les produits et services grand public (Vlaanderen.be)"
+    titre_en: "EU Directive 2019/882 (EAA) for consumer products and services (Vlaanderen.be)"
+    titre_nl: "EU richtlijn 2019/882 voor B2C (EAA) (Vlaanderen.be)"
+    url: "https://www.vlaanderen.be/inter/overheden-en-professionelen/werken-aan-digitale-toegankelijkheid/eu-richtlijn-2019-882-voor-b2c-eaa"
+  - id: vlaanderen-duurzame-opdrachten
+    categorie: guides
+    titre_fr: "Groupes de produits des marchés publics durables (Vlaanderen.be, outil de critères MVOO)"
+    titre_en: "Product groups for sustainable public procurement (Vlaanderen.be, MVOO criteria tool)"
+    titre_nl: "Productgroepen duurzame overheidsopdrachten (Vlaanderen.be)"
+    url: "https://www.vlaanderen.be/het-facilitair-bedrijf-overheidsopdrachten-en-raamovereenkomsten/duurzame-en-innovatieve-overheidsopdrachten/productgroepen-duurzame-overheidsopdrachten"
+  - id: eu-gpp-criteria
+    categorie: guides
+    titre_fr: "Critères et exigences des marchés publics écologiques (GPP), Commission européenne"
+    titre_en: "GPP criteria and requirements, European Commission"
+    titre_nl: "Criteria en vereisten voor groene overheidsopdrachten (GPP), Europese Commissie"
+    url: "https://green-forum.ec.europa.eu/green-business/green-public-procurement/gpp-criteria-and-requirements_en"
+  - id: spf-emploi-ecart-salarial
+    categorie: guides
+    titre_fr: "Égalité femmes-hommes : l'écart salarial (SPF Emploi, Travail et Concertation sociale)"
+    titre_en: "Gender equality: the pay gap (FPS Employment, Labour and Social Dialogue)"
+    titre_nl: "Gelijkheid vrouwen-mannen: de loonkloof (FOD Werkgelegenheid, Arbeid en Sociaal Overleg)"
+    url: "https://werk.belgie.be/nl/themas/gelijkheid-en-non-discriminatie/gelijkheid-vrouwen-mannen-de-loonkloof"
+  - id: brussels-sociale-onderneming
+    categorie: guides
+    titre_fr: "Soutien aux entreprises sociales (Bruxelles Économie et Emploi)"
+    titre_en: "Support for social enterprises (Brussels Economy and Employment)"
+    titre_nl: "Steun aan sociale ondernemingen (Brussel Economie en Werkgelegenheid)"
+    url: "https://economie-werk.brussels/sociale-onderneming-erkenning"
 
   # Études et données
   - id: arcep-empreinte
     categorie: etudes
     titre_fr: "L'empreinte environnementale du numérique (Arcep)"
     titre_en: "The environmental footprint of digital technology (Arcep)"
+    titre_nl: "L'empreinte environnementale du numérique (Arcep) [De milieuvoetafdruk van digitale technologie (Arcep, Frankrijk)]"
     url: "https://www.arcep.fr/la-regulation/grands-dossiers-thematiques-transverses/lempreinte-environnementale-du-numerique.html#%3A~%3Atext%3DL%27impact%20des%20réseaux%20de%2Cempreinte%20carbone%20nationale%5B4%5D"
   - id: shift-numerique-5g-2021
     categorie: etudes
     titre_fr: "Note d'analyse : numérique et 5G (The Shift Project, mars 2021)"
     titre_en: "Analysis note: digital technology and 5G (The Shift Project, March 2021)"
+    titre_nl: "Note d'analyse : numérique et 5G (The Shift Project, mars 2021) [Analysenota: digitale technologie en 5G (The Shift Project, maart 2021)]"
     url: "https://theshiftproject.org/wp-content/uploads/2021/03/Note-danalyse_Numerique-et-5G_30-mars-2021.pdf"
   - id: iea-electricity-2024
     categorie: etudes
     titre_fr: "Electricity 2024, résumé (Agence internationale de l'énergie)"
     titre_en: "Electricity 2024, executive summary (International Energy Agency)"
+    titre_nl: "Electricity 2024, samenvatting (Internationaal Energieagentschap)"
     url: "https://www.iea.org/reports/electricity-2024/executive-summary"
   # Organisations
   - id: institut-nr
     categorie: organisations
     titre_fr: "Institut du Numérique Responsable (INR)"
     titre_en: "Institut du Numérique Responsable (INR)"
+    titre_nl: "Institut du Numérique Responsable (INR)"
     url: "https://institutnr.org/"
