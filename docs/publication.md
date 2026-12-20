@@ -8,6 +8,7 @@
 | Sources, issues, pull requests, Releases | https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2 |
 | Site de consultation | https://clausier.institutnr.org/ : hébergement OVH mutualisé de l'INR (`ovh-cluster127`), dossier `~/clausier` (Multisite créé le 19/10/2026, avec `www.clausier`) |
 | Site anglais | https://clausier.institutnr.org/en/ |
+| Site néerlandais (Belgique) | https://clausier.institutnr.org/nl/ |
 | PDF du V2, PDF anglais, archive du site | Releases GitHub, noms de fichiers fixes |
 | Classeurs Excel, français et anglais | Espace membre de l'INR uniquement (téléchargement authentifié, voir plus bas) |
 
@@ -19,6 +20,8 @@
 | Télécharger le PDF | `https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/clausier-numerique-responsable-v2.pdf` |
 | Download the PDF (English) | `https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/sustainable-it-procurement-clause-book-v2.pdf` (à partir de la Release v2.1.0) |
 | English version (site) | `https://clausier.institutnr.org/en/` |
+| PDF downloaden (Nederlands) | `https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/clausulebundel-duurzame-digitale-aankopen-v2.pdf` (à partir de la Release v2.2.0) |
+| Nederlandse versie (site) | `https://clausier.institutnr.org/nl/` |
 | Contribuer sur GitHub | `https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2` |
 
 Les adresses `releases/latest/download/…` existent dès la première Release (tag `v…`).

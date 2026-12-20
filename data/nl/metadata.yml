@@ -2,7 +2,7 @@
 # alleen de onderstaande sleutels veranderen; de configuratie (links, repository, analytics, sleutels)
 # blijft Frans.
 traduction:
-  source_sha256: '07be340c4522c03c939dc53c0e72d1ceb3040be564e4111d81da43e51ba8e06c'
+  source_sha256: '45c3d7cd55ab32c5dda5d72005965925dd0cfaaac47e5f2117ed4dcf2699ed5f'
   date: '2026-12-20'
 
 titre: "Clausulebundel duurzame digitale aankopen"
@@ -14,5 +14,5 @@ pilotage:
 licence_contenu:
   nom: "Creative Commons Naamsvermelding 4.0 Internationaal (CC BY 4.0)"
   url: "https://creativecommons.org/licenses/by/4.0/deed.nl"
-  mention: "Clausulebundel duurzame digitale aankopen, Nederlandse vertaling en aanpassing van de Clausier Numérique Responsable V2.1 © 2026 FTCC & INR, CC BY 4.0. De Franse versie is bepalend."
-  attribution: "Clausulebundel duurzame digitale aankopen, Nederlandse vertaling en aanpassing van de Clausier Numérique Responsable V2.1, Institut du Numérique Responsable (INR) en French Tech Corporate Community (FTCC), licentie CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.nl"
+  mention: "Clausulebundel duurzame digitale aankopen, Nederlandse vertaling en aanpassing van de Clausier Numérique Responsable V2.2 © 2026 FTCC & INR, CC BY 4.0. De Franse versie is bepalend."
+  attribution: "Clausulebundel duurzame digitale aankopen, Nederlandse vertaling en aanpassing van de Clausier Numérique Responsable V2.2, Institut du Numérique Responsable (INR) en French Tech Corporate Community (FTCC), licentie CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.nl"
