@@ -99,9 +99,9 @@ class TestChargeur(unittest.TestCase):
 
     def test_langue_inconnue_refusee(self):
         with self.assertRaises(ValueError):
-            clausier.load_clauses(lang="de")
+            clausier.load_clauses(lang="it")
         with self.assertRaises(ValueError):
-            clausier.load_page_lang("pages", "approche", "de")
+            clausier.load_page_lang("pages", "approche", "it")
 
     def test_ordre_et_nombre_identiques(self):
         with BacASable() as b:

@@ -69,7 +69,7 @@ def pire(*etats):
 
 def i18n_js():
     """Contenu de assets/i18n.js : messages de clausier.js pour chaque langue."""
-    msgs = {lang: clausier.load_yaml(f"i18n/{lang}.yml").get("js", {}) for lang in clausier.LANGUES}
+    msgs = {lang: clausier.load_yaml(f"i18n/{lang}.yml").get("js", {}) for lang in clausier.langues_site()}
     msgs = {lang: m for lang, m in msgs.items() if m}
     return ("/* Généré par scripts/build_site.py depuis data/i18n/ : ne pas modifier. */\n"
             "window.CLAUSIER_I18N = " + json.dumps(msgs, ensure_ascii=False, sort_keys=True) + ";\n")
@@ -81,7 +81,7 @@ class Site:
         self.lang = lang
         self.i18n = clausier.load_yaml(f"i18n/{lang}.yml")
         self.prefixe = PREFIXES[lang]
-        self.autre = next(lg for lg in clausier.LANGUES if lg != lang)   # langue de la bascule
+        self.autre = next(lg for lg in clausier.langues_site() if lg != lang)   # langue de la bascule
         # Contenu dupliqué : une page anglaise en repli français n'est pas indexée (noindex,
         # hors sitemap, sans hreflang). noindex : ses chemins ; sans_equivalent : chemins
         # dont la page de l'autre langue est noindex (rempli par build_all).
@@ -163,7 +163,7 @@ class Site:
             out += [f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">']
         if base and not rel.endswith(".html") and not self.en_francais(etat) and rel not in self.sans_equivalent:
             out += [f'<link rel="alternate" hreflang="{lg}" href="{base}{PREFIXES[lg]}{rel}">'
-                    for lg in clausier.LANGUES]
+                    for lg in clausier.langues_site()]
             out.append(f'<link rel="alternate" hreflang="x-default" href="{base}{rel}">')
         out += ['<meta property="og:type" content="website">',
                 f'<meta property="og:locale" content="{self.t("og_locale")}">',
@@ -787,7 +787,7 @@ def build_all(out):
     # Le classeur Excel n'est pas publié sur le site : il est réservé aux adhérents
     # (espace membre, liens.espace_membre_classeur dans data/metadata.yml).
     shutil.copy2(PDF_V2, dl / PDF_V2.name)
-    sites = [Site(out, lang) for lang in clausier.LANGUES]
+    sites = [Site(out, lang) for lang in clausier.langues_site()]
     fr, traductions = sites[0], sites[1:]
     for site in traductions + [fr]:   # traductions d'abord : le français apprend leurs pages noindex
         if site is fr:
