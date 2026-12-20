@@ -27,6 +27,7 @@ import markdown
 
 sys.path.insert(0, str(Path(__file__).parent))
 import clausier  # noqa: E402
+import retours  # noqa: E402
 
 ROOT = clausier.ROOT
 ASSETS = ROOT / "site/assets"
@@ -199,8 +200,9 @@ class Site:
                  "url": "https://institutnr.org/"},
                 {"@type": "Organization", "name": "French Tech Corporate Community (FTCC)"}]
 
-    def bandeau(self, rel, ra, etat):
-        """Bandeau des pages traduites : statut de la traduction, lien vers la page française."""
+    def bandeau(self, rel, ra, etat, titre=""):
+        """Bandeau des pages traduites : statut de la traduction, lien vers la page française ;
+        « travaux en cours » et lien de retour si data/langues.yml le demande."""
         if self.lang == "fr":
             return ""
         b = self.i18n["bandeau"]
@@ -211,6 +213,13 @@ class Site:
                   f'<a href="{fr}" hreflang="fr" lang="fr">{b["lien_fr"]}</a></p>']
         if etat in ("non_traduite", "perimee"):
             lignes.append(f'<p class="etat-page">{b[etat]}</p>')
+        if clausier.bandeau_travaux(self.lang):
+            m = re.fullmatch(r"clausier/clauses/([^/]+)/", rel)
+            url = (self.meta["liens"]["site"] or "/") + self.prefixe + ("" if rel == "404.html" else rel)
+            lien = retours.mailto(self.meta["contact"]["propositions"], self.lang,
+                                  m.group(1) if m else titre, url, self.i18n)
+            lignes.append('<p class="travaux">' + self.t("bandeau.travaux", lien=f'<a href="{esc(lien)}">'
+                          f'{esc(b["retour"])}</a>') + "</p>")
         return f'<div class="bandeau-trad" role="note">{"".join(lignes)}</div>\n'
 
     def date_lisible(self, iso):
@@ -280,7 +289,7 @@ class Site:
 {bascule}
 </div></header>
 <main id="contenu">
-{self.bandeau(rel, ra, etat)}{body}
+{self.bandeau(rel, ra, etat, titre)}{body}
 </main>
 <footer class="pied"><div class="pied-int">
 {pied}
@@ -426,7 +435,9 @@ class Site:
                 niv.append(f'<section class="niveau {cls} contenu">{b}</section>')
             elif champ == "note_adaptation":
                 # note de la version anglaise : explication, pas une obligation
-                adapt = f'<aside class="adaptation contenu" aria-label="{esc(titre)}">{b}</aside>'
+                relire = (f'<p class="relecture discret">{esc(self.i18n["bandeau"]["relecture"])}</p>'
+                          if c["relecture"] == "a_faire" else "")
+                adapt = f'{relire}<aside class="adaptation contenu" aria-label="{esc(titre)}">{b}</aside>'
             else:
                 hors.append(f'<section class="rubrique contenu">{b}</section>')
         texte = "".join(hors) + "\n" + (f'<div class="niveaux">{"".join(niv)}</div>' if niv else "") + "\n" + notes

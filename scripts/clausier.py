@@ -213,6 +213,8 @@ def _traduire(fr, lang):
     meta = dict(fr.meta)
     meta["titre"] = tr.meta.get("titre") or fr.meta.get("titre")
     meta["adaptation"] = bool(tr.meta.get("adaptation", False))
+    meta["adaptation_pays"] = tr.meta.get("adaptation_pays")
+    meta["relecture"] = tr.meta.get("relecture")
     meta["traduction"] = tr.meta.get("traduction")
     meta["modifications_traduites"] = tr.meta.get("modifications")
     return Clause(path, meta, tr.titre_corps, tr.rubriques, tr.notes, lang=lang,

@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import clausier  # noqa: E402
 import validate  # noqa: E402
 import build_site  # noqa: E402
+import retours  # noqa: E402
 from test_traduction import BacASable  # noqa: E402
 
 
@@ -114,6 +115,9 @@ def langue_fictive_nl():
     i18n = yaml.safe_load((clausier.DATA / "i18n/en.yml").read_text(encoding="utf-8"))
     i18n.update(lang="nl", og_locale="nl_BE", nom_langue="Nederlands")
     i18n["llms"]["renvoi"] = "Nederlandse versie: {b}nl/llms.txt"
+    i18n["bandeau"].update(travaux="Deze versie is in ontwikkeling. {lien}", retour="Laat het ons weten",
+                           relecture="Aanpassing nog niet nagelezen.")
+    i18n["retours"] = {"sujet": "[Clausier {code}] {page}", "corps": "Pagina: {url}"}
     (clausier.DATA / "i18n/nl.yml").write_text(yaml.safe_dump(i18n, allow_unicode=True), encoding="utf-8")
     ecrire_langues(site=["fr", "en", "nl"])
 
@@ -128,6 +132,11 @@ class TestSiteTroisLangues(unittest.TestCase):
             cls.bac.ecrire_en("COM-E-01", titre="The CONTRACTOR must have a CSR approach")
             cls.bac.ecrire_en("COM-E-02", titre="A second clause")
             cls.bac.ecrire_en("COM-E-01", titre="De OPDRACHTNEMER heeft een MVO-aanpak", lang="nl")
+            for ident, etat in (("COM-E-03", "a_faire"), ("COM-E-04", "relue")):
+                dest = cls.bac.ecrire_en(ident, titre="Aangepast", lang="nl",
+                                         entete_sup=f"adaptation: true\nadaptation_pays: [BE]\nrelecture: {etat}\n")
+                dest.write_text(dest.read_text(encoding="utf-8") + NOTE.format(texte="### België\n\nTekst."),
+                                encoding="utf-8")
             cls.site = cls.tmp / "site"
             build_site.build_all(cls.site)
         except Exception:   # sans tearDownClass, le bac à sable resterait actif
@@ -179,6 +188,47 @@ class TestSiteTroisLangues(unittest.TestCase):
     def test_sitemap_nl(self):
         self.assertIn("nl/clausier/clauses/COM-E-01/", self.lire("sitemap.xml"))
         self.assertNotIn("nl/clausier/clauses/COM-E-02/", self.lire("sitemap.xml"))
+
+    def test_bandeau_travaux_nl(self):
+        h = self.lire("nl/clausier/clauses/COM-E-01/index.html")
+        self.assertIn('class="travaux"', h)
+        self.assertIn('href="mailto:contact@institutnr.org?subject=%5BClausier%20NL%5D%20COM-E-01', h)
+
+    def test_pas_de_bandeau_travaux_en_fr(self):
+        for p in list((self.site / "en").rglob("*.html"))[:40] + [self.site / "index.html"]:
+            self.assertNotIn('class="travaux"', p.read_text(encoding="utf-8"), p)
+
+    def test_relecture_a_faire(self):
+        self.assertIn('class="relecture', self.lire("nl/clausier/clauses/COM-E-03/index.html"))
+        self.assertNotIn('class="relecture', self.lire("nl/clausier/clauses/COM-E-04/index.html"))
+
+
+class TestBandeauDesactive(unittest.TestCase):
+    def test_bandeau_absent_si_false(self):
+        tmp = Path(tempfile.mkdtemp(prefix="clausier-site-nl-"))
+        try:
+            with BacASable():
+                langue_fictive_nl()
+                ecrire_langues(bandeau_travaux={"nl": False})
+                build_site.build_all(tmp / "site")
+                h = (tmp / "site/nl/index.html").read_text(encoding="utf-8")
+                self.assertNotIn('class="travaux"', h)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+class TestMailto(unittest.TestCase):
+    I18N = {"retours": {"sujet": "[Clausier {code}] {page}", "corps": "Pagina: {url}"}}
+
+    def test_mailto_encode(self):
+        from urllib.parse import parse_qs, urlsplit
+        m = retours.mailto("contact@institutnr.org", "nl", "Accès & données", "https://x/nl/?a=1&b=2", self.I18N)
+        u = urlsplit(m)
+        self.assertEqual((u.scheme, u.path), ("mailto", "contact@institutnr.org"))
+        self.assertNotIn(" ", m)
+        q = parse_qs(u.query)
+        self.assertEqual(q["subject"], ["[Clausier NL] Accès & données"])
+        self.assertEqual(q["body"], ["Pagina: https://x/nl/?a=1&b=2"])
 
 
 if __name__ == "__main__":
