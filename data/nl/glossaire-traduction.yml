@@ -552,3 +552,10 @@ signalements:
   - "DEV-Q-02 : « Prestataire » (majuscule) traduit « Dienstverlener », « Client » traduit « Klant » ; niveau 1 garde l'exigence explicite du RGESN sans « of gelijkwaardig » (l'anglais ajoute « or an equivalent framework outside France ») : le français ne l'admet que dans les questions (« notamment »), la note le dit. Certification Numérique Responsable de l'INR gardée sous son nom français."
   - "INF-Q-05 : clause adaptée pour deux références : le principe d'égalité de traitement (wet van 17 juni 2016, article 4, acheteur public seulement) et EA/ESAT (article 15, maatwerkbedrijf, « of gelijkwaardig » ajouté comme le prescrit le bloc adaptations) ; « 1H », « 2H » rendus « 1 uur », « 2 uur »."
   - "INF-Q-03 : commentaire « Mises à jour, / patching » coupé en deux paragraphes dans le V2, gardé tel quel."
+  # segment logiciels (Task 8)
+  - "LOG-E-03, LOG-Q-04 : « compatibilité ascendante » / « compatibilité descendante » ambigus ; traduits littéralement « opwaartse » / « neerwaartse compatibiliteit », sans trancher, comme MAT-Q-15 et DEV-E-06."
+  - "LOG-E-04 : « taux de conformité » (mesure RGAA) gardé comme notion du RGAA, aucun seuil belge trouvé ; la clause dit « > 50 % », le RGAA classe « partiellement conforme » à au moins 50 % : traduit fidèlement ; équivalence pour les WCAG laissée au Koper (note)."
+  - "LOG-E-05, LOG-Q-03 : « Droit à la déconnexion » traduit « Recht op deconnectie » (bloc termes), sans adaptation : la clause vise des fonctions logicielles, aucun texte belge cité."
+  - "LOG-Q-01 : RGESN cité comme exemple (« ex: ») ; glose néerlandaise entre crochets, aucun « of gelijkwaardig » ajouté (le niveau 1 demande déjà « un référentiel reconnu »)."
+  - "LOG-Q-02 : glose européenne de WCAG 2.1 AA sans numéro de norme dans le corps, EN 301 549 dans la note, comme CLD-Q-14."
+  - "LOG-Q-05 : « maintenance curative / évolutive » traduit « correctief onderhoud / evolutief onderhoud » ; « iso-consommation » rendu « met gelijkblijvend verbruik »."
