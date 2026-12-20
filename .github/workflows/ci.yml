@@ -25,10 +25,16 @@ jobs:
         run: pip install -r requirements.txt
       - name: Validation des fichiers Markdown
         run: python scripts/validate.py
-      - name: Validation de la traduction anglaise
-        run: python scripts/validate.py --lang en
-      - name: État de la traduction (manquantes, périmées, adaptées)
-        run: python scripts/traduction.py etat
+      - name: Validation des traductions présentes (content/<lang>/)
+        run: |
+          for l in en nl de; do
+            if [ -d content/$l ]; then python scripts/validate.py --lang $l; fi
+          done
+      - name: État des traductions (manquantes, périmées, adaptées)
+        run: |
+          for l in en nl de; do
+            if [ -d content/$l ]; then python scripts/traduction.py --lang $l etat; fi
+          done
       - name: Intégrité face au document V2
         run: python scripts/check_integrity.py
       - name: Tests

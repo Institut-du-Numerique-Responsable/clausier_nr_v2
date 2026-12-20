@@ -196,7 +196,7 @@ class TestGardePdf(unittest.TestCase):
 
     def test_sortie_par_defaut(self):
         import build_pdf
-        self.assertEqual(build_pdf.SORTIE.name, "sustainable-it-procurement-clause-book-v2.pdf")
+        self.assertEqual(build_pdf.sortie("en").name, "sustainable-it-procurement-clause-book-v2.pdf")
 
 
 if __name__ == "__main__":
@@ -213,5 +213,8 @@ class TestRelease(unittest.TestCase):
         # une traduction périmée ne doit pas empêcher la Release française (PDF V2, site)
         etape = wf.split("build_pdf.py")[0].rsplit("- name:", 1)[1]
         self.assertIn("continue-on-error: true", etape)
-        self.assertIn("python scripts/validate.py --lang en", wf)
-        self.assertIn("python scripts/build_pdf.py --out dist/release/sustainable-it-procurement-clause-book-v2.pdf", wf)
+        # toutes les langues traduites présentes (content/<lang>/), nom fixe lu dans data/i18n/
+        self.assertIn("for l in en nl de", wf)
+        self.assertIn("python scripts/validate.py --lang $l", wf)
+        self.assertIn("build_pdf.sortie('$l').name", wf)
+        self.assertIn("python scripts/build_pdf.py --lang $l --out dist/release/", wf)

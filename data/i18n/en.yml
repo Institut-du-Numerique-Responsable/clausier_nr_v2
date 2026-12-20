@@ -30,9 +30,7 @@ mise_a_jour: "Updated on {date}"
 mois: [January, February, March, April, May, June, July, August, September, October, November, December]
 format_date: "{j} {mois} {a}"
 
-bascule:
-  libelle: "Français"
-  lang: "fr"
+nom_langue: "English"
 
 unites:
   mo: "{n} MB"
@@ -388,6 +386,7 @@ excel:
 
 # PDF (scripts/build_pdf.py, English only).
 pdf:
+  fichier: "sustainable-it-procurement-clause-book-v2.pdf"   # nom fixe (Release GitHub)
   sous_titre: "Model clauses to embed sustainable IT in IT procurement"
   version: "Version {version}. English translation and international adaptation of the Clausier Numérique Responsable."
   editeurs: "French Tech Corporate Community (FTCC)<br>Institut du Numérique Responsable (INR)"

@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/schemas/clause-en.schema.json",
-  "title": "En-tête YAML d'une clause traduite (content/en/clauses/)",
+  "$id": "https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/schemas/clause-traduction.schema.json",
+  "title": "En-tête YAML d'une clause traduite (content/<lang>/clauses/)",
   "description": "Seuls le titre et la traçabilité de la traduction : segment, section, phase, ordre et statut viennent du fichier français.",
   "type": "object",
   "additionalProperties": false,
@@ -22,6 +22,29 @@
     "adaptation": {
       "type": "boolean",
       "description": "Vrai si la clause adapte une référence propre à la France ; exige la rubrique « Adaptation note »."
+    },
+    "adaptation_pays": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "BE",
+          "LU",
+          "DE",
+          "CH"
+        ]
+      },
+      "description": "Pays couverts par la note d'adaptation (langues à adaptation nationale, voir data/langues.yml)."
+    },
+    "relecture": {
+      "type": "string",
+      "enum": [
+        "a_faire",
+        "relue"
+      ],
+      "description": "État de la relecture de l'adaptation nationale ; « relue » décidé par le chef de projet."
     },
     "traduction": {
       "type": "object",

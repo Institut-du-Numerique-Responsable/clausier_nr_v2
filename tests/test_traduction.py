@@ -40,7 +40,12 @@ class BacASable:
         return next(clausier.CONTENT.joinpath("clauses").rglob(f"{ident}.md"))
 
     def ecrire_en(self, ident, titre="An English title", empreinte_ok=True, corps=None,
-                  entete_sup=""):
+                  entete_sup="", lang="en"):
+        """Clause traduite dans content/<lang>/ ; une langue autre que l'anglais reprend les
+        rubriques anglaises (data/<lang>/colonnes.yml copié de data/en/ s'il manque)."""
+        if lang != "en" and not (clausier.DATA / lang / "colonnes.yml").exists():
+            (clausier.DATA / lang).mkdir(exist_ok=True)
+            shutil.copy2(clausier.DATA / "en/colonnes.yml", clausier.DATA / lang / "colonnes.yml")
         src = self.fr(ident)
         segment = src.parent.name
         sha = clausier.empreinte(src) if empreinte_ok else "0" * 64
@@ -52,7 +57,7 @@ class BacASable:
             corps += "".join(f"[^{n}]: Note.\n" for n in fr.notes)
             if fr.notes:
                 corps = corps.replace("Text.", "Text" + "".join(f"[^{n}]" for n in fr.notes) + ".", 1)
-        dest = clausier.CONTENT / "en/clauses" / segment / f"{ident}.md"
+        dest = clausier.CONTENT / lang / "clauses" / segment / f"{ident}.md"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(f"---\nid: {ident}\ntitre: {titre}\n{entete_sup}traduction:\n"
                         f"  source_sha256: '{sha}'\n  date: '2026-12-08'\n---\n\n# {titre}\n\n{corps}",
@@ -99,9 +104,9 @@ class TestChargeur(unittest.TestCase):
 
     def test_langue_inconnue_refusee(self):
         with self.assertRaises(ValueError):
-            clausier.load_clauses(lang="de")
+            clausier.load_clauses(lang="it")
         with self.assertRaises(ValueError):
-            clausier.load_page_lang("pages", "approche", "de")
+            clausier.load_page_lang("pages", "approche", "it")
 
     def test_ordre_et_nombre_identiques(self):
         with BacASable() as b:

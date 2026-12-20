@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 DATA = ROOT / "data"
 
-LANGUES = ("fr", "en")
+LANGUES = ("fr", "en", "nl", "de")   # langues connues ; publiées : langues_site()
 ETATS = ("fr", "traduite", "perimee", "non_traduite")
 
 FRONT_RE = re.compile(r"\A---\n(.*?)\n---\n(.*)\Z", re.S)
@@ -102,6 +102,7 @@ def _dates_git():
             courante = ligne[1:]
         elif ligne and courante:
             dates.setdefault(ligne, courante)   # git log va du plus récent au plus ancien
+    dates.pop(REGLAGES_LANGUES, None)   # réglages : ne datent pas le contenu
     return dates
 
 
@@ -148,6 +149,57 @@ def load_yaml(name, lang="fr"):
     return data
 
 
+REGLAGES_LANGUES = "data/langues.yml"
+
+
+def _langues_yml():
+    return yaml.safe_load((DATA / "langues.yml").read_text(encoding="utf-8")) or {}
+
+
+def langues_site():
+    """Langues publiées sur le site (data/langues.yml, « site »), le français en premier."""
+    site = tuple(_langues_yml().get("site") or ("fr",))
+    if site[0] != "fr":
+        raise ValueError(f"data/langues.yml : « fr » doit être la première langue du site, pas {site[0]!r}")
+    for lang in site:
+        _langue(lang)
+        if not (DATA / "i18n" / f"{lang}.yml").exists():
+            raise ValueError(f"langue {lang!r} publiée sans libellés : data/i18n/{lang}.yml manquant")
+        manquantes = cles_i18n_manquantes(lang)
+        if manquantes:
+            raise ValueError(f"data/i18n/{lang}.yml : clé(s) manquante(s) {', '.join(manquantes)}")
+    return site
+
+
+def cles_i18n_manquantes(lang):
+    """Clés i18n exigées par la chaîne multilingue et absentes de data/i18n/<lang>.yml."""
+    cles = ["nom_langue"]
+    if lang != "fr":
+        cles.append("pdf.fichier")
+    if bandeau_travaux(lang) or pays(lang):
+        cles += ["bandeau.travaux", "bandeau.retour", "bandeau.relecture", "retours.sujet", "retours.corps"]
+    i18n = yaml.safe_load((DATA / "i18n" / f"{lang}.yml").read_text(encoding="utf-8")) or {}
+
+    def present(cle):
+        v = i18n
+        for part in cle.split("."):
+            if not isinstance(v, dict) or part not in v:
+                return False
+            v = v[part]
+        return True
+    return [c for c in cles if not present(c)]
+
+
+def pays(lang):
+    """{code: titre de sous-partie} des pays de l'adaptation nationale d'une langue."""
+    return dict((_langues_yml().get("pays") or {}).get(lang) or {})
+
+
+def bandeau_travaux(lang):
+    """Vrai si les pages, le classeur et le PDF de la langue portent le bandeau « travaux »."""
+    return bool((_langues_yml().get("bandeau_travaux") or {}).get(lang, False))
+
+
 def etat_yaml(name, lang="en"):
     """État de la traduction de data/<lang>/<name> face à data/<name>."""
     path = DATA / lang / name
@@ -183,6 +235,8 @@ def _traduire(fr, lang):
     meta = dict(fr.meta)
     meta["titre"] = tr.meta.get("titre") or fr.meta.get("titre")
     meta["adaptation"] = bool(tr.meta.get("adaptation", False))
+    meta["adaptation_pays"] = tr.meta.get("adaptation_pays")
+    meta["relecture"] = tr.meta.get("relecture")
     meta["traduction"] = tr.meta.get("traduction")
     meta["modifications_traduites"] = tr.meta.get("modifications")
     return Clause(path, meta, tr.titre_corps, tr.rubriques, tr.notes, lang=lang,

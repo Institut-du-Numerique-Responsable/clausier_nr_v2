@@ -150,6 +150,9 @@ class Classeur:
         ws.title = self.f["presentation"]
         widths(ws, [110])
         r = text_block(ws, 1, p["titre"].format(titre=meta["titre"], version=meta["version"]), F_TITLE, 26)
+        if clausier.bandeau_travaux(self.lang):   # data/langues.yml : traduction en cours de relecture
+            travaux = clausier.load_yaml(f"i18n/{self.lang}.yml")["bandeau"]["travaux"]
+            r = text_block(ws, r, travaux.format(lien=meta["contact"]["propositions"]), F_BOLD, height=30)
         r = text_block(ws, r, p["coordination"].format(editeurs=p["et"].join(meta["editeurs"]), n=n), F_BOLD)
         r += 1
         r = text_block(ws, r, p["h_presentation"], F_H2)

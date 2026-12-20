@@ -21,7 +21,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 import clausier  # noqa: E402
 from validate import TYPES_PAGES, YAML_TRADUITS, couverture  # noqa: E402
 
-RAPPORT = clausier.ROOT / "docs/audit/rapport-traduction.md"
+def rapport(lang):
+    """Rapport d'une langue : rapport-traduction.md pour l'anglais, -<lang>.md sinon."""
+    suffixe = "" if lang == "en" else f"-{lang}"
+    return clausier.ROOT / f"docs/audit/rapport-traduction{suffixe}.md"
 CLE_RE = re.compile(r"^([ \t]+)(source_sha256|date):.*$")
 
 
@@ -109,7 +112,8 @@ def _maj_bloc(texte, sha, jour):
     return "\n".join(lignes) if vu_sha else None
 
 
-def ecrire_rapport(out=RAPPORT, lang="en"):
+def ecrire_rapport(out=None, lang="en"):
+    out = out or rapport(lang)
     e = etat(lang)
     def liste(xs):
         return "\n".join(f"- {x}" for x in xs) or "Aucune."
@@ -148,19 +152,20 @@ Le français a changé depuis la traduction : adapter l'anglais, puis
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="cmd", required=True)
+    parser.add_argument("--lang", default="en", choices=clausier.LANGUES[1:])
     sub.add_parser("etat", help="écrit le rapport de traduction")
     p = sub.add_parser("empreinte", help="met à jour l'empreinte d'un texte traduit")
     p.add_argument("cible", nargs="+")
     args = parser.parse_args()
     if args.cmd == "etat":
-        out = ecrire_rapport()
-        e = etat()
+        out = ecrire_rapport(lang=args.lang)
+        e = etat(args.lang)
         print(f"{e['couverture']} clauses traduites, {len(e['manquantes'])} texte(s) manquant(s), "
               f"{len(e['perimees'])} périmé(s), {len(e['adaptees'])} adaptée(s). Rapport : "
               f"{out.relative_to(clausier.ROOT)}")
         return 0
     for cible in args.cible:
-        print("empreinte mise à jour :", mettre_a_jour(cible))
+        print("empreinte mise à jour :", mettre_a_jour(cible, args.lang))
     return 0
 
 

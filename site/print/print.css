@@ -79,3 +79,8 @@ caption.discrete { height: 0; overflow: hidden; font-size: 0; line-height: 0; pa
 dl { margin: 0 0 4mm; }
 dt { font-weight: 700; margin-top: 2mm; break-after: avoid; }
 dd { margin: 0 0 1mm 0; }
+
+/* Versions en cours de relecture (data/langues.yml) : bandeau en page 2, ligne au-dessus
+   d'une note d'adaptation non relue. */
+.travaux { padding: 2mm 3mm; border-left: 1mm solid #00808a; }
+.relecture { margin: 2mm 0 0; font-style: italic; font-size: 8.5pt; }

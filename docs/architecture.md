@@ -27,7 +27,7 @@ scripts, dans les deux langues. Il ne dépend que de PyYAML.
 | `references.py` | Liste des références citées et recherche des citations |
 | `build_excel.py` | Classeurs Excel, `--lang fr` ou `en` |
 | `build_site.py` | Site statique bilingue |
-| `build_pdf.py` | PDF anglais balisé (WeasyPrint, PDF/UA-1) |
+| `build_pdf.py` | PDF balisé d'une langue traduite (WeasyPrint, PDF/UA-1), `--lang` |
 | `deploy_ovh.sh`, `indexnow.py` | Déploiement sur OVH, signalement aux moteurs IndexNow |
 | `odt_extract.py` | Lecture de l'ODT V2 pour le contrôle d'intégrité |
 

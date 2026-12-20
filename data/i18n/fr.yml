@@ -32,10 +32,8 @@ mise_a_jour: "Mis à jour le {date}"
 mois: [janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
 format_date: "{j} {mois} {a}"
 
-# Lien de bascule vers l'autre langue (en-tête de chaque page).
-bascule:
-  libelle: "English"
-  lang: "en"
+# Nom de la langue dans le sélecteur de langue des autres versions (en-tête de chaque page).
+nom_langue: "Français"
 
 # Tailles de fichier : {n} est le nombre.
 unites:

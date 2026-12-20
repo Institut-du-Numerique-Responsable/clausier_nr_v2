@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Génère le PDF anglais du clausier (dist/pdf/) à partir du Markdown, avec WeasyPrint.
 
-Anglais seulement : le PDF français reste le document V2 d'origine
+Toute langue traduite (--lang, anglais par défaut) : le PDF français reste le document V2 d'origine
 (sources/originaux/), qu'on ne régénère pas. Comme le classeur, le PDF circule hors du
 site : il n'est généré que lorsque la traduction est complète (--force pour un essai).
 
@@ -10,7 +10,7 @@ paginé par target-counter, un chapitre par segment, une table par clause). Poli
 Carlito (OFL), embarquée : site/print/polices/. PDF balisé (PDF/UA-1), langue déclarée,
 signets par chapitre.
 
-Usage : python scripts/build_pdf.py [--out chemin] [--force]
+Usage : python scripts/build_pdf.py [--lang en|nl|de] [--out chemin] [--force]
 """
 import argparse
 import html
@@ -22,12 +22,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import build_excel  # noqa: E402
 import clausier  # noqa: E402
-from build_site import PDF_V2, md  # noqa: E402
+from build_site import PDF_V2, md, prefixe  # noqa: E402
 
 ROOT = clausier.ROOT
 PRINT = ROOT / "site/print"
-SORTIE = ROOT / "dist/pdf/sustainable-it-procurement-clause-book-v2.pdf"
-LANG = "en"
 
 esc = html.escape
 
@@ -43,16 +41,22 @@ def mdc(texte):
     return md(re.sub(r"\[\^([^\]]+)\]", r"<sup>\1</sup>", texte))
 
 
+def sortie(lang):
+    """Chemin par défaut du PDF d'une langue : nom fixe lu dans data/i18n/<lang>.yml (pdf.fichier)."""
+    return ROOT / "dist/pdf" / clausier.load_yaml(f"i18n/{lang}.yml")["pdf"]["fichier"]
+
+
 class Document:
-    def __init__(self):
-        self.i18n = clausier.load_yaml(f"i18n/{LANG}.yml")
+    def __init__(self, lang="en"):
+        self.lang = lang
+        self.i18n = clausier.load_yaml(f"i18n/{self.lang}.yml")
         self.p = self.i18n["pdf"]
-        self.meta = clausier.load_yaml("metadata.yml", LANG)
-        self.segs = clausier.load_yaml("segments.yml", LANG)
-        self.clauses = clausier.published(clausier.load_clauses(lang=LANG))
-        self.champ_de = {r["titre"]: r["champ"] for lg in ("fr", LANG)
+        self.meta = clausier.load_yaml("metadata.yml", self.lang)
+        self.segs = clausier.load_yaml("segments.yml", self.lang)
+        self.clauses = clausier.published(clausier.load_clauses(lang=self.lang))
+        self.champ_de = {r["titre"]: r["champ"] for lg in ("fr", self.lang)
                          for r in clausier.load_yaml("colonnes.yml", lg)["rubriques"]}
-        self.noms = clausier.load_yaml("colonnes.yml", LANG)["champs"]
+        self.noms = clausier.load_yaml("colonnes.yml", self.lang)["champs"]
         self.toc = []       # (ancre, titre)
         self.rendues = []   # identifiants des clauses placées dans les chapitres
 
@@ -70,7 +74,7 @@ class Document:
                 f'{note}{self.bloc(etat, corps)}</section>')
 
     def page_md(self, kind, name):
-        _, body, etat = clausier.load_page_lang(kind, name, LANG)
+        _, body, etat = clausier.load_page_lang(kind, name, self.lang)
         return md(body), etat
 
     # ------------------------------------------------------------ parties
@@ -90,14 +94,22 @@ class Document:
         site = self.meta["liens"]["site"] or ""
         pdf_fr = f"{site}telechargements/{PDF_V2.name}"
         return f"""<section class="credits">
-<h2>{esc(self.p["h_credits"])}</h2>
+<h2>{esc(self.p["h_credits"])}</h2>{self.travaux()}
 <p>{esc(self.p["traduction"].format(version=self.meta["version"]))}</p>
 <p>{esc(self.p["licence"].format(licence_court=lic["court"]))} <a href="{lic["url"]}">{lic["url"]}</a></p>
 <p class="citer">{esc(self.p["citer"].format(attribution=lic["attribution"]))}</p>
-<p>{self.p["liens"].format(site=f'<a href="{site}en/">{site}en/</a>',
+<p>{self.p["liens"].format(site=f'<a href="{site}{prefixe(self.lang)}">{site}{prefixe(self.lang)}</a>',
                            pdf=f'<a href="{pdf_fr}" hreflang="fr">{pdf_fr}</a>')}</p>
 <p>{esc(self.p["contact"].format(contact=self.meta["contact"]["propositions"]))}</p>
 </section>"""
+
+    def travaux(self):
+        """Bandeau « travaux en cours » (data/langues.yml) : en tête des crédits, page 2."""
+        if not clausier.bandeau_travaux(self.lang):
+            return ""
+        c = self.meta["contact"]["propositions"]
+        lien = f'<a href="mailto:{esc(c)}">{esc(c)}</a>'
+        return f'\n<p class="travaux">{self.i18n["bandeau"]["travaux"].format(lien=lien)}</p>'
 
     def sommaire(self):
         items = "".join(f'<li><a href="#{a}">{esc(t)}</a></li>' for a, t in self.toc)
@@ -112,7 +124,9 @@ class Document:
             if champ in ("niveau_1", "niveau_2"):
                 continue
             if champ == "note_adaptation":
-                adapt = (f'<aside class="adaptation"><p class="titre-note">{esc(t)}</p>'
+                if c["relecture"] == "a_faire":   # relecture de l'adaptation nationale à faire
+                    adapt = f'<p class="relecture">{esc(self.i18n["bandeau"]["relecture"])}</p>'
+                adapt += (f'<aside class="adaptation"><p class="titre-note">{esc(t)}</p>'
                          f'{mdc(m)}</aside>')
                 continue
             lignes.append(f'<tr><th scope="row">{esc(t)}</th><td>{mdc(m)}</td></tr>')
@@ -136,7 +150,7 @@ class Document:
                 f'{niveaux}{adapt}{notes}</article>')
 
     def segment(self, s):
-        _, body, etat = clausier.load_page_lang("segments", s["slug"], LANG)
+        _, body, etat = clausier.load_page_lang("segments", s["slug"], self.lang)
         body = re.sub(r'\[([^\]]+)\]\(#_bookmark0\)', r"\1", body)
         parts = re.split(r'(<!-- clauses section="[^"]+" -->)', body)
         rendu = []
@@ -152,8 +166,8 @@ class Document:
                 f'<h1 class="chapitre segment">{esc(titre)}</h1>{"".join(rendu)}</section>')
 
     def lexique(self):
-        lex = clausier.load_yaml("lexique.yml", LANG)
-        etat = clausier.etat_yaml("lexique.yml", LANG)
+        lex = clausier.load_yaml("lexique.yml", self.lang)
+        etat = clausier.etat_yaml("lexique.yml", self.lang)
         cats = list(dict.fromkeys(t["categorie"] for t in lex["termes"]))
         out = [f"<p>{esc(lex['introduction'])}</p>"]
         for cat in cats:
@@ -184,7 +198,7 @@ class Document:
         corps.append(self.chapitre("remerciements", self.p["remerciements"], rendu, etat=etat))
         gabarit = (PRINT / "gabarit.html").read_text(encoding="utf-8")
         return gabarit.format_map({
-            "lang": LANG, "titre": esc(self.i18n["titre_site"]),
+            "lang": self.lang, "titre": esc(self.i18n["titre_site"]),
             "description": esc(self.i18n["description"]),
             "auteurs": "French Tech Corporate Community (FTCC); Institut du Numérique Responsable (INR)",
             "titre_court": esc(f'{self.i18n["titre_site"]} V{self.meta["version"]}'),
@@ -193,19 +207,19 @@ class Document:
         })
 
 
-def document(force=False):
+def document(lang="en", force=False):
     """HTML du PDF (tests et contrôle)."""
     if not force:
-        build_excel.exiger_traduction(LANG)
-    return Document().html()
+        build_excel.exiger_traduction(lang)
+    return Document(lang).html()
 
 
-def build(out=None, force=False):
-    """Écrit le PDF anglais ; renvoie son chemin. Lève build_excel.TraductionIncomplete
-    si la traduction est incomplète, sauf force."""
+def build(out=None, force=False, lang="en"):
+    """Écrit le PDF d'une langue traduite ; renvoie son chemin. Lève
+    build_excel.TraductionIncomplete si la traduction est incomplète, sauf force."""
     from weasyprint import HTML
-    out = Path(out) if out else SORTIE
-    texte = document(force)
+    out = Path(out) if out else sortie(lang)
+    texte = document(lang, force)
     out.parent.mkdir(parents=True, exist_ok=True)
     HTML(string=texte, base_url=str(PRINT) + "/").write_pdf(
         out, pdf_variant="pdf/ua-1", uncompressed_pdf=False, custom_metadata=True)
@@ -214,11 +228,12 @@ def build(out=None, force=False):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
+    ap.add_argument("--lang", default="en", choices=clausier.LANGUES[1:])
     ap.add_argument("--out", default=None)
     ap.add_argument("--force", action="store_true", help="traduction incomplète : générer quand même (essai)")
     a = ap.parse_args(argv)
     try:
-        out = build(a.out, a.force)
+        out = build(a.out, a.force, a.lang)
     except build_excel.TraductionIncomplete as e:
         sys.exit(str(e))
     print(f"PDF -> {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
