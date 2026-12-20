@@ -16,6 +16,8 @@ import clausier  # noqa: E402
 import validate  # noqa: E402
 import build_site  # noqa: E402
 import retours  # noqa: E402
+import build_excel  # noqa: E402
+import build_pdf  # noqa: E402
 from test_traduction import BacASable  # noqa: E402
 
 
@@ -229,6 +231,38 @@ class TestMailto(unittest.TestCase):
         q = parse_qs(u.query)
         self.assertEqual(q["subject"], ["[Clausier NL] Accès & données"])
         self.assertEqual(q["body"], ["Pagina: https://x/nl/?a=1&b=2"])
+
+
+class TestLivrablesNl(unittest.TestCase):
+    """Classeur et PDF d'une langue fictive nl (bac à sable), générés en mode essai (force)."""
+
+    def test_pdf_sortie_en(self):
+        self.assertEqual(build_pdf.sortie("en").name, "sustainable-it-procurement-clause-book-v2.pdf")
+
+    def test_pdf_nl_bandeau(self):
+        with BacASable() as bac:
+            langue_fictive_nl()
+            bac.ecrire_en("COM-E-01", titre="Een titel", lang="nl")
+            h = build_pdf.document("nl", force=True)
+        self.assertIn('lang="nl"', h)
+        self.assertIn("Deze versie is in ontwikkeling.", h)
+        self.assertIn('href="mailto:contact@institutnr.org"', h)
+
+    def test_pdf_en_sans_bandeau(self):
+        self.assertNotIn('class="travaux"', build_pdf.document("en", force=True))
+
+    def test_excel_nl_bandeau(self):
+        from openpyxl import load_workbook
+        tmp = Path(tempfile.mkdtemp(prefix="clausier-xlsx-nl-"))
+        try:
+            with BacASable() as bac:
+                langue_fictive_nl()
+                bac.ecrire_en("COM-E-01", titre="Een titel", lang="nl")
+                build_excel.build(tmp / "nl.xlsx", lang="nl", force=True)
+            ws = load_workbook(tmp / "nl.xlsx").worksheets[0]
+            self.assertEqual(ws["A2"].value, "Deze versie is in ontwikkeling. contact@institutnr.org")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
 
 
 if __name__ == "__main__":

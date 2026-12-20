@@ -196,7 +196,7 @@ class TestGardePdf(unittest.TestCase):
 
     def test_sortie_par_defaut(self):
         import build_pdf
-        self.assertEqual(build_pdf.SORTIE.name, "sustainable-it-procurement-clause-book-v2.pdf")
+        self.assertEqual(build_pdf.sortie("en").name, "sustainable-it-procurement-clause-book-v2.pdf")
 
 
 if __name__ == "__main__":

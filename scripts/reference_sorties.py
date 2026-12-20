@@ -27,8 +27,7 @@ def capturer(dossier, sans_dates=False):
     build_site.build_all(dossier / "site")
     build_excel.build(dossier / "fr.xlsx")
     build_excel.build(dossier / "en.xlsx", lang="en", force=True)
-    html = build_pdf.document(force=True) if "lang" not in build_pdf.document.__code__.co_varnames \
-        else build_pdf.document("en", force=True)
+    html = build_pdf.document("en", force=True)
     (dossier / "pdf-en.html").write_text(html, encoding="utf-8")
     return dossier
 
