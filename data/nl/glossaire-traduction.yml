@@ -74,8 +74,8 @@ termes:
   - {fr: "situation de handicap / personnes handicapées", nl: "personen met een beperking"}
   - {fr: "PMR (personnes à mobilité réduite)", nl: "personen met beperkte mobiliteit"}
   - {fr: "RGPD", nl: "AVG (Algemene Verordening Gegevensbescherming)"}
-  - {fr: "CS3D / devoir de vigilance", nl: "CSDDD (richtlijn inzake passende zorgvuldigheid van ondernemingen op het gebied van duurzaamheid) / zorgvuldigheidsplicht",
-     note: "Sigle officiel : CSDDD. « plan de vigilance » : zorgvuldigheidsplan. Intitulé néerlandais de la directive (UE) 2024/1760 à vérifier sur EUR-Lex avant usage."}
+  - {fr: "CS3D / devoir de vigilance", nl: "CSDDD (richtlijn inzake passende zorgvuldigheid in het bedrijfsleven op het gebied van duurzaamheid) / zorgvuldigheidsplicht",
+     note: "Sigle officiel : CSDDD. « plan de vigilance » : zorgvuldigheidsplan. Intitulé néerlandais de la directive (UE) 2024/1760 aligné sur l'entrée « Devoir de vigilance » du bloc adaptations (vérifié le 2026-12-20)."}
   - {fr: "EEE (Espace économique européen)", nl: "EER (Europese Economische Ruimte)"}
 
 # Références propres à la France : équivalent belge, sources officielles, date de vérification.
@@ -93,14 +93,17 @@ adaptations:
       WCAG 2.1 niveau AA, zoals opgenomen in de Europese norm EN 301 549. Voor
       overheidsinstanties: wet van 19 juli 2018 inzake toegankelijkheid van de websites en
       mobiele applicaties van overheidsinstanties (federaal), Bestuursdecreet van
-      7 december 2018, artikelen II.16 en II.17 (Vlaanderen), en ordonnantie van 4 oktober 2018
-      inzake de toegankelijkheid van de websites en mobiele applicaties van de gewestelijke
-      overheidsinstanties en de gemeenten (Brussel), die richtlijn (EU) 2016/2102 omzetten.
+      7 december 2018, artikelen II.16 en II.17 (Vlaanderen), en Brussels Wetboek inzake de
+      gelijkheid, de non-discriminatie en de bevordering van diversiteit (gezamenlijk decreet
+      en ordonnantie van 4 april 2024), deel 3, titel 5, artikelen 152 tot 157 (Brussel), die
+      richtlijn (EU) 2016/2102 omzetten.
       Voor producten en diensten: richtlijn (EU) 2019/882 (European Accessibility Act).
     niveau: [eu, federal, vlaanderen, brussel]
     sources:
       - "https://www.ejustice.just.fgov.be/eli/wet/2018/07/19/2018040577/justel"
       - "https://www.ejustice.just.fgov.be/eli/decreet/2018/12/07/2018032457/justel"
+      - "https://www.ejustice.just.fgov.be/eli/decreet/2024/04/04/2024003443/justel"
+      - "https://www.ejustice.just.fgov.be/eli/decreet/2024/05/23/2024006341/justel"
       - "https://www.ejustice.just.fgov.be/eli/ordonnantie/2018/10/04/2018031954/justel"
       - "https://www.vlaanderen.be/inter/overheden-en-professionelen/werken-aan-digitale-toegankelijkheid/eu-richtlijn-2019-882-voor-b2c-eaa"
       - "https://eur-lex.europa.eu/eli/dir/2016/2102/oj"
@@ -110,7 +113,20 @@ adaptations:
     sans_equivalent: false
     note: >-
       Les trois textes belges visent les organismes du secteur public, selon leur niveau de
-      pouvoir. L'article II.16 du Bestuursdecreet renvoie à la norme imposée en application de
+      pouvoir. Bruxelles : l'ordonnance du 4 octobre 2018 est abrogée (article 203 du Code
+      bruxellois ; Justel : « [Opgeheven] », en vigueur le 24 janvier 2025). Le Code est un
+      texte conjoint de la Région, de la Cocom et de la Cocof, adopté par chaque assemblée :
+      version du Parlement bruxellois du 4 avril 2024 (MB 16 avril 2024, Justel : en vigueur
+      le 16 octobre 2024) et version de la Cocof du 23 mai 2024 (MB 24 juillet 2024) ;
+      article 202 : entrée en vigueur six mois après la publication. Les deux dates
+      d'abrogation (16 octobre 2024 ou 24 janvier 2025 selon la version) restent à trancher
+      par le juriste ; le texte néerlandais ne cite pas de date. Les institutions de la Cocof
+      et de la Cocom ont leurs propres règles d'organisation, mais pour leurs sites et
+      applications le Code les couvre (article 5, 29°, « Brusselse instanties ») ; la
+      Commission communautaire flamande (VGC) n'en fait pas partie : ses règles ne sont pas
+      vérifiées ici. Article 156 du Code : toegankelijkheidsverklaring selon le modèle de la
+      Commission européenne. Ne plus citer l'ordonnance de 2018, encore mentionnée par des
+      déclarations d'accessibilité de be.brussels. L'article II.16 du Bestuursdecreet renvoie à la norme imposée en application de
       la directive 2016/2102 et exige une toegankelijkheidsverklaring publiée sur le site ;
       l'article II.17 liste les exceptions. Le titre de la loi fédérale s'allonge, à compter du
       11 octobre 2026, de « [en de beschikbaarheid van overheidsinstanties via niet-digitale
@@ -302,6 +318,7 @@ adaptations:
     sources:
       - "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/combatting-discrimination/tackling-discrimination/diversity-and-inclusion-initiatives/diversity-charters-eu-country_en"
       - "https://www.actiris.brussels/nl/werkgevers/diversiteitslabel/"
+      - "https://www.ejustice.just.fgov.be/eli/decreet/2024/04/04/2024003443/justel"
       - "https://www.iso.org/standard/71164.html"
     verifie: "2026-12-20"
     sans_equivalent: false
@@ -309,7 +326,9 @@ adaptations:
       BELDC : charte nationale membre de la plateforme européenne des chartes de la diversité,
       créée en 2024, lancée le 6 juin 2025, coordonnée par une ASBL (Platform systemisch
       diversiteitsbeleid) : initiative privée, pas un texte public. Le label bruxellois suit un
-      plan de diversité (global ou thématique) ; pas d'équivalent flamand ou fédéral trouvé.
+      plan de diversité (global ou thématique) ; base légale depuis 2024 : Code bruxellois du
+      4 avril 2024, titre 7, article 163 (label accordé par le gouvernement régional). Pas
+      d'équivalent flamand ou fédéral trouvé.
       ISO 30415:2021 reste la référence internationale, sans être un label.
 
   - reference_fr: "Index de l'égalité professionnelle femmes-hommes (seuil 75/100)"
