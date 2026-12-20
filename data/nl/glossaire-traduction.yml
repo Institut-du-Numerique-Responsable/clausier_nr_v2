@@ -27,6 +27,7 @@ termes:
   - {fr: "RSE", nl: "MVO (maatschappelijk verantwoord ondernemen)"}
   - {fr: "marché (public)", nl: "(overheids)opdracht"}
   - {fr: "livrable", nl: "op te leveren resultaat"}
+  - {fr: "fait foi", nl: "is bepalend", note: "La version française fait foi : De Franse versie is bepalend."}
   # vocabulaire du clausier
   - {fr: "Clausier Numérique Responsable", nl: "Clausulebundel duurzame digitale aankopen",
      note: "Titre provisoire, à faire valider par le chef de projet avant la publication."}

@@ -16,11 +16,11 @@ De clausulebundel is bestemd voor kopers en voorschrijvers van digitale aankopen
 
 ## Hoe gebruik ik een clausule in een offerteaanvraag?
 
-Zoek de clausules die nuttig zijn voor uw aankoop in de [catalogus](../clausier/), selecteer ze en exporteer uw selectie vervolgens naar Markdown, CSV, tekst of pdf. Plak daarna elke clausule in uw aanbestedingsprocedure, uw RFI, uw RFP, uw bestek of uw contract. U kunt ze ongewijzigd overnemen of aan uw perimeter aanpassen. De [gebruiksaanwijzing](../mode-emploi/) beschrijft elke stap.
+Zoek de clausules die nuttig zijn voor uw aankoop in de [catalogus](../clausier/), selecteer ze en exporteer uw selectie vervolgens naar Markdown, CSV, tekst of pdf. Plak daarna elke clausule in uw aanbestedingsprocedure, uw RFI, uw RFP, uw bestek of uw contract. U kunt ze ongewijzigd overnemen of aan uw toepassingsgebied aanpassen. De [gebruiksaanwijzing](../mode-emploi/) beschrijft elke stap.
 
 ## Wat is het verschil tussen een vragenlijst en een vereiste?
 
-Een vragenlijst (RFI/RFP) dient om de inschrijvers te beoordelen vóór de gunning van de opdracht: u stelt hun vragen en vergelijkt hun antwoorden. Een vereiste (CCAP & CCTP) maakt deel uit van de contractuele documenten: de opdrachtnemer moet ze naleven gedurende de hele looptijd van de opdracht en de voorziene op te leveren resultaten leveren.
+Een vragenlijst (RFI/RFP) dient om de inschrijvers te beoordelen vóór de gunning van de opdracht: u stelt hun vragen en vergelijkt hun antwoorden. Een vereiste (CCAP & CCTP) maakt deel uit van de contractuele documenten: de opdrachtnemer moet ze naleven gedurende de hele looptijd van de opdracht en de voorziene resultaten opleveren.
 
 ## Wat betekenen de niveaus Must have en Nice to have?
 

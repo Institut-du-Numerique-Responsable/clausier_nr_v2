@@ -28,7 +28,7 @@ Deze meting valt onder de verwerkingen die zijn vrijgesteld van voorafgaande toe
 
 ## Inhoud van derden
 
-De website laadt geen lettertypen, video's, kaarten of scripts van een dienst van derden. Alleen het script voor de publieksmeting komt van een ander domein, de Matomo-server van het INR (`analytic.institutnr.org`). De links naar andere websites (institutnr.org, GitHub, Creative Commons…) geven geen enkele gegevens door zolang u ze niet opent.
+De website laadt geen lettertypen, video's, kaarten of scripts van een dienst van derden. Alleen het script voor de publieksmeting komt van een ander domein, de Matomo-server van het INR (`analytic.institutnr.org`). De links naar andere websites (institutnr.org, GitHub, Creative Commons…) geven geen gegevens door zolang u ze niet opent.
 
 ## Contact
 

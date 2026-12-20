@@ -16,8 +16,8 @@ Deze Nederlandse versie vertaalt de Franse tekst, die bepalend is, en past ze aa
 
 ## Een clausulebundel samenstellen voor een offerteaanvraag
 
-1. Open de [catalogus](../clausier/). Filter op segment, op deel of op woord.
-2. Klik op "Selecteren" bij elke nuttige clausule. De selectie blijft in uw browser: geen account, geen enkele gegevens verstuurd.
+1. Open de [catalogus](../clausier/). Filter op segment, op fase of op woord.
+2. Klik op "Selecteren" bij elke nuttige clausule. De selectie blijft in uw browser: geen account, geen gegevens verstuurd.
 3. Open [Mijn selectie](../selection/). Exporteer naar Markdown, naar CSV (leesbaar in Excel of LibreOffice) of naar tekst, of druk af als pdf.
 
 ## Het Excel-werkboek
