@@ -46,12 +46,18 @@ termes:
   - {fr: "prestataire", nl: "dienstverlener"}
   - {fr: "fournisseur", nl: "leverancier"}
   - {fr: "sous-traitant", nl: "onderaannemer"}
+  - {fr: "Client", nl: "Klant",
+     note: "Acheteur nommé « Client » dans CLD-Q-12, CLD-Q-13 et DEV-Q-02 : majuscule gardée comme le français ; « Koper » reste réservé à « Acheteur »."}
   # domaine
   - {fr: "sobriété numérique", nl: "digitale soberheid"}
   - {fr: "écoconception", nl: "ecodesign"}
   - {fr: "réemploi", nl: "hergebruik"}
   - {fr: "reconditionnement / reconditionné", nl: "opknapbeurt (refurbishment) / gerefurbisht"}
   - {fr: "obsolescence programmée", nl: "geplande veroudering"}
+  - {fr: "Charte écogestes", nl: "Charter milieubewust gedrag",
+     note: "Page d'information sur les gestes écoresponsables (CLD-Q-13) ; « écogestes » seul : milieubewust gedrag."}
+  - {fr: "droit à la déconnexion", nl: "recht op deconnectie",
+     note: "Notion du droit du travail français, employée ici au sens fonctionnel (LOG-E-05, LOG-Q-03 : mise en veille des notifications) ; traduite sans adaptation, aucun texte belge cité."}
   - {fr: "fin de vie", nl: "einde van de levensduur"}
   - {fr: "durée de vie", nl: "levensduur"}
   - {fr: "datacenter / centre de données", nl: "datacenter"}
@@ -67,7 +73,8 @@ termes:
   - {fr: "IA Act / AI Act", nl: "AI-verordening (AI Act)"}
   - {fr: "modèles fondationnels", nl: "fundamentele modellen"}
   - {fr: "chabot (sic, V2)", nl: "chatbot"}
-  - {fr: "bilan carbone", nl: "koolstofvoetafdruk (broeikasgasinventaris)"}
+  - {fr: "bilan carbone", nl: "koolstofvoetafdruk (broeikasgasinventaris)",
+     note: "« koolstofbalans » quand « bilan carbone » a le sens commun, sans méthode française (CLD-Q-03, CLD-Q-13), comme le prescrit la note de l'entrée « Méthode ADEME » du bloc adaptations."}
   - {fr: "ACV (analyse de cycle de vie)", nl: "LCA (levenscyclusanalyse)"}
   - {fr: "GES (gaz à effet de serre)", nl: "BKG (broeikasgassen)"}
   - {fr: "DEEE / D3E", nl: "AEEA (afval van elektrische en elektronische apparatuur)"}
@@ -534,3 +541,14 @@ signalements:
   - "CLD-Q-13 et CLD-Q-03 : « bilan carbone » au sens commun traduit « koolstofbalans », sans adaptation (adaptations, entrée « Méthode ADEME ») ; « Charte écogestes » traduite « Charter milieubewust gedrag »."
   - "CLD-Q-14 : ordre du français gardé (RGAA pour une entreprise basée en France, puis WCAG) ; glose européenne de WCAG sans numéro de norme dans le corps (« de geharmoniseerde Europese norm voor de toegankelijkheid van ICT-producten en -diensten, zie de aanpassingsnota »), EN 301 549 dans la note ; « obligations de déclaration légale » traduit selon le sens évident « wettelijke verplichtingen inzake de toegankelijkheidsverklaring », comme l'anglais. L'ordonnance bruxelloise du 4 octobre 2018, abrogée, n'est pas citée."
   - "CLD-Q-15 : coquille « une guide » sans effet en néerlandais ; point-virgule final du V2 gardé."
+  # segment prestations (Task 8)
+  - "DEV-E-01 : niveau 1 « Réception validée : Avant la mise en production A chaque évolution… » gardé en une seule ligne, sans ponctuation ajoutée ; livrables sans point entre « (front, back, qualité de code) » et « Fourniture », gardés tels quels."
+  - "DEV-E-02 : coquille du titre « comptabilité » traduite selon le sens évident « compatibiliteit » ; « Rapport manuel ou automatisé Test navigateur » gardé dans sa construction."
+  - "DEV-E-01, DEV-E-02, DEV-E-05, DEV-E-06 : « TITULAIRE », « SERVICE », « SOLUTION », « ENTREPRISE » en capitales traduits en capitales (OPDRACHTNEMER, DIENST, OPLOSSING, ONDERNEMING), comme le français."
+  - "DEV-E-03 : coquille « Attestation de d'éligibilité » traduite selon le sens (« Attest van in aanmerking komen »). IAE/SIAE glosé « Franse inschakeling via economische activiteit; in België: in Brussel een erkende sociale inschakelingsonderneming, in Vlaanderen een maatwerkbedrijf, of gelijkwaardig », STPA/EA/ESAT glosé « Franse sector van aangepaste bedrijven en Franse instellingen voor beschutte arbeid (ESAT); in België: een sociale werkplaats of, in Vlaanderen, een maatwerkbedrijf, of gelijkwaardig » ; « of gelijkwaardig » ajouté comme le prescrit le bloc adaptations (article 15, alinéa 3, de la wet van 17 juni 2016), la note le dit. Dans les livrables et le niveau 1, les sigles renvoient aux opmerkingen ; les certificats d'appartenance aux réseaux SIAE/STPA restent des pièces françaises, la note le dit, sans pièce belge inventée."
+  - "DEV-E-04 : niveau 1 « formation obligatoire sur le RGAA … référentiel national français » gardé sans alternative WCAG (l'anglais en ajoute une) : la note le dit et laisse au Koper l'appréciation d'une formation WCAG / EN 301 549. Glose européenne de WCAG sans numéro de norme dans le corps, comme CLD-Q-14."
+  - "DEV-E-05 : taux de conformité de 50 % gardé comme notion du RGAA (aucun seuil belge trouvé) ; RGAA 4.1 du français gardé, version courante 4.1.2 dite dans la note ; « l'ENTREPRISE » traduit « de ONDERNEMING »."
+  - "DEV-Q-01 : coquilles « es basée », « attestions » traduites selon le sens ; niveau 1 gardé dans sa construction ; niveau 2 « Formation attestation de suivi de formation » rendu « Opleiding: attest van deelname aan een opleiding » (deux-points ajoutés, comme l'anglais)."
+  - "DEV-Q-02 : « Prestataire » (majuscule) traduit « Dienstverlener », « Client » traduit « Klant » ; niveau 1 garde l'exigence explicite du RGESN sans « of gelijkwaardig » (l'anglais ajoute « or an equivalent framework outside France ») : le français ne l'admet que dans les questions (« notamment »), la note le dit. Certification Numérique Responsable de l'INR gardée sous son nom français."
+  - "INF-Q-05 : clause adaptée pour deux références : le principe d'égalité de traitement (wet van 17 juni 2016, article 4, acheteur public seulement) et EA/ESAT (article 15, maatwerkbedrijf, « of gelijkwaardig » ajouté comme le prescrit le bloc adaptations) ; « 1H », « 2H » rendus « 1 uur », « 2 uur »."
+  - "INF-Q-03 : commentaire « Mises à jour, / patching » coupé en deux paragraphes dans le V2, gardé tel quel."
