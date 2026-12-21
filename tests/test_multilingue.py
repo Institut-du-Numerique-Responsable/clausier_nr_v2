@@ -193,6 +193,19 @@ class TestSiteTroisLangues(unittest.TestCase):
         h_nl = self.lire("nl/clausier/clauses/COM-E-01/index.html")
         self.assertEqual(re.findall(r'class="bascule"[^>]*>([^<]+)<', h_nl), ["Français", "English"])
 
+    def test_selecteur_ordre_fixe(self):
+        """Le sélecteur garde le même ordre sur toutes les pages : la langue courante reste
+        à sa place, sans lien, au lieu de disparaître et de décaler les autres."""
+        motif = r'<(a|span) class="bascule[^"]*"[^>]*lang="(\w+)"[^>]*>([^<]+)</\1>'
+        for rel, courante in [("clausier/clauses/COM-E-01/index.html", "fr"),
+                              ("en/clausier/clauses/COM-E-01/index.html", "en"),
+                              ("nl/clausier/clauses/COM-E-01/index.html", "nl")]:
+            elems = re.findall(motif, self.lire(rel))
+            self.assertEqual([lg for _, lg, _ in elems], ["fr", "en", "nl"], rel)
+            self.assertEqual([lg for tag, lg, _ in elems if tag == "span"], [courante], rel)
+        self.assertIn('<span class="bascule courante" aria-current="true" lang="nl">Nederlands</span>',
+                      self.lire("nl/clausier/clauses/COM-E-01/index.html"))
+
     def test_hreflang_trois_langues(self):
         h = self.lire("clausier/clauses/COM-E-01/index.html")
         self.assertEqual(re.findall(r'hreflang="([\w-]+)" href=', h), ["fr", "en", "nl", "x-default"])

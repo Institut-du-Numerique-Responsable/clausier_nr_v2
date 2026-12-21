@@ -276,7 +276,9 @@ class TestPasDeDoublon(unittest.TestCase):
     def test_francais_sans_marque_de_repli(self):
         for p in pages_html(SITE, sans_en=True):
             h = lire(p)
-            self.assertNotIn(' lang="fr">', h.replace('<html lang="fr">', ""), p)
+            # hors <html> et la langue courante du sélecteur, aucun lang="fr" : pas de repli
+            h_sans = h.replace('<html lang="fr">', "").replace('aria-current="true" lang="fr">', "")
+            self.assertNotIn(' lang="fr">', h_sans, p)
             self.assertNotIn("bandeau-trad", h, p)
             self.assertNotIn("noindex", h, p)
 

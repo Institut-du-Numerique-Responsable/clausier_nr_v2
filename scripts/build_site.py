@@ -89,7 +89,7 @@ class Site:
         self.langues = clausier.langues_site()   # lu une fois : relu à chaque page, il coûte
         self.travaux = clausier.bandeau_travaux(lang)
         self.autres = [lg for lg in self.langues if lg != lang]   # langues du sélecteur
-        self.noms_langues = {lg: clausier.load_yaml(f"i18n/{lg}.yml")["nom_langue"] for lg in self.autres}
+        self.noms_langues = {lg: clausier.load_yaml(f"i18n/{lg}.yml")["nom_langue"] for lg in self.langues}
         # Contenu dupliqué : une page traduite en repli français n'est pas indexée (noindex,
         # hors sitemap, sans hreflang). noindex : ses chemins ; noindex_autres : chemins noindex
         # des autres langues, exclus des hreflang (rempli par build_all).
@@ -266,9 +266,13 @@ class Site:
                       licence_court=lic["court"], r=r, contact=self.meta["contact"]["propositions"],
                       liens=lien_depot)
         sep = self.t("separateur_titre")
+        # ordre fixe : la langue courante garde sa place, sans lien, pour que le menu ne bouge pas
+        autres_urls = self.urls(rel, ra)[1]
         bascule = '<p class="langue">' + " · ".join(
-            f'<a class="bascule" href="{url}" hreflang="{lg}" lang="{lg}">{self.noms_langues[lg]}</a>'
-            for lg, url in self.urls(rel, ra)[1].items()) + "</p>"
+            f'<span class="bascule courante" aria-current="true" lang="{lg}">{self.noms_langues[lg]}</span>'
+            if lg == self.lang else
+            f'<a class="bascule" href="{autres_urls[lg]}" hreflang="{lg}" lang="{lg}">{self.noms_langues[lg]}</a>'
+            for lg in self.langues) + "</p>"
         page = f"""<!doctype html>
 <html lang="{self.t("lang")}">
 <head>
