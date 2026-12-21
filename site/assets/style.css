@@ -39,7 +39,8 @@ a:hover { color: var(--sarcelle); }
 .nav a[aria-current="page"] { border-bottom: 3px solid var(--sarcelle); }
 .compteur { display: inline-block; min-width: 1.5em; padding: 0 .4em; border-radius: 1em; background: var(--sarcelle); color: #fff; font-size: .8rem; text-align: center; font-variant-numeric: tabular-nums; }
 .langue { margin: 0; }
-.langue a { font-size: .9rem; font-weight: 600; text-decoration: none; padding: .15rem .6rem; border: 1px solid var(--filet); border-radius: 1em; }
+.langue .bascule { font-size: .9rem; font-weight: 600; text-decoration: none; padding: .15rem .6rem; border: 1px solid var(--filet); border-radius: 1em; }
+.langue .courante { background: var(--sarcelle); border-color: var(--sarcelle); color: #fff; }
 .langue a:hover { border-color: var(--sarcelle); }
 .pied { margin-top: 4rem; background: var(--bleu); color: #fff; }
 .pied-int { max-width: 75rem; margin: 0 auto; padding: 2rem 1rem; display: grid; gap: 1rem 3rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); font-size: .9rem; }
