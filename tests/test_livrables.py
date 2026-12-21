@@ -272,6 +272,13 @@ class TestSite(unittest.TestCase):
         htaccess = (ROOT / "site/htaccess").read_text(encoding="utf-8")
         self.assertIn("script-src 'self' https://analytic.institutnr.org:8443", htaccess)
 
+    def test_pages_html_revalidees_a_chaque_visite(self):
+        """Les pages HTML ne portent pas de version : un cache d'une heure montrait l'ancien
+        menu après un déploiement. Le navigateur revalide chaque page (304 si inchangée)."""
+        htaccess = (ROOT / "site/htaccess").read_text(encoding="utf-8")
+        self.assertIn('ExpiresByType text/html "access plus 0 seconds"', htaccess)
+        self.assertNotIn('ExpiresByType text/html "access plus 1 hour"', htaccess)
+
     def test_pages_legales(self):
         pied = (self.site / "index.html").read_text(encoding="utf-8")
         for page in ("mentions-legales", "accessibilite", "cookies"):
