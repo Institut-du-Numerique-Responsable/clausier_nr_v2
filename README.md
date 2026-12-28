@@ -5,6 +5,8 @@
   </picture>
 </p>
 
+🇬🇧 [English version](README.en.md)
+
 # Clausier Numérique Responsable
 
 Vous achetez du matériel, du cloud, du logiciel, des prestations ou de l'IA ? Le clausier
