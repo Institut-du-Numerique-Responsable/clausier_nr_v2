@@ -216,7 +216,8 @@ pages:
     <p><b>Damien Vouzellaud</b> (EDF-groep) ontwierp het Word-formaat van de clausulebundel voor de
     opdrachtgevers binnen EDF en deelde het met het INR. Het Word-document voor de leden volgt dezelfde
     aanpak: één tabel per clausule, een indeling per thema en per fase, een in te vullen prioriteit.
-    Het INR dankt Damien voor deze bijdrage.</p>
+    Het INR dankt Damien Vouzellaud en <b>Richard Bury</b>, directeur van het programma Duurzame
+    digitale technologie van de EDF-groep, voor deze bijdrage.</p>
     <h2>Nederlandse versie</h2>
     <p>Deze Nederlandse versie is een vertaling en een aanpassing aan het Belgische recht van versie 2.2
     van de Clausier Numérique Responsable. Waar een clausule verwijst naar Frans recht of een Franse norm,
@@ -447,6 +448,6 @@ word:
   lexique: "Woordenlijst van de clausulebundel:"
   h_sommaire: "Inhoudsopgave"
   h_credits: "Dankwoord en licentie"
-  vouzellaud: "Damien Vouzellaud (EDF-groep) ontwierp het Word-formaat van de clausulebundel voor de opdrachtgevers binnen EDF en deelde het met het INR. Dit document volgt dezelfde aanpak: één tabel per clausule, een indeling per thema en per fase, een in te vullen prioriteit. Het INR dankt Damien voor deze bijdrage."
+  vouzellaud: "Damien Vouzellaud (EDF-groep) ontwierp het Word-formaat van de clausulebundel voor de opdrachtgevers binnen EDF en deelde het met het INR. Dit document volgt dezelfde aanpak: één tabel per clausule, een indeling per thema en per fase, een in te vullen prioriteit. Het INR dankt Damien Vouzellaud en Richard Bury, directeur van het programma Duurzame digitale technologie van de EDF-groep, voor deze bijdrage."
   pied: "{titre} V{version}, {licence}, pagina"
   description: "Gegenereerd uit de Markdown-repository van de clausulebundel. Formaat voorgesteld door Damien Vouzellaud (EDF-groep)."

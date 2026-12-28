@@ -202,7 +202,8 @@ pages:
     <p><b>Damien Vouzellaud</b> (EDF Group) designed the Word format of the clause book for EDF
     specifiers and shared it with the INR. The members' Word document follows the same approach: one
     table per clause, clauses grouped by topic and phase, a priority to fill in. The INR thanks Damien
-    for this contribution.</p>
+    Vouzellaud and <b>Richard Bury</b>, Director of the Sustainable IT programme at EDF Group, for this
+    contribution.</p>
     <h2>English version</h2>
     <p>This English version is a translation and international adaptation of version 2.2 of the
     Clausier Numérique Responsable. Where a clause refers to French law or a French standard, an
@@ -432,6 +433,6 @@ word:
   lexique: "Glossary of the clause book:"
   h_sommaire: "Contents"
   h_credits: "Credits and licence"
-  vouzellaud: "Damien Vouzellaud (EDF Group) designed the Word format of the clause book for EDF specifiers and shared it with the INR. This document follows the same approach: one table per clause, clauses grouped by topic and phase, a priority to fill in. The INR thanks Damien for this contribution."
+  vouzellaud: "Damien Vouzellaud (EDF Group) designed the Word format of the clause book for EDF specifiers and shared it with the INR. This document follows the same approach: one table per clause, clauses grouped by topic and phase, a priority to fill in. The INR thanks Damien Vouzellaud and Richard Bury, Director of the Sustainable IT programme at EDF Group, for this contribution."
   pied: "{titre} V{version}, {licence}, page"
   description: "Generated from the Markdown repository of the clause book. Format proposed by Damien Vouzellaud (EDF Group)."

@@ -172,8 +172,8 @@ un signalement. Les modifications sont validées par les mainteneurs désignés 
 **Paul Saulnier** — Contribution initiale à la structuration et à la préparation du classeur
 Excel du Clausier Numérique Responsable V2. 
 
-**Damien Vouzellaud** (Groupe EDF) : conception du format Word du clausier. Merci à Damien de
-l'avoir partagé avec l'INR. Liste complète : [CONTRIBUTORS.md](CONTRIBUTORS.md).
+**Damien Vouzellaud** (Groupe EDF) : conception du format Word du clausier. Merci à Damien et
+à **Richard Bury** (Groupe EDF) pour cette contribution. Liste complète : [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ## Licence
 

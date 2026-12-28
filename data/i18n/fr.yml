@@ -196,8 +196,9 @@ pages:
     <h2>Document Word</h2>
     <p><b>Damien Vouzellaud</b> (Groupe EDF) a conçu le format Word du clausier pour les prescripteurs
     d'EDF et l'a partagé avec l'INR. Le document Word des adhérents reprend son principe : un tableau
-    par clause, un classement par thématique et par phase, une criticité à renseigner. L'INR le
-    remercie pour cette contribution.</p>
+    par clause, un classement par thématique et par phase, une criticité à renseigner. L'INR
+    remercie Damien Vouzellaud et <b>Richard Bury</b>, Directeur du programme Numérique Responsable du
+    Groupe EDF, pour cette contribution.</p>
     <h2 id="reutiliser">Réutiliser le clausier</h2>
     <p>{mention}</p>
     <p>Vous pouvez copier, adapter, modifier et diffuser les clauses, y compris dans un cadre
@@ -400,6 +401,6 @@ word:
   lexique: "Lexique du clausier :"
   h_sommaire: "Sommaire"
   h_credits: "Crédits et licence"
-  vouzellaud: "Damien Vouzellaud (Groupe EDF) a conçu le format Word du clausier pour les prescripteurs d’EDF et l’a partagé avec l’INR. Ce document reprend son principe : un tableau par clause, un classement par thématique et par phase, une criticité à renseigner. L’INR le remercie pour cette contribution."
+  vouzellaud: "Damien Vouzellaud (Groupe EDF) a conçu le format Word du clausier pour les prescripteurs d’EDF et l’a partagé avec l’INR. Ce document reprend son principe : un tableau par clause, un classement par thématique et par phase, une criticité à renseigner. L’INR remercie Damien Vouzellaud et Richard Bury, Directeur du programme Numérique Responsable du Groupe EDF, pour cette contribution."
   pied: "{titre} V{version}, {licence}, page"
   description: "Généré à partir du dépôt Markdown du clausier. Format proposé par Damien Vouzellaud (Groupe EDF)."

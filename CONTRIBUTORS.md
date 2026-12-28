@@ -29,7 +29,9 @@ décembre 2026, reste dans l'historique Git.
 Damien a décliné le V2 en Word pour les prescripteurs de la filière numérique d'EDF, puis l'a
 partagé avec l'INR en novembre 2026. Le document généré par `scripts/build_word.py` reprend
 son principe : un tableau par clause, prêt à copier dans un CCTP, un classement par thématique
-et par phase, une criticité à renseigner. L'INR le remercie pour cette contribution.
+et par phase, une criticité à renseigner. L'INR remercie Damien et
+**Richard Bury**, Directeur du programme Numérique Responsable du Groupe EDF, pour cette
+contribution.
 
 ## Ce dépôt
 

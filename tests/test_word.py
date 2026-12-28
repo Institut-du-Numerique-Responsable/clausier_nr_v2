@@ -55,6 +55,7 @@ class TestWord(unittest.TestCase):
         for lang, doc in self.docs.items():
             texte = "\n".join(p.text for p in doc.paragraphs)
             self.assertIn("Damien Vouzellaud", texte, lang)
+            self.assertIn("Richard Bury", texte, lang)
             self.assertIn(clausier.load_yaml("metadata.yml", lang)["licence_contenu"]["attribution"], texte)
 
     def test_reproductible(self):
