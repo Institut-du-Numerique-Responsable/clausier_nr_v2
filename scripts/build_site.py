@@ -32,7 +32,7 @@ import retours  # noqa: E402
 ROOT = clausier.ROOT
 ASSETS = ROOT / "site/assets"
 EXCEL = ROOT / "dist/excel/Clausier-Numerique-Responsable-V2.xlsx"
-PDF_V2 = ROOT / "sources/originaux/clausier-numerique-responsable-v2.pdf"
+PDF_V2 = ROOT / "sources/diffusion/clausier-numerique-responsable-v2.pdf"
 GRAVITE = {"fr": 0, "traduite": 0, "perimee": 1, "non_traduite": 2}
 
 esc = html.escape

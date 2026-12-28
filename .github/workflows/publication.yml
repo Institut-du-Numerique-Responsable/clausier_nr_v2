@@ -43,7 +43,7 @@ jobs:
         run: |
           python scripts/build_site.py
           mkdir -p dist/release
-          cp sources/originaux/clausier-numerique-responsable-v2.pdf dist/release/
+          cp sources/diffusion/clausier-numerique-responsable-v2.pdf dist/release/
           (cd dist && zip -qr release/clausier-numerique-responsable-site.zip site)
       - name: PDF traduits, non bloquants (une traduction périmée n'empêche pas la Release française)
         continue-on-error: true

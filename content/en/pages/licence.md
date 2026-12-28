@@ -1,13 +1,13 @@
 ---
 titre_source: Final notices of the document
 traduction:
-  source_sha256: '4458f8cd95dc917ef18e56d1d3198566210b7700f7e142a93b51c4661678b95a'
-  date: '2026-12-08'
+  source_sha256: '9cafc7f9f37824eb27bc938f46a6ee91f458feb8fb5b1314831503e3592ee0d2'
+  date: '2026-12-28'
 ---
 
-**Intellectual property rights:** Clausier Numérique Responsable © 2026 by French Tech Corporate Community (FTCC) & Institut du Numérique Responsable (INR) is licensed under CC BY-NC-ND 4.0. To view a copy of this license,
+**Intellectual property rights:** Clausier Numérique Responsable © 2026 by French Tech Corporate Community (FTCC) & Institut du Numérique Responsable (INR) is licensed under CC BY 4.0. To view a copy of this license,
 
-visit https://creativecommons.org/licenses/by-nc-nd/4.0/
+visit https://creativecommons.org/licenses/by/4.0/
 
 .
 

@@ -232,8 +232,8 @@ pages:
     <p>Te hanteren formule:</p>
     <blockquote><p>{attribution}</p></blockquote>
     <p>Voor een aangepaste clausule voegt u bijvoorbeeld toe: “gebaseerd op clausule CLD-Q-01, gewijzigd”.</p>
-    <p class="discret">De oorspronkelijke V2-PDF draagt nog de vermelding “CC BY-NC-ND 4.0”; de licentie
-    CC BY 4.0 geldt voor de hier verspreide clausulebundel.</p>
+    <p class="discret">Exemplaren van de Franse PDF die vóór 28 december 2026 zijn gedownload, dragen de
+    vermelding “CC BY-NC-ND 4.0”. De licentie CC BY 4.0 vervangt die.</p>
     <h2>Site</h2>
     <p>Statische site, gegenereerd uit de Markdown-bronnen van de clausulebundel: geen cookies, geen
     gedownloade lettertypen, geen diensten van derden. Kleuren geïnspireerd op de huisstijl van het INR.</p>

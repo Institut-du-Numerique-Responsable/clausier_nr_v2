@@ -13,6 +13,8 @@ Ce fichier suit les versions du **contenu** du clausier. Format inspiré de
 
 ### Corrigé
 
+- Licence : la couverture et la page 44 du PDF français portaient « CC BY-NC-ND 4.0 ». Le PDF
+  diffusé porte maintenant CC BY 4.0, comme le reste du clausier.
 - Clause MAT-Q-04 : le classeur affichait `\*` au lieu de `*` devant la note sur l'étiquette
   énergie.
 

@@ -29,9 +29,9 @@ confirmer** (voir `docs/audit/divergences.md`, D-01).
 ## Documents d'origine
 
 `sources/originaux/` contient le PDF et l'ODT du V2, à
-l'identique. Ils portent encore la mention d'origine « CC BY-NC-ND 4.0 ». Ces fichiers
-historiques ne sont pas modifiés ; une version 2.0.1 du PDF, générée depuis ce dépôt,
-portera la nouvelle mention.
+l'identique. Ils portent la mention d'origine « CC BY-NC-ND 4.0 », que la licence CC BY 4.0
+remplace. Ces fichiers historiques ne sont pas modifiés. Le PDF diffusé au public
+(`sources/diffusion/`) porte la mention CC BY 4.0 depuis le 28 décembre 2026.
 
 ## Contributions
 
