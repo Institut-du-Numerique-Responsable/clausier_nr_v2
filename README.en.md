@@ -17,7 +17,8 @@ technical specifications, CCTP), each at two levels, *Must have* and *Nice to ha
 The French Tech Corporate Community (FTCC) and the Institut du Numérique Responsable (INR)
 coordinate the clause book. It contains 102 clauses, divided into six procurement segments.
 Version 2.0 (August 2026) set the text; version 2.1 (December 2026) adds the English
-version, the page of cited references and three corrections to the French text.
+version, the page of cited references and three corrections to the French text;
+version 2.2 (December 2026) adds a Dutch version for Belgium, under review.
 
 *English: the **Sustainable IT Procurement Clause Book** is the English version of this
 clause book, at https://clausier.institutnr.org/en/. The French version prevails.*
