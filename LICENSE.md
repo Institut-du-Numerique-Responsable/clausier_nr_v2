@@ -23,8 +23,7 @@ commerciales**, à condition de :
    modifiée ») ;
 3. ne pas laisser entendre que l'INR ou la FTCC approuvent votre réutilisation.
 
-Décision de l'INR du 19 octobre 2026. **L'accord de la FTCC, co-titulaire des droits, reste à
-confirmer** (voir `docs/audit/divergences.md`, D-01).
+Décision de l'INR du 19 octobre 2026 (voir `docs/audit/divergences.md`, D-01).
 
 ## Documents d'origine
 
