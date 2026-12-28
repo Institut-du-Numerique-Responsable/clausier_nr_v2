@@ -212,6 +212,11 @@ pages:
     <p><b>Paul Saulnier</b> — Eerste bijdrage aan de structurering en voorbereiding van de Excel-werkmap
     van de Clausier Numérique Responsable V2. De werkmap en de site nemen zijn kolommenmodel, zijn indeling
     per segment, subsegment en fase en zijn gecategoriseerde woordenlijst over.</p>
+    <h2>Word-document</h2>
+    <p><b>Damien Vouzellaud</b> (EDF-groep) ontwierp het Word-formaat van de clausulebundel voor de
+    opdrachtgevers binnen EDF en deelde het met het INR. Het Word-document voor de leden volgt dezelfde
+    aanpak: één tabel per clausule, een indeling per thema en per fase, een in te vullen prioriteit.
+    Het INR dankt Damien voor deze bijdrage.</p>
     <h2>Nederlandse versie</h2>
     <p>Deze Nederlandse versie is een vertaling en een aanpassing aan het Belgische recht van versie 2.2
     van de Clausier Numérique Responsable. Waar een clausule verwijst naar Frans recht of een Franse norm,
@@ -425,3 +430,23 @@ plan:
   pages: "Pagina's"
   segments: "Aankoopsegmenten"
   clauses: "Clausules"
+
+# Word-document (scripts/build_word.py).
+word:
+  fichier: "Clausulebundel-Duurzame-Digitale-Aankopen-V2.docx"
+  sous_titre: "Catalogus van de {n} clausules per thema"
+  h_mode: "Gebruiksaanwijzing"
+  mode:
+    - "Open een thema vanuit de inhoudsopgave en kopieer de tabel van elke clausule die u nodig hebt naar uw bestek, RFI of RFP."
+    - "Vervang “{criticite}” door de prioriteit die u aan de clausule geeft:"
+  niveaux:
+    - "V (verplicht): u weert een offerte die er niet aan voldoet;"
+    - "B (belangrijk): het antwoord weegt zwaar door in uw beoordeling;"
+    - "W (wenselijk): het antwoord weegt licht door in uw beoordeling."
+  criticite: "[V / B / W]"
+  lexique: "Woordenlijst van de clausulebundel:"
+  h_sommaire: "Inhoudsopgave"
+  h_credits: "Dankwoord en licentie"
+  vouzellaud: "Damien Vouzellaud (EDF-groep) ontwierp het Word-formaat van de clausulebundel voor de opdrachtgevers binnen EDF en deelde het met het INR. Dit document volgt dezelfde aanpak: één tabel per clausule, een indeling per thema en per fase, een in te vullen prioriteit. Het INR dankt Damien voor deze bijdrage."
+  pied: "{titre} V{version}, {licence}, pagina"
+  description: "Gegenereerd uit de Markdown-repository van de clausulebundel. Formaat voorgesteld door Damien Vouzellaud (EDF-groep)."

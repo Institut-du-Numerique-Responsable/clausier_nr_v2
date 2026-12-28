@@ -2,8 +2,8 @@
 titre: "Gebruiksaanwijzing"
 description: "Clausules zoeken, selecteren en exporteren voor een offerteaanvraag."
 traduction:
-  source_sha256: '4bc2c61e138b628aa4c6ad11ed5dc958edc84cead80b1f8944a8be4c8fb22c4e'
-  date: '2026-12-20'
+  source_sha256: '6a2c319fc7a7c9e1fa2e944cd5cc8020f2595bb8a3a34110bb8af9abbc7fb1fd'
+  date: '2026-12-28'
 ---
 
 ## De clausulebundel in twee delen
@@ -26,6 +26,10 @@ Het werkboek is voorbehouden aan de leden van het INR en wordt gedownload vanuit
 [het ledengedeelte](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes).
 Het biedt hetzelfde parcours offline: het blad "Catalogus" om te raadplegen, het blad "Selectie" om te
 kiezen ("Ja" in de kolom "Selecteren"), het blad "Geselecteerde clausules" om de tekst van de gekozen clausules op te halen.
+
+## Het Word-document
+
+De leden van het INR downloaden er ook de clausulebundel in Word-formaat, in het Frans en het Engels. Elke clausule staat in een eigen tabel: open een thema vanuit de inhoudsopgave, kopieer de tabellen die u nodig hebt naar uw bestek of RFP en geef de prioriteit van elke clausule aan (verplicht, belangrijk of wenselijk). Damien Vouzellaud (EDF-groep) ontwierp dit formaat.
 
 ## Een clausule citeren
 

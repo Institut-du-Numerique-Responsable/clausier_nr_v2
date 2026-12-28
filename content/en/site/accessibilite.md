@@ -2,8 +2,8 @@
 titre: "Accessibility statement"
 description: "Compliance status of the Sustainable IT Procurement Clause Book website with the RGAA 4.1."
 traduction:
-  source_sha256: 'fdb75e53ba92e972deee10cbdd14be8084fee1b7779f72ef23e2178341525545'
-  date: '2026-12-08'
+  source_sha256: '063fafde0448147cefaa274d96601f540cae46488b55d0cfa464cc809198af85'
+  date: '2026-12-28'
 ---
 
 The Institut du Numérique Responsable is committed to making the Sustainable IT Procurement Clause Book website accessible, in accordance with Article 47 of French Law No. 2005-102 of 11 February 2005 (French law on equal rights and opportunities for persons with disabilities).
@@ -30,7 +30,7 @@ During design, the INR checked the following points, without covering all the RG
 
 - The **V2 PDF document** (44 pages, in French), available for download, has not been checked for accessibility. The same text is available in HTML on this website, clause by clause.
 - The **English PDF** is a tagged PDF generated with the PDF/UA-1 profile, with its language declared and bookmarks; its conformance has not been validated or audited.
-- The **Excel workbook** has not been checked for accessibility.
+- The **Excel workbook** and the **Word document** have not been checked for accessibility.
 
 ## Preparation of this statement
 

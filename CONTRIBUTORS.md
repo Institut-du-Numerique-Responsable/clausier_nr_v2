@@ -22,6 +22,15 @@ classement par segment, sous-segment et phase, sous-segments du segment Matérie
 par segment et phase, lexique catégorisé. Le classeur d'origine, retiré du dépôt en
 décembre 2026, reste dans l'historique Git.
 
+## Document Word
+
+**Damien Vouzellaud** (Groupe EDF) : conception du format Word du clausier.
+
+Damien a décliné le V2 en Word pour les prescripteurs de la filière numérique d'EDF, puis l'a
+partagé avec l'INR en novembre 2026. Le document généré par `scripts/build_word.py` reprend
+son principe : un tableau par clause, prêt à copier dans un CCTP, un classement par thématique
+et par phase, une criticité à renseigner. L'INR le remercie pour cette contribution.
+
 ## Ce dépôt
 
 Reprise du V2 en Markdown, outillage de génération et site : Institut du Numérique

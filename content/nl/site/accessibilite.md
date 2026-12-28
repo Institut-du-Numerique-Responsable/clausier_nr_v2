@@ -2,8 +2,8 @@
 titre: "Toegankelijkheidsverklaring"
 description: "Conformiteitsstatus van de website van de Clausulebundel duurzame digitale aankopen ten opzichte van de RGAA 4.1."
 traduction:
-  source_sha256: 'fdb75e53ba92e972deee10cbdd14be8084fee1b7779f72ef23e2178341525545'
-  date: '2026-12-20'
+  source_sha256: '063fafde0448147cefaa274d96601f540cae46488b55d0cfa464cc809198af85'
+  date: '2026-12-28'
 ---
 
 Het Institut du Numérique Responsable verbindt zich ertoe de website van de Clausulebundel duurzame digitale aankopen toegankelijk te maken, overeenkomstig artikel 47 van de Franse wet nr. 2005-102 van 11 februari 2005 (Franse wet inzake gelijke rechten en kansen voor personen met een beperking).
@@ -29,7 +29,7 @@ Bij het ontwerp heeft het INR de volgende punten gecontroleerd, zonder alle crit
 ## Bekende ontoegankelijke inhoud
 
 - Het **pdf-document van V2** (44 pagina's, in het Frans), dat kan worden gedownload, is niet op toegankelijkheid gecontroleerd. Dezelfde tekst is op deze website in HTML beschikbaar, clausule per clausule.
-- Het **Excel-werkboek** is niet op toegankelijkheid gecontroleerd.
+- Het **Excel-werkboek** en het **Word-document** zijn niet op toegankelijkheid gecontroleerd.
 
 ## Opstelling van deze verklaring
 

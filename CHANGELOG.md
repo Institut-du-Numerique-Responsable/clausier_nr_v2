@@ -3,6 +3,19 @@
 Ce fichier suit les versions du **contenu** du clausier. Format inspiré de
 [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## Non publié
+
+### Ajouté
+
+- Document Word pour les adhérents de l'INR (`make word`, `make word-en`) : un tableau par
+  clause, classé par thématique et par phase, avec une criticité à renseigner. Damien
+  Vouzellaud (Groupe EDF) a conçu ce format ; il figure dans les crédits.
+
+### Corrigé
+
+- Clause MAT-Q-04 : le classeur affichait `\*` au lieu de `*` devant la note sur l'étiquette
+  énergie.
+
 ## 2.2.0 (21 décembre 2026)
 
 ### Ajouté

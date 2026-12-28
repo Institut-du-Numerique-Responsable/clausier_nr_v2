@@ -299,7 +299,7 @@ def md_to_plain(md, notes=None):
     s = re.sub(r"\*\*\*(.+?)\*\*\*", r"\1", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"\1", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\1", s)
-    s = s.replace("**", "")
+    s = s.replace("**", "").replace("\\*", "*")   # « \* » : astérisque littéral
     s = re.sub(r"^(\s*)- ", lambda m: m.group(1) + "• ", s, flags=re.M)
     if notes and used:
         s += "\n" + "\n".join(f"[{n}] {notes[n]}" for n in dict.fromkeys(used) if n in notes)

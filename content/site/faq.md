@@ -56,8 +56,9 @@ reprendre.
 ## Le clausier est-il gratuit ?
 
 Oui. Le site de consultation, l'export de vos sélections et le PDF sont gratuits et
-accessibles sans compte. Le classeur Excel, qui propose le même parcours hors ligne, est
-réservé aux adhérents de l'INR et se télécharge depuis leur espace membre.
+accessibles sans compte. Le classeur Excel, qui propose le même parcours hors ligne, et
+le document Word, dont vous copiez les clauses dans votre CCTP, sont réservés aux adhérents
+de l'INR, qui les téléchargent depuis leur espace membre.
 
 ## Où télécharger les données du clausier ?
 

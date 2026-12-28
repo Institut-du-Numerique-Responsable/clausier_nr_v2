@@ -190,7 +190,7 @@ class TestSite(unittest.TestCase):
 
     def test_classeur_reserve_aux_adherents(self):
         """Le site ne publie pas le classeur Excel : il renvoie vers l'espace membre."""
-        self.assertEqual(list(self.site.rglob("*.xlsx")), [])
+        self.assertEqual([*self.site.rglob("*.xlsx"), *self.site.rglob("*.docx")], [])
         for f in list(self.site.rglob("*.html")) + list(self.site.rglob("*.txt")):
             self.assertNotIn(".xlsx", f.read_text(encoding="utf-8"), f)
         accueil = (self.site / "index.html").read_text(encoding="utf-8")
@@ -311,6 +311,7 @@ class TestSite(unittest.TestCase):
 
     def test_credits_site(self):
         page = (self.site / "credits/index.html").read_text(encoding="utf-8")
+        self.assertIn("<b>Damien Vouzellaud</b> (Groupe EDF)", page)
         self.assertIn('id="reutiliser"', page)
         self.assertIn("Institut du Numérique Responsable (INR) et French Tech Corporate Community", page)
         self.assertIn("<b>Paul Saulnier</b> — Contribution initiale à la structuration et à la "

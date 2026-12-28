@@ -9,7 +9,7 @@ Licence : Creative Commons Attribution 4.0 International (CC BY 4.0). Citer : Cl
 ## Documents
 
 - [Texte intégral de toutes les clauses (Markdown)](https://clausier.institutnr.org/llms-full.txt)
-- [Classeur Excel, réservé aux adhérents INR (espace membre)](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes)
+- [Classeur Excel et document Word, réservés aux adhérents INR (espace membre)](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes)
 - [Document PDF V2, qui fait foi](https://clausier.institutnr.org/telechargements/clausier-numerique-responsable-v2.pdf)
 - [Données JSON](https://clausier.institutnr.org/donnees/clauses.json)
 - [Comment lire le clausier](https://clausier.institutnr.org/comment-lire/)

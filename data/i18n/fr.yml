@@ -92,12 +92,12 @@ accueil:
     d'entreprises et d'organisations publiques.</p>
     <div class="actions">
     <a class="bouton" href="clausier/">Parcourir les clauses</a>
-    <a class="bouton second" href="{membres}">Classeur Excel (adhérents INR)</a>
+    <a class="bouton second" href="{membres}">Excel et Word (adhérents INR)</a>
     </div>
     <p>Cochez les clauses qui vous servent, puis exportez-les depuis
     <a href="selection/">Ma sélection</a>. Pas de compte à créer ; votre sélection reste dans votre
     navigateur.</p>
-    <p>Le classeur Excel du clausier est réservé aux adhérents de l'INR : il se télécharge depuis
+    <p>Le classeur Excel et le document Word du clausier sont réservés aux adhérents de l'INR, qui les téléchargent depuis
     <a href="{membres}">l'espace membre</a>.</p>
     <p class="discret">Document d'origine : <a href="{ra}telechargements/{pdf}">Clausier V2 en PDF</a>
     ({taille}, 44 pages). Version PDF générée depuis le site : à venir.</p>
@@ -193,6 +193,11 @@ pages:
     <p><b>Paul Saulnier</b> — Contribution initiale à la structuration et à la préparation du classeur
     Excel du Clausier Numérique Responsable V2. Le classeur et le site reprennent son modèle de
     colonnes, son classement par segment, sous-segment et phase, et son lexique catégorisé.</p>
+    <h2>Document Word</h2>
+    <p><b>Damien Vouzellaud</b> (Groupe EDF) a conçu le format Word du clausier pour les prescripteurs
+    d'EDF et l'a partagé avec l'INR. Le document Word des adhérents reprend son principe : un tableau
+    par clause, un classement par thématique et par phase, une criticité à renseigner. L'INR le
+    remercie pour cette contribution.</p>
     <h2 id="reutiliser">Réutiliser le clausier</h2>
     <p>{mention}</p>
     <p>Vous pouvez copier, adapter, modifier et diffuser les clauses, y compris dans un cadre
@@ -248,7 +253,7 @@ llms:
   licence: "Licence : {nom}. Citer : {attribution}"
   documents: "## Documents"
   texte_integral: "Texte intégral de toutes les clauses (Markdown)"
-  classeur: "Classeur Excel, réservé aux adhérents INR (espace membre)"
+  classeur: "Classeur Excel et document Word, réservés aux adhérents INR (espace membre)"
   pdf: "Document PDF V2, qui fait foi"
   json: "Données JSON"
   comment_lire: "Comment lire le clausier"
@@ -378,3 +383,23 @@ plan:
   pages: "Pages"
   segments: "Segments d'achat"
   clauses: "Clauses"
+
+# Document Word (scripts/build_word.py).
+word:
+  fichier: "Clausier-Numerique-Responsable-V2.docx"
+  sous_titre: "Catalogue des {n} clauses par thématique"
+  h_mode: "Mode d’emploi"
+  mode:
+    - "Ouvrez une thématique depuis le sommaire, puis copiez le tableau de chaque clause utile dans votre CCTP, votre RFI ou votre RFP."
+    - "Remplacez « {criticite} » par la criticité que vous donnez à la clause :"
+  niveaux:
+    - "O (obligatoire) : vous écartez une offre qui n’y répond pas ;"
+    - "P (principale) : la réponse pèse lourd dans la notation ;"
+    - "S (souhaitée) : la réponse compte peu dans la notation."
+  criticite: "[O / P / S]"
+  lexique: "Lexique du clausier :"
+  h_sommaire: "Sommaire"
+  h_credits: "Crédits et licence"
+  vouzellaud: "Damien Vouzellaud (Groupe EDF) a conçu le format Word du clausier pour les prescripteurs d’EDF et l’a partagé avec l’INR. Ce document reprend son principe : un tableau par clause, un classement par thématique et par phase, une criticité à renseigner. L’INR le remercie pour cette contribution."
+  pied: "{titre} V{version}, {licence}, page"
+  description: "Généré à partir du dépôt Markdown du clausier. Format proposé par Damien Vouzellaud (Groupe EDF)."
