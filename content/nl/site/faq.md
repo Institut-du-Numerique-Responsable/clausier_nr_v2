@@ -2,8 +2,8 @@
 titre: "Veelgestelde vragen"
 description: "Veelgestelde vragen over de Clausulebundel duurzame digitale aankopen."
 traduction:
-  source_sha256: 'a2b507c55e1d3f9a88f2fb8a8e07e1470826f1a8c385c926b6ce2a37c6159255'
-  date: '2026-12-20'
+  source_sha256: 'e82974d3176262a2e9bcb3c36f994735e0d6d86d943655683a033c8b9e1ee824'
+  date: '2026-12-28'
 ---
 
 ## Wat is de Clausulebundel duurzame digitale aankopen?
@@ -36,7 +36,7 @@ Ja. De clausulebundel wordt gepubliceerd onder de licentie CC BY 4.0: u mag de c
 
 ## Is de clausulebundel gratis?
 
-Ja. De raadpleegsite, de export van uw selecties en de pdf zijn gratis en toegankelijk zonder account. Het Excel-werkboek, dat hetzelfde parcours offline biedt, is voorbehouden aan de leden van het INR en wordt gedownload vanuit hun ledengedeelte.
+Ja. De raadpleegsite, de export van uw selecties en de pdf zijn gratis en toegankelijk zonder account. Het Excel-werkboek, dat hetzelfde parcours offline biedt, en het Word-document (Frans en Engels), waaruit u clausules naar uw bestek kopieert, zijn voorbehouden aan de leden van het INR, die ze downloaden vanuit hun ledengedeelte.
 
 ## Waar kan ik de gegevens van de clausulebundel downloaden?
 

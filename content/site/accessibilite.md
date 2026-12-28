@@ -31,7 +31,7 @@ critères du RGAA :
 
 - Le **document PDF du V2** (44 pages), téléchargeable, n'a pas fait l'objet d'un contrôle
   d'accessibilité. Le même texte est disponible en HTML sur ce site, clause par clause.
-- Le **classeur Excel** n'a pas fait l'objet d'un contrôle d'accessibilité.
+- Le **classeur Excel** et le **document Word** n'ont pas fait l'objet d'un contrôle d'accessibilité.
 
 ## Établissement de cette déclaration
 

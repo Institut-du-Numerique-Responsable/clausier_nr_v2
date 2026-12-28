@@ -26,6 +26,7 @@ scripts, dans les deux langues. Il ne dépend que de PyYAML.
 | `traduction.py` | Empreintes (`empreinte`) et état de la traduction (`etat`) |
 | `references.py` | Liste des références citées et recherche des citations |
 | `build_excel.py` | Classeurs Excel, `--lang fr` ou `en` |
+| `build_word.py` | Documents Word (python-docx) ; textes repris de `Classeur.rows_for`, donc identiques au classeur |
 | `build_site.py` | Site statique bilingue |
 | `build_pdf.py` | PDF balisé d'une langue traduite (WeasyPrint, PDF/UA-1), `--lang` |
 | `deploy_ovh.sh`, `indexnow.py` | Déploiement sur OVH, signalement aux moteurs IndexNow |

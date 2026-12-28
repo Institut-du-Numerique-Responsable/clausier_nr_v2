@@ -27,6 +27,13 @@ Il propose le même parcours hors ligne : feuille « Catalogue » pour consulter
 choisir (« Oui » dans la colonne « Retenir »), feuille « Clauses retenues » pour récupérer
 le texte des clauses choisies.
 
+## Le document Word
+
+Les adhérents de l'INR téléchargent aussi le clausier au format Word depuis le même espace.
+Chaque clause y tient dans un tableau : ouvrez une thématique depuis le sommaire, copiez les
+tableaux utiles dans votre CCTP ou votre RFP, puis indiquez la criticité de chaque clause
+(obligatoire, principale ou souhaitée). Damien Vouzellaud (Groupe EDF) a conçu ce format.
+
 ## Citer une clause
 
 Chaque clause a un identifiant stable, par exemple `COM-Q-01` : segment (COM pour les

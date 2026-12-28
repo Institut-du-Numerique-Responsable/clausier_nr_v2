@@ -97,12 +97,12 @@ accueil:
     procurement segments, written by some fifty companies and public bodies.</p>
     <div class="actions">
     <a class="bouton" href="clausier/">Browse the clauses</a>
-    <a class="bouton second" href="{membres}">Excel workbook (INR members)</a>
+    <a class="bouton second" href="{membres}">Excel and Word (INR members)</a>
     </div>
     <p>Select the clauses you need, then export them from
     <a href="selection/">My selection</a>. No account needed: your selection stays in your
     browser.</p>
-    <p>The Excel workbook of the clause book is reserved for INR members: download it from
+    <p>The Excel workbook and the Word document of the clause book are reserved for INR members: download them from
     <a href="{membres}">the members' area</a>.</p>
     <p class="discret">Original document, in French: <a href="{ra}telechargements/{pdf}" hreflang="fr">Clausier V2, PDF</a>
     ({taille}, 44 pages). <a href="https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/sustainable-it-procurement-clause-book-v2.pdf">English PDF</a> (61 pages).</p>
@@ -198,6 +198,12 @@ pages:
     <p><b>Paul Saulnier</b> — Initial contribution to structuring and preparing the Excel
     workbook of the Clausier Numérique Responsable V2. The workbook and the site reuse the column
     model, the classification by segment, sub-segment and phase, and the categorised glossary from this work.</p>
+    <h2>Word document</h2>
+    <p><b>Damien Vouzellaud</b> (EDF Group) designed the Word format of the clause book for EDF
+    specifiers and shared it with the INR. The members' Word document follows the same approach: one
+    table per clause, clauses grouped by topic and phase, a priority to fill in. The INR thanks Damien
+    Vouzellaud and <b>Richard Bury</b>, Director of the Sustainable IT programme at EDF Group, for this
+    contribution.</p>
     <h2>English version</h2>
     <p>This English version is a translation and international adaptation of version 2.2 of the
     Clausier Numérique Responsable. Where a clause refers to French law or a French standard, an
@@ -257,7 +263,7 @@ llms:
   licence: "Licence: {nom}. Cite as: {attribution}"
   documents: "## Documents"
   texte_integral: "Full text of all clauses (Markdown)"
-  classeur: "Excel workbook, reserved for INR members (members' area)"
+  classeur: "Excel workbook and Word document, reserved for INR members (members' area)"
   pdf: "Original V2 PDF document, in French, which prevails"
   json: "JSON data"
   comment_lire: "How to read the clause book"
@@ -410,3 +416,23 @@ plan:
   pages: "Pages"
   segments: "Procurement segments"
   clauses: "Clauses"
+
+# Word document (scripts/build_word.py).
+word:
+  fichier: "Sustainable-IT-Procurement-Clause-Book-V2.docx"
+  sous_titre: "Catalogue of the {n} clauses by topic"
+  h_mode: "How to use this document"
+  mode:
+    - "Open a topic from the contents list, then copy the table of each clause you need into your technical specifications, RFI or RFP."
+    - "Replace “{criticite}” with the priority you give the clause:"
+  niveaux:
+    - "M (mandatory): you reject a bid that does not meet it;"
+    - "I (important): the answer carries a high weight in your scoring;"
+    - "D (desirable): the answer carries a low weight in your scoring."
+  criticite: "[M / I / D]"
+  lexique: "Glossary of the clause book:"
+  h_sommaire: "Contents"
+  h_credits: "Credits and licence"
+  vouzellaud: "Damien Vouzellaud (EDF Group) designed the Word format of the clause book for EDF specifiers and shared it with the INR. This document follows the same approach: one table per clause, clauses grouped by topic and phase, a priority to fill in. The INR thanks Damien Vouzellaud and Richard Bury, Director of the Sustainable IT programme at EDF Group, for this contribution."
+  pied: "{titre} V{version}, {licence}, page"
+  description: "Generated from the Markdown repository of the clause book. Format proposed by Damien Vouzellaud (EDF Group)."

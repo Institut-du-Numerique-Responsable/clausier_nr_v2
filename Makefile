@@ -2,7 +2,7 @@
 # sont facultatifs (contrôle d'intégrité face au PDF, test de recalcul du classeur).
 PY ?= .venv/bin/python
 
-.PHONY: install validate traduction integrity excel site build test serve visuels deploy-essai deploy indexnow clean
+.PHONY: install validate traduction integrity excel word site build test serve visuels deploy-essai deploy indexnow clean
 # Langues traduites (data/langues.yml, docs/traduction.md) : remplacer % par en, nl ou de.
 
 install:            ## crée l'environnement Python et installe les dépendances
@@ -29,6 +29,12 @@ excel:              ## génère dist/excel/Clausier-Numerique-Responsable-V2.xls
 
 excel-%:            ## classeur d'une langue : make excel-en (refusé tant que la traduction est incomplète)
 	$(PY) scripts/build_excel.py --lang $*
+
+word:               ## génère dist/word/Clausier-Numerique-Responsable-V2.docx (adhérents)
+	$(PY) scripts/build_word.py
+
+word-%:             ## document Word d'une langue : make word-en (refusé tant que la traduction est incomplète)
+	$(PY) scripts/build_word.py --lang $*
 
 pdf-%:              ## PDF d'une langue : make pdf-en (refusé tant que la traduction est incomplète)
 	$(PY) scripts/build_pdf.py --lang $*

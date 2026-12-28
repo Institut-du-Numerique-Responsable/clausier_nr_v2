@@ -31,6 +31,7 @@ clause book, at https://clausier.institutnr.org/en/. The French version prevails
 | Page officielle | https://institutnr.org/clausier-numerique-ecoresponsable |
 | Document PDF (V2, 44 pages, fait foi) | [clausier-numerique-responsable-v2.pdf](https://institutnr.org/wp-content/uploads/2026/09/clausier-numerique-responsable-v2.pdf) |
 | Classeur Excel (catalogue, sélection, clauses retenues) | Réservé aux adhérents de l'INR : [espace membre](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes) |
+| Document Word (un tableau par clause, à copier dans un CCTP) | Réservé aux adhérents de l'INR : [espace membre](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes) |
 | Site de consultation (recherche, sélection, exports) | https://clausier.institutnr.org/ |
 | Documents cités par le clausier | https://clausier.institutnr.org/references/ |
 | Clauses au format texte | dossier [`content/clauses/`](content/clauses/) |
@@ -100,6 +101,7 @@ make serve       # site sur http://127.0.0.1:8000/
 | `make integrity` | Compare le Markdown au document V2 ; écrit `docs/audit/rapport-integrite.md` |
 | `make excel` | `dist/excel/Clausier-Numerique-Responsable-V2.xlsx` |
 | `make excel-en` | `dist/excel/Sustainable-IT-Procurement-Clause-Book-V2.xlsx` (traduction complète exigée) |
+| `make word`, `make word-en` | `dist/word/`, document Word à copier dans un CCTP (même nom que le classeur, `.docx`) |
 | `make pdf-en` | `dist/pdf/sustainable-it-procurement-clause-book-v2.pdf` (traduction complète exigée) |
 | `make site` | `dist/site/`, français et anglais |
 | `make test` | Tests documentaires, classeurs, site, PDF, traduction, références citées |
@@ -154,7 +156,7 @@ Le détail est dans [docs/modele-documentaire.md](docs/modele-documentaire.md).
 
 La page du clausier sur institutnr.org renvoie vers le site, les PDF et ce dépôt. Chaque
 Release GitHub joint le PDF français, le PDF anglais et l'archive du site sous des noms
-fixes. Les adhérents de l'INR téléchargent les classeurs Excel, français et anglais, depuis
+fixes. Les adhérents de l'INR téléchargent les classeurs Excel et les documents Word, français et anglais, depuis
 l'espace membre : voir
 [docs/publication.md](docs/publication.md).
 
@@ -168,7 +170,10 @@ un signalement. Les modifications sont validées par les mainteneurs désignés 
 ## Crédits
 
 **Paul Saulnier** — Contribution initiale à la structuration et à la préparation du classeur
-Excel du Clausier Numérique Responsable V2. Liste complète : [CONTRIBUTORS.md](CONTRIBUTORS.md).
+Excel du Clausier Numérique Responsable V2. 
+
+**Damien Vouzellaud** (Groupe EDF) : conception du format Word du clausier. Merci à Damien et
+à **Richard Bury** (Groupe EDF) pour cette contribution. Liste complète : [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
 ## Licence
 

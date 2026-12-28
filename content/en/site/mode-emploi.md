@@ -2,8 +2,8 @@
 titre: "How to use"
 description: "Find, select and export clauses for a call for tenders."
 traduction:
-  source_sha256: '4bc2c61e138b628aa4c6ad11ed5dc958edc84cead80b1f8944a8be4c8fb22c4e'
-  date: '2026-12-08'
+  source_sha256: '6a2c319fc7a7c9e1fa2e944cd5cc8020f2595bb8a3a34110bb8af9abbc7fb1fd'
+  date: '2026-12-28'
 ---
 
 ## The clause book in two parts
@@ -19,6 +19,10 @@ Each procurement segment offers a **questionnaire** to evaluate bidders (RFI/RFP
 ## The Excel workbook
 
 Reserved for INR members, the workbook can be downloaded from [the members' area](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes). It offers the same journey offline: the "Catalogue" sheet to browse, the "Selection" sheet to choose ("Yes" in the "Select" column), and the "Selected clauses" sheet to retrieve the text of the chosen clauses.
+
+## The Word document
+
+INR members can also download the clause book in Word format from the same area. Each clause sits in its own table: open a topic from the contents list, copy the tables you need into your technical specifications or RFP, then state the priority of each clause (mandatory, important or desirable). Damien Vouzellaud (EDF Group) designed this format.
 
 ## Cite a clause
 

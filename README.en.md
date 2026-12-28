@@ -99,6 +99,7 @@ make serve       # website at http://127.0.0.1:8000/
 | `make integrity` | Compares the Markdown with the V2 document; writes `docs/audit/rapport-integrite.md` |
 | `make excel` | `dist/excel/Clausier-Numerique-Responsable-V2.xlsx` |
 | `make excel-en` | `dist/excel/Sustainable-IT-Procurement-Clause-Book-V2.xlsx` (requires a complete translation) |
+| `make word`, `make word-en` | `dist/word/`, Word document to copy into specifications (same name as the workbook, `.docx`) |
 | `make pdf-en` | `dist/pdf/sustainable-it-procurement-clause-book-v2.pdf` (requires a complete translation) |
 | `make site` | `dist/site/`, French and English |
 | `make test` | Tests of documents, workbooks, website, PDF, translation and cited references |

@@ -2,8 +2,8 @@
 titre: "Frequently asked questions"
 description: "Frequently asked questions about the Sustainable IT Procurement Clause Book."
 traduction:
-  source_sha256: 'a2b507c55e1d3f9a88f2fb8a8e07e1470826f1a8c385c926b6ce2a37c6159255'
-  date: '2026-12-09'
+  source_sha256: 'e82974d3176262a2e9bcb3c36f994735e0d6d86d943655683a033c8b9e1ee824'
+  date: '2026-12-28'
 ---
 
 ## What is the Sustainable IT Procurement Clause Book?
@@ -57,8 +57,9 @@ use.
 ## Is the clause book free?
 
 Yes. The website, the export of your selections and the PDF are free and need no account.
-The Excel workbook, which offers the same workflow offline, is reserved for INR members and
-can be downloaded from their member area.
+The Excel workbook, which offers the same workflow offline, and the Word document, whose
+clauses you copy into your specifications, are reserved for INR members, who download them
+from their member area.
 
 ## Where can I download the clause book data?
 

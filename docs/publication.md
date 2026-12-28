@@ -10,7 +10,7 @@
 | Site anglais | https://clausier.institutnr.org/en/ |
 | Site néerlandais (Belgique) | https://clausier.institutnr.org/nl/ |
 | PDF du V2, PDF anglais, archive du site | Releases GitHub, noms de fichiers fixes |
-| Classeurs Excel, français et anglais | Espace membre de l'INR uniquement (téléchargement authentifié, voir plus bas) |
+| Classeurs Excel et documents Word, français et anglais | Espace membre de l'INR uniquement (téléchargement authentifié, voir plus bas) |
 
 ## Liens à mettre sur la page WordPress
 
@@ -48,6 +48,14 @@ publient ; un test vérifie que `dist/site/` ne contient aucun `.xlsx`.
   téléchargements adhérents (sous-dossier `clausier-numerique-responsable`).
 - Pour une nouvelle version : `make excel excel-en`, puis remplacer les fichiers dans ce
   dossier. Classeur anglais : `Sustainable-IT-Procurement-Clause-Book-V2.xlsx`.
+
+## Document Word : réservé aux adhérents
+
+`make word word-en` écrit les deux documents dans `dist/word/`. Ils suivent le circuit du
+classeur : même dossier privé, même mu-plugin, avec `&format=word` dans l'adresse
+(`…?action=inr_clausier_download&format=word`, et `&lang=en` pour l'anglais). Déposez les
+fichiers et mettez le mu-plugin à jour avant de déployer le site, qui annonce ce document.
+Les tests vérifient que `dist/site/` ne contient aucun `.docx`.
 
 Le site renvoie vers la page WordPress et vers le dépôt en pied de page
 (`data/metadata.yml`, bloc `liens`).
@@ -94,7 +102,7 @@ make indexnow       # envoie les URL du sitemap ; la clé est dans data/metadata
    l'archive du site. Vérifier que la Release porte les trois fichiers et que les adresses
    `releases/latest/download/…` répondent.
 5. `make deploy` pour mettre le site à jour sur OVH, puis `make indexnow`.
-6. Remplacer les classeurs de l'espace membre (voir plus haut).
+6. Remplacer les classeurs et les documents Word de l'espace membre (voir plus haut).
 7. Mettre à jour la page WordPress si un lien change.
 
 Un workflow invalide ne se déclenche pas : GitHub affiche un échec en 0 seconde et ne crée
