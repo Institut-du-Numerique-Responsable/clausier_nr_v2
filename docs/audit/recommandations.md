@@ -4,7 +4,7 @@
 
 | N° | Décision | Qui | Référence |
 |---|---|---|---|
-| 1 | ~~Licence des contenus~~ : CC BY 4.0 (INR, 19/10/2026) ; **accord de la FTCC à obtenir** | FTCC | D-01 |
+| 1 | ~~Licence des contenus~~ : CC BY 4.0 (INR, 19/10/2026), avec l'accord de la FTCC (confirmé le 28/12/2026) | INR, FTCC | D-01 |
 | 2 | Licence du code (proposition : EUPL-1.2 ou MIT) | INR | `LICENSE.md` |
 | 3 | ~~Dépôt cible~~ : `clausier_nr_v2` (INR, 19/10/2026) | INR | inventaire |
 | 4 | Markdown source de référence, ODT archivé | Pilotage | D-02 |

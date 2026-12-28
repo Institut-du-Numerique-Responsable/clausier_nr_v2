@@ -15,7 +15,7 @@ pilotage:
 licence_contenu:
   # Décision INR du 19 octobre 2026 : réutilisation et modification libres, y compris
   # commerciales, à condition de citer la source (D-01). Accord de la FTCC, co-titulaire
-  # des droits, à confirmer.
+  # des droits, confirmé par l'INR le 28 décembre 2026.
   identifiant: "CC-BY-4.0"
   nom: "Creative Commons Attribution 4.0 International (CC BY 4.0)"
   court: "CC BY 4.0"
@@ -23,7 +23,7 @@ licence_contenu:
   mention: "Clausier Numérique Responsable © 2026 French Tech Corporate Community (FTCC) & Institut du Numérique Responsable (INR), sous licence CC BY 4.0."
   # Formule à reprendre par toute personne qui réutilise ou adapte le clausier.
   attribution: "Clausier Numérique Responsable, Institut du Numérique Responsable (INR) et French Tech Corporate Community (FTCC), licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.fr"
-  accord_ftcc: a_confirmer
+  accord_ftcc: confirme
   # Mention d'origine, portée par le PDF V2 et le classeur de préparation (inchangés).
   mention_v2: "Clausier Numérique Responsable © 2026 by French Tech Corporate Community (FTCC) & Institut du Numérique Responsable (INR) is licensed under CC BY-NC-ND 4.0."
 
