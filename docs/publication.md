@@ -40,10 +40,6 @@ publient ; un test vérifie que `dist/site/` ne contient aucun `.xlsx`.
   `/wp-admin/admin-post.php?action=inr_clausier_download` pour le classeur français,
   la même avec `&lang=en` pour le classeur anglais. Le paramètre choisit dans une liste
   fermée de deux fichiers ; il ne compose jamais un chemin.
-- La page « Clausier Numérique Responsable » de l'espace membre (ID 34434, champs ACF
-  `responsable_projet` et `presentation_realisation`) propose les deux langues : site,
-  PDF et classeur. La page institutnr.org (ID 9260, champ `responsable_projet`) propose
-  les deux PDF et le lien vers le site anglais.
 - Le fichier se trouve hors de la racine web de l'espace membre, dans le dossier privé des
   téléchargements adhérents (sous-dossier `clausier-numerique-responsable`).
 - Pour une nouvelle version : `make excel excel-en`, puis remplacer les fichiers dans ce
@@ -59,6 +55,32 @@ Les tests vérifient que `dist/site/` ne contient aucun `.docx`.
 
 Le site renvoie vers la page WordPress et vers le dépôt en pied de page
 (`data/metadata.yml`, bloc `liens`).
+
+## Les deux pages WordPress
+
+Leurs textes se trouvent dans des champs ACF, en base de données. GitHub n'en garde aucune
+copie et WordPress ne contient aucune révision de ces deux pages (vérifié le 28 décembre
+2026) : copiez un champ avant de le modifier.
+
+| Page | Champs | Contenu |
+|---|---|---|
+| Espace membre, [Clausier Numérique Responsable](https://members.isit-europe.org/espace-membre/les-projets-de-linr/clausier-numerique-responsable-v2) (ID 34434) | `presentation_realisation` | Les cinq déclinaisons (site, Excel, Word, PDF, données ouvertes), les langues, le contexte |
+| | `responsable_projet` | Version et boutons de téléchargement en français, anglais et néerlandais |
+| | `paragraphe_colonne_3` | Contributeurs |
+| institutnr.org, [page officielle](https://institutnr.org/clausier-numerique-ecoresponsable) (ID 9260) | `presentation_realisation` | Contexte, mode d'emploi, offre adhérents |
+| | `responsable_projet` | Version, PDF français et anglais, offre adhérents |
+| | `paragraphe_colonne_3` | Contributeurs |
+
+Référencement de la page officielle :
+
+- la description affichée par Google se règle dans All in One SEO, qui la reprend dans
+  `llms.txt` ;
+- le mu-plugin `inr-clausier-schema.php` (dépôt `institutnr-wp`) déclare la version et les
+  fichiers aux moteurs ;
+- une modification directe d'un champ ACF en base ne change pas la date de la page, que
+  reprend le sitemap : enregistrez la page depuis WordPress.
+
+Videz ensuite le cache de la page (WP-Optimize).
 
 ## Déployer le site sur OVH
 
@@ -82,6 +104,10 @@ n'a aucun script ni style inline (contrôlé par les tests). CSS et JS sont mis 
 7 jours ; leurs adresses portent une empreinte (`style.css?v=…`), donc chaque publication est
 prise en compte immédiatement.
 
+Pour contrôler le site en ligne de commande, donnez un nom à `curl` :
+`curl -A "controle-inr/1.0" https://clausier.institutnr.org/`. L'hébergement OVH répond 403
+à `curl` sans cette option (constaté le 28 décembre 2026) ; les navigateurs passent.
+
 Après un déploiement qui ajoute ou modifie des pages, signalez-les aux moteurs IndexNow
 (Bing, qui alimente aussi la recherche de ChatGPT et Copilot) :
 
@@ -103,7 +129,12 @@ make indexnow       # envoie les URL du sitemap ; la clé est dans data/metadata
    `releases/latest/download/…` répondent.
 5. `make deploy` pour mettre le site à jour sur OVH, puis `make indexnow`.
 6. Remplacer les classeurs et les documents Word de l'espace membre (voir plus haut).
-7. Mettre à jour la page WordPress si un lien change.
+7. Si le PDF français change (`sources/diffusion/`), remplacer aussi la copie
+   d'institutnr.org : `wp-content/uploads/2026/09/clausier-numerique-responsable-v2.pdf`.
+8. Sur les deux pages WordPress, mettre à jour le numéro de version, les liens et les
+   poids de fichiers.
+9. Sur la page officielle, revoir la description All in One SEO et la version dans
+   `inr-clausier-schema.php`.
 
 Un workflow invalide ne se déclenche pas : GitHub affiche un échec en 0 seconde et ne crée
 aucune Release. `tests/test_pdf_en.py` lit donc `publication.yml` comme YAML. Si vous avez

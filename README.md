@@ -66,16 +66,18 @@ dans un cadre commercial, à condition de citer la source.
 ## Le dépôt
 
 Le dépôt tient le texte des clauses en **Markdown, un fichier par clause**. Des scripts en
-tirent le classeur Excel et le site : pour corriger une clause, vous modifiez son fichier
-Markdown, et la génération suivante met à jour les deux livrables.
+tirent le classeur Excel, le document Word, le site et les PDF traduits : pour corriger une
+clause, vous modifiez son fichier Markdown, et la génération suivante met à jour ces livrables.
 
 ```
-content/clauses/*.md     ──►  scripts/  ──►  dist/excel/   classeurs Excel (français, anglais)
-content/en/clauses/*.md              ├──►  dist/site/    site statique, /en/ pour l'anglais
-     (sources)                       └──►  dist/pdf/     PDF anglais
+content/clauses/*.md     ──►  scripts/  ──►  dist/excel/   classeurs Excel (français, anglais, néerlandais)
+content/en/clauses/*.md              ├──►  dist/word/    documents Word (mêmes langues)
+content/nl/clauses/*.md              ├──►  dist/site/    site statique, /en/ et /nl/
+     (sources)                       └──►  dist/pdf/     PDF anglais et néerlandais
 ```
 
-Le PDF français reste le document V2 d'origine, qui fait foi. La version anglaise suit
+Le PDF français reste le document V2 d'origine, qui fait foi. Le fichier publié
+(`sources/diffusion/`) n'en diffère que par la mention de licence, CC BY 4.0. La version anglaise suit
 le français : chaque fichier anglais garde l'empreinte du texte français qu'il traduit, et
 les contrôles signalent une traduction en retard. Voir [docs/traduction.md](docs/traduction.md).
 
@@ -120,9 +122,9 @@ make serve       # site sur http://127.0.0.1:8000/
 | `data/en/` | Données anglaises et glossaire de traduction |
 | `data/i18n/` | Libellés du site, des classeurs et du PDF (`fr.yml`, `en.yml`) |
 | `schemas/` | Schémas JSON de l'en-tête d'une clause, française et anglaise |
-| `scripts/` | Validation, intégrité, traduction, génération Excel, site et PDF, déploiement |
+| `scripts/` | Validation, intégrité, traduction, génération Excel, Word, site et PDF, déploiement |
 | `site/assets/` | Feuille de style et script du site |
-| `sources/` | Documents d'origine, copies figées et empreintes (`manifest.yml`) |
+| `sources/` | Documents d'origine figés, PDF français publié (`diffusion/`) et empreintes (`manifest.yml`) |
 | `tests/` | Tests (`unittest`, aucune dépendance de test) |
 | `docs/` | Architecture, modèle documentaire, traduction, maintenance, publication, charte, audit |
 
