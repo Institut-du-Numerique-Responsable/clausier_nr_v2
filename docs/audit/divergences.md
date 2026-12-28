@@ -9,16 +9,15 @@ formulation d'une clause ; **Mineur** = coquille ou mise en forme.
 
 ## Licence et gouvernance
 
-### D-01 — Licence des contenus — **tranché par l'INR, accord FTCC à confirmer**
+### D-01 — Licence des contenus — **tranché**
 
 - Le V2 (couverture, page 44) et le classeur portaient **CC BY-NC-ND 4.0**, au nom de la
   FTCC et de l'INR ; le dépôt public `clausier_nr_v2` déclare **CC BY-SA 4.0**.
 - **Décision de l'INR (19 octobre 2026) : CC BY 4.0.** Le clausier peut être repris et
   modifié, y compris commercialement ; la source doit être citée.
-- Reste à faire : obtenir l'accord écrit de la FTCC, co-titulaire des droits ; aligner le
-  fichier `LICENSE` de `clausier_nr_v2` avant son archivage. Le PDF diffusé
-  (`sources/diffusion/`) porte la nouvelle mention depuis le 28 décembre 2026. Les documents d'origine de `sources/originaux/` gardent
-  leur mention historique.
+- Le fichier `LICENSE` du dépôt porte CC BY 4.0. Le PDF diffusé (`sources/diffusion/`) porte la
+  nouvelle mention depuis le 28 décembre 2026. Les documents d'origine de
+  `sources/originaux/` gardent leur mention historique.
 
 ### D-02 — Document de référence — **tranché**
 

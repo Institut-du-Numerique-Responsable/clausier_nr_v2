@@ -8,7 +8,7 @@ Les groupes internationaux, les acheteurs belges et suisses qui ne lisent pas le
 peuvent pas utiliser le clausier V2. L'INR veut leur donner les mêmes outils qu'aux lecteurs
 francophones : le site de consultation, le classeur Excel et un PDF.
 
-La FTCC, co-titulaire des droits, a donné son accord. Aucune relecture FTCC n'est requise
+Aucune relecture externe n'est requise
 avant publication.
 
 ## Objectifs
@@ -277,7 +277,7 @@ Règles :
 - Public : groupes internationaux, acheteurs belges et suisses non francophones.
 - Livrables : site, Excel et PDF anglais.
 - Approches A1 et B1.
-- Pas de relecture FTCC ; accord obtenu.
+- Pas de relecture externe.
 - Publication au fil de l'eau ; une clause française modifiée devra être adaptée en anglais.
 - Critères propres à la France adaptés à l'international dans la version anglaise.
 - Le PDF français existant reste le PDF français : aucun PDF français généré.
