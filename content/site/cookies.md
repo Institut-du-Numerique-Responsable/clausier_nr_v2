@@ -26,7 +26,7 @@ L'INR mesure la fréquentation du site avec **Matomo, hébergé sur ses propres 
 - **Données** : recueillies sous une forme qui ne permet pas de vous identifier. L'INR ne les
   recoupe avec aucun autre traitement, ne les utilise pas à des fins publicitaires et ne les
   transmet à aucun tiers. Aucun transfert hors de l'Union européenne.
-- **Conservation** : vingt-cinq mois au maximum pour les données brutes.
+- **Conservation** : treize mois au maximum pour les données brutes.
 
 Cette mesure relève des traitements dispensés de consentement préalable au sens de
 l'article 82 de la loi Informatique et Libertés.

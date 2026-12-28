@@ -2,8 +2,8 @@
 titre: "Cookies en persoonsgegevens"
 description: "De website van de clausulebundel plaatst geen cookies. Cookievrije publieksmeting met Matomo en een selectie die in uw browser wordt opgeslagen."
 traduction:
-  source_sha256: 'c6e5fe6c49728807a27f1582a95b00dc73377aeb479a69fa16cf49310980a540'
-  date: '2026-12-20'
+  source_sha256: '651cd57c35e0f63f5376edd09f5e1dd72810156498ed8c8a749aa4f2c20a0f0a'
+  date: '2026-12-28'
 ---
 
 **De website plaatst geen cookies** en toont dus geen toestemmingsbanner.
@@ -22,7 +22,7 @@ Het INR meet het bezoek aan de website met **Matomo, gehost op zijn eigen server
 - **Zonder cookie**: Matomo plaatst geen cookie of gelijkwaardige tracker op uw toestel.
 - **Do Not Track**: als uw browser dit signaal verstuurt, vindt er geen meting plaats.
 - **Gegevens**: verzameld in een vorm die geen identificatie van u mogelijk maakt. Het INR kruist ze met geen enkele andere verwerking, gebruikt ze niet voor reclamedoeleinden en geeft ze aan geen enkele derde door. Geen doorgifte buiten de Europese Unie.
-- **Bewaring**: ten hoogste vijfentwintig maanden voor de ruwe gegevens.
+- **Bewaring**: ten hoogste dertien maanden voor de ruwe gegevens.
 
 Deze meting valt onder de verwerkingen die zijn vrijgesteld van voorafgaande toestemming in de zin van artikel 82 van de Franse wet Informatique et Libertés.
 
