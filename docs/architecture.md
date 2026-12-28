@@ -86,8 +86,8 @@ reproductible octet pour octet (dates figées dans l'archive).
 
 ## PDF
 
-Le PDF français reste le document V2 d'origine (`sources/originaux/`), publié tel quel : il
-fait foi. `scripts/build_pdf.py` génère le PDF anglais avec WeasyPrint : couverture, table
+Le PDF français reste le document V2 d'origine, qui fait foi. Le fichier publié
+(`sources/diffusion/`) n'en diffère que par la mention de licence, CC BY 4.0. `scripts/build_pdf.py` génère le PDF anglais avec WeasyPrint : couverture, table
 des matières, pages du document, segments et clauses dans l'ordre du V2, lexique. Le
 script balise le fichier (PDF/UA-1) pour les lecteurs d'écran. Le script refuse de générer le PDF
 si une traduction manque ou a pris du retard sur le français. La page « Ma sélection » du

@@ -1,6 +1,6 @@
 # Rapport d'intégrité documentaire
 
-Généré le 2026-12-08 par `scripts/check_integrity.py`. Ne pas modifier à la main.
+Généré le 2026-12-28 par `scripts/check_integrity.py`. Ne pas modifier à la main.
 
 Référence : **le PDF V2 fait foi** (`sources/originaux/clausier-numerique-responsable-v2.pdf`, 44 pages). L'ODT dont il est le rendu (`clausier-numerique-responsable-v2.odt`) sert à extraire la structure des tableaux ; les deux sont comparés au Markdown.
 
@@ -16,7 +16,7 @@ Référence : **le PDF V2 fait foi** (`sources/originaux/clausier-numerique-resp
 | Clauses sans équivalent dans le V2 | 0 |
 | Paragraphes hors tableaux du V2 | 144 |
 | Paragraphes ou titres introuvables dans content/ | 0 |
-| Paragraphes hors tableaux modifiés avec journal | 1 |
+| Paragraphes hors tableaux modifiés avec journal | 4 |
 | Clauses dont un mot manque dans le texte du PDF | 2 |
 | Segments de 20 lettres comparés au PDF | 2680 |
 | … retrouvés tels quels | 2622 |
@@ -30,7 +30,10 @@ Référence : **le PDF V2 fait foi** (`sources/originaux/clausier-numerique-resp
 
 ## Textes hors tableaux modifiés (journal « modifications »)
 
+- Numérique Responsable © 2026 by French Tech Corporate Community (FTCC) & Institut du Numér
 - Cadre légal : Ces solutions doivent répondre à la définition de l'AI Act européen : « un s
+- Droit de la propriété intellectuelle : Clausier Numérique Responsable © 2026 by French Tec
+- visit https://creativecommons.org/licenses/by-nc-nd/4.0/
 
 ## Segments à relire dans le PDF
 

@@ -32,7 +32,7 @@ import clausier  # noqa: E402
 
 ROOT = clausier.ROOT
 OUT = ROOT / "dist/visuels"
-PDF_V2 = ROOT / "sources/originaux/clausier-numerique-responsable-v2.pdf"
+PDF_V2 = ROOT / "sources/diffusion/clausier-numerique-responsable-v2.pdf"
 SITE = ROOT / "dist/site"
 EXEMPLE = ["COM-Q-13", "CLD-Q-01", "DEV-E-04"]   # clauses retenues dans l'exemple
 CHROME = os.environ.get("CHROME") or next(

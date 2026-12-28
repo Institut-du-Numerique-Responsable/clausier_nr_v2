@@ -16,8 +16,8 @@ formulation d'une clause ; **Mineur** = coquille ou mise en forme.
 - **Décision de l'INR (19 octobre 2026) : CC BY 4.0.** Le clausier peut être repris et
   modifié, y compris commercialement ; la source doit être citée.
 - Reste à faire : obtenir l'accord écrit de la FTCC, co-titulaire des droits ; aligner le
-  fichier `LICENSE` de `clausier_nr_v2` avant son archivage ; porter la nouvelle mention
-  dans une version 2.0.1 du PDF. Les documents d'origine de `sources/originaux/` gardent
+  fichier `LICENSE` de `clausier_nr_v2` avant son archivage. Le PDF diffusé
+  (`sources/diffusion/`) porte la nouvelle mention depuis le 28 décembre 2026. Les documents d'origine de `sources/originaux/` gardent
   leur mention historique.
 
 ### D-02 — Document de référence — **tranché**
@@ -59,7 +59,7 @@ Page 6 : `contact@institutnr.org`. Page 44 et classeur de préparation :
 
 **Décision (19 octobre 2026) : `contact@institutnr.org`.** Le site, le classeur généré et la
 documentation du dépôt utilisent cette adresse. Le texte de la page 44 reprise du V2
-(`content/pages/licence.md`) reste inchangé ; sa correction relève d'une version 2.0.1.
+(`content/pages/licence.md`) garde cette adresse ; sa correction relève d'une version 2.0.1.
 
 ### D-05 — Renvoi erroné en 5.2.2 (Éditorial)
 

@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """Tests documentaires : validité du Markdown, intégrité face au V2, sources intactes."""
 import hashlib
+import re
 import shutil
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -52,6 +54,16 @@ class TestContenu(unittest.TestCase):
             self.assertEqual(hashlib.sha256(data).hexdigest(), f["sha256"], f["chemin"])
 
     @unittest.skipUnless(shutil.which("pdftotext"), "poppler (pdftotext) absent")
+    def test_pdf_diffuse_identique_sauf_licence(self):
+        def texte(dossier):
+            pdf = ROOT / "sources" / dossier / "clausier-numerique-responsable-v2.pdf"
+            t = subprocess.run(["pdftotext", "-raw", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
+            return "".join(t.split())
+        origine, diffuse = texte("originaux"), texte("diffusion")
+        self.assertEqual(origine.count("BY-NC-ND"), 2)
+        self.assertEqual(re.sub(r"(?i)(?<=BY)-?NC-?ND", "", origine), diffuse)
+
+    @unittest.skipUnless(shutil.which("pdftotext"), "poppler (pdftotext) absent")
     def test_integrite_face_au_v2(self):
         try:
             import check_integrity
@@ -64,7 +76,8 @@ class TestContenu(unittest.TestCase):
         self.assertIn("| Clauses modifiées avec journal de modifications | 2 |", rapport)
         # segment ia, 6.2.1 : définition de l'AI Act corrigée le 2026-12-08, journal dans le segment
         self.assertIn("| Paragraphes ou titres introuvables dans content/ | 0 |", rapport)
-        self.assertIn("| Paragraphes hors tableaux modifiés avec journal | 1 |", rapport)
+        # + licence CC BY 4.0 (couverture et mentions finales) le 2026-12-28
+        self.assertIn("| Paragraphes hors tableaux modifiés avec journal | 4 |", rapport)
 
 
 if __name__ == "__main__":

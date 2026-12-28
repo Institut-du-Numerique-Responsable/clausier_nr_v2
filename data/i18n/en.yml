@@ -217,8 +217,8 @@ pages:
     <p>Wording to reuse:</p>
     <blockquote><p>{attribution}</p></blockquote>
     <p>For an adapted clause, add for example “based on clause CLD-Q-01, modified”.</p>
-    <p class="discret">The original V2 PDF still carries the “CC BY-NC-ND 4.0” notice; the
-    CC BY 4.0 licence applies to the clause book published here.</p>
+    <p class="discret">Copies of the French PDF downloaded before 28 December 2026 carry the
+    “CC BY-NC-ND 4.0” notice. The CC BY 4.0 licence replaces it.</p>
     <h2>Site</h2>
     <p>Static site generated from the Markdown sources of the clause book: no cookies, no
     downloaded fonts, no third-party services. Colours inspired by the INR visual identity.</p>

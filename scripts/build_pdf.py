@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Génère le PDF anglais du clausier (dist/pdf/) à partir du Markdown, avec WeasyPrint.
 
-Toute langue traduite (--lang, anglais par défaut) : le PDF français reste le document V2 d'origine
-(sources/originaux/), qu'on ne régénère pas. Comme le classeur, le PDF circule hors du
+Toute langue traduite (--lang, anglais par défaut) : le PDF français reste le document V2 d'origine,
+à la mention de licence près (sources/diffusion/), qu'on ne régénère pas. Comme le classeur, le PDF circule hors du
 site : il n'est généré que lorsque la traduction est complète (--force pour un essai).
 
 Mise en page : site/print/gabarit.html et site/print/print.css (A4, couverture, sommaire

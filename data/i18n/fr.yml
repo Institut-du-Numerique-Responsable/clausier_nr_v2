@@ -208,8 +208,8 @@ pages:
     <p>Formule à reprendre :</p>
     <blockquote><p>{attribution}</p></blockquote>
     <p>Pour une clause adaptée, ajoutez par exemple « d'après la clause CLD-Q-01, modifiée ».</p>
-    <p class="discret">Le PDF du V2 d'origine porte encore la mention « CC BY-NC-ND 4.0 » ; la licence
-    CC BY 4.0 s'applique au clausier diffusé ici.</p>
+    <p class="discret">Les exemplaires du PDF téléchargés avant le 28 décembre 2026 portent la mention
+    « CC BY-NC-ND 4.0 ». La licence CC BY 4.0 la remplace.</p>
     <h2>Site</h2>
     <p>Site statique généré à partir des sources Markdown du clausier, sans cookie, sans
     police téléchargée, sans service tiers. Couleurs inspirées de la charte de l'INR.</p>

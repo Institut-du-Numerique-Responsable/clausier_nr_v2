@@ -9,3 +9,6 @@ fichiers:
     description: "PDF V2, 44 pages : document qui fait foi"
     nom_d_origine: "pdf/clausier-numerique-responsable-v2.pdf"
     sha256: ba578c21017b08ea630a10a914a84669771349267fcad1ecd49e4c81b26f1153
+  - chemin: diffusion/clausier-numerique-responsable-v2.pdf
+    description: "PDF V2 diffusé au public : mention de licence CC BY 4.0 (couverture et page 44), reste du texte inchangé"
+    sha256: 43706d6cf65f2074297a2ece43f1c933d9caad4df0069cb7d1f4a137ce07a601
