@@ -30,6 +30,7 @@ clause book, at https://clausier.institutnr.org/en/. The French version prevails
 | Official page | https://institutnr.org/clausier-numerique-ecoresponsable |
 | PDF document (V2, 44 pages, authoritative version, in French) | [clausier-numerique-responsable-v2.pdf](https://institutnr.org/wp-content/uploads/2026/09/clausier-numerique-responsable-v2.pdf) |
 | Excel workbook (catalogue, selection, chosen clauses) | INR members only: [member area](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes) |
+| Word document (one table per clause, to copy into specifications) | INR members only: [member area](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes) |
 | Consultation website (search, selection, exports) | https://clausier.institutnr.org/ |
 | Documents cited by the clause book | https://clausier.institutnr.org/references/ |
 | Clauses as text | folder [`content/clauses/`](content/clauses/) |
@@ -38,7 +39,7 @@ clause book, at https://clausier.institutnr.org/en/. The French version prevails
 |---|---|
 | Website | https://clausier.institutnr.org/en/ |
 | PDF (61 pages, tagged) | [sustainable-it-procurement-clause-book-v2.pdf](https://github.com/Institut-du-Numerique-Responsable/clausier_nr_v2/releases/latest/download/sustainable-it-procurement-clause-book-v2.pdf) |
-| Excel workbook | INR members only: [member area](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes) |
+| Excel workbook and Word document | INR members only: [member area](https://members.isit-europe.org/espace-membre/membres-ressources-inr#ressources-inr-nouveautes) |
 | Clauses as text | folder [`content/en/clauses/`](content/en/clauses/) |
 
 ## How a clause book works
@@ -64,16 +65,18 @@ a commercial setting, provided you cite the source.
 ## The repository
 
 The repository holds the text of the clauses in **Markdown, one file per clause**. Scripts
-turn it into the Excel workbook and the website: to correct a clause, you edit its Markdown
-file, and the next build updates both deliverables.
+turn it into the Excel workbook, the Word document, the website and the translated PDFs: to
+correct a clause, you edit its Markdown file, and the next build updates these deliverables.
 
 ```
-content/clauses/*.md     ──►  scripts/  ──►  dist/excel/   Excel workbooks (French, English)
-content/en/clauses/*.md              ├──►  dist/site/    static website, /en/ for English
-     (sources)                       └──►  dist/pdf/     English PDF
+content/clauses/*.md     ──►  scripts/  ──►  dist/excel/   Excel workbooks (French, English, Dutch)
+content/en/clauses/*.md              ├──►  dist/word/    Word documents (same languages)
+content/nl/clauses/*.md              ├──►  dist/site/    static website, /en/ and /nl/
+     (sources)                       └──►  dist/pdf/     English and Dutch PDFs
 ```
 
-The French PDF remains the original V2 document, which prevails. The English version follows
+The French PDF remains the original V2 document, which prevails. The published file
+(`sources/diffusion/`) differs only in its licence notice, CC BY 4.0. The English version follows
 the French: each English file keeps the hash of the French text it translates, and
 the checks flag a translation that is out of date. See [docs/traduction.md](docs/traduction.md).
 
@@ -118,9 +121,9 @@ make serve       # website at http://127.0.0.1:8000/
 | `data/en/` | English data and translation glossary |
 | `data/i18n/` | Labels for the website, workbooks and PDF (`fr.yml`, `en.yml`) |
 | `schemas/` | JSON schemas for the header of a clause, French and English |
-| `scripts/` | Validation, integrity, translation, generation of Excel, website and PDF, deployment |
+| `scripts/` | Validation, integrity, translation, generation of Excel, Word, website and PDF, deployment |
 | `site/assets/` | Website style sheet and script |
-| `sources/` | Original documents, frozen copies and hashes (`manifest.yml`) |
+| `sources/` | Frozen original documents, published French PDF (`diffusion/`) and hashes (`manifest.yml`) |
 | `tests/` | Tests (`unittest`, no test dependency) |
 | `docs/` | Architecture, document model, translation, maintenance, publication, visual style guide, audit |
 
