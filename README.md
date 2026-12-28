@@ -1,3 +1,12 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Institut-du-Numerique-Responsable/.github/main/profile/assets/inr-logo-horizontal-blanc.svg">
+    <img src="https://raw.githubusercontent.com/Institut-du-Numerique-Responsable/.github/main/profile/assets/inr-logo-horizontal-couleur.svg" alt="Institut du Numérique Responsable" width="300">
+  </picture>
+</p>
+
+🇬🇧 [English version](README.en.md)
+
 # Clausier Numérique Responsable
 
 Vous achetez du matériel, du cloud, du logiciel, des prestations ou de l'IA ? Le clausier
@@ -8,7 +17,9 @@ charges (CCAP & CCTP), chacune en deux niveaux, *Must have* et *Nice to have*.
 La French Tech Corporate Community (FTCC) et l'Institut du Numérique Responsable (INR)
 coordonnent le clausier. Il compte 102 clauses, réparties en six segments d'achat. La
 version 2.0 (août 2026) a fixé le texte ; la version 2.1 (décembre 2026) ajoute la version
-anglaise, la page des références citées et trois corrections du texte français.
+anglaise, la page des références citées et trois corrections du texte français ;
+la version 2.2 (décembre 2026) ajoute une version néerlandaise pour la Belgique, en cours
+de relecture.
 
 *English: the **Sustainable IT Procurement Clause Book** is the English version of this
 clause book, at https://clausier.institutnr.org/en/. The French version prevails.*
