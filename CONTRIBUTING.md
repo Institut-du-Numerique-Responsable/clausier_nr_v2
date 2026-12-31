@@ -2,6 +2,8 @@
 
 Merci de votre aide. Ce guide ne suppose aucune connaissance de Git.
 
+> **Double authentification (2FA) obligatoire.** L'INR la demande à tous les membres et collaborateurs de ses dépôts, et la recommande à toute personne qui contribue. Activez-la sur votre compte GitHub : [mode d'emploi](https://docs.github.com/fr/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
+
 ## 1. Signaler une erreur ou proposer une idée (5 minutes)
 
 Il suffit d'un compte GitHub gratuit.
