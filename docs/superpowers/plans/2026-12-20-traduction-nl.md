@@ -33,7 +33,7 @@ codex.vlaanderen.be, EUR-Lex).
 - Titre provisoire : « Clausulebundel duurzame digitale aankopen ». À faire valider par le
   chef de projet avant la publication (Task 9).
 - `bandeau_travaux: nl: true` reste actif.
-- Commits sous `Guillaume G. <guillaume.gallon@gmail.com>`, compte `gh` `gridboy`, sans
+- Commits sous `Guillaume G. <1760659+gridboy@users.noreply.github.com>`, compte `gh` `gridboy`, sans
   mention de Claude. Vérifier avant le premier commit.
 - Aucune publication (déploiement, Release, IndexNow, data.gouv) sans accord explicite.
 

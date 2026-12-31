@@ -29,7 +29,7 @@ unittest.
 - Retours lecteurs : `mailto:contact@institutnr.org` (valeur de
   `metadata.yml` → `contact.propositions`), sujet `[Clausier <LANG>] <page>`.
 - Codes pays : `BE` pour `nl` ; `LU`, `DE`, `CH` pour `de`.
-- Commits sous l'identité `Guillaume G. <guillaume.gallon@gmail.com>`, compte `gh` actif
+- Commits sous l'identité `Guillaume G. <1760659+gridboy@users.noreply.github.com>`, compte `gh` actif
   `gridboy` ; aucune mention de Claude ni ligne `Co-Authored-By`. Vérifier avant le premier
   commit : `git config user.name`, `git config user.email`, `gh auth status`. Sinon, arrêter.
 - Branche : `feat/chaine-multilingue`, depuis `main` à jour.
