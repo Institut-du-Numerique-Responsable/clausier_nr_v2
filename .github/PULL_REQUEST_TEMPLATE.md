@@ -15,3 +15,11 @@
 - [ ] Toute modification du texte d'une clause validée a une entrée `modifications`
 - [ ] `CHANGELOG.md` mis à jour (section « Non publié »)
 - [ ] `CONTRIBUTORS.md` complété si c'est votre première contribution
+
+## Usage de l'IA
+
+<!-- Outil et modèle avec sa version, rôle, ce que vous avez relu ou testé. Sans IA, écrivez « aucune ». -->
+
+- Outil et modèle :
+- Rôle :
+- Relu ou testé par vous :

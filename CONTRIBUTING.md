@@ -2,6 +2,8 @@
 
 Merci de votre aide. Ce guide ne suppose aucune connaissance de Git.
 
+> **Double authentification (2FA) obligatoire.** L'INR la demande à tous les membres et collaborateurs de ses dépôts, et la recommande à toute personne qui contribue. Activez-la sur votre compte GitHub : [mode d'emploi](https://docs.github.com/fr/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
+
 ## 1. Signaler une erreur ou proposer une idée (5 minutes)
 
 Il suffit d'un compte GitHub gratuit.
@@ -76,6 +78,16 @@ make build serve    # site sur http://127.0.0.1:8000/
 Un mainteneur relit la proposition. Les questions de fond (seuils, niveaux, périmètre) sont
 soumises au comité de pilotage. Une proposition peut être acceptée, amendée ou refusée ; la
 décision est motivée dans la pull request. Voir [GOVERNANCE.md](GOVERNANCE.md).
+
+## Usage de l'IA
+
+Vous avez utilisé un outil d'IA pour préparer une issue, une pull request ou une analyse (audit, rapport, résultat de scan) ? Indiquez dans la description :
+
+- l'outil et le modèle, avec sa version, par exemple « Claude Code, Claude Opus 5.6 » ou « Ollama, qwen3-coder 30B » ;
+- son rôle : recherche, rédaction, code, traduction ou analyse ;
+- ce que vous avez relu ou testé vous-même.
+
+Sans IA, écrivez « aucune ». Vous restez responsable du contenu que vous proposez. Citez l'outil dans la description, sans l'ajouter comme auteur ou coauteur des commits.
 
 ## Licence des contributions
 
